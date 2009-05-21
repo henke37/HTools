@@ -57,7 +57,7 @@
 		}
 		
 		private function stealTop(e:Event) {
-			s.setChildIndex(this,s.numChildren);
+			s.setChildIndex(this,s.numChildren-1);
 		}
 	}
 }

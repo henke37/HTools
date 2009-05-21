@@ -5,7 +5,7 @@
 		public var im:Number;
 		public var real:Number;
 
-		public function Complex(r:Number=0,i:Number=0) {
+		public function Complex(r:Number=0,i:Number=0):void {
 			im=i;
 			real=r;
 		}
@@ -30,34 +30,49 @@
 			return Math.atan2(im,real);
 		}
 
-		public function add(x:Complex) {
+		public function addEq(x:Complex):void {
 			im+=x.im;
 			real+=x.real;
 		}
+		
+		public function addClone(x:Complex):Complex {
+			return new Complex(real+x.real,im+x.im);
+		}
 
-		public function sub(x:Complex) {
+		public function subEq(x:Complex):void {
 			im-=x.im;
 			real-=x.real;
 		}
+		
+		public function subClone(x:Complex):Complex {
+			return new Complex(real-x.real,im-x.im);
+		}
 
-		public function mul(x:Complex) {
+		public function mulEq(x:Complex):void {
 			var realT:Number=x.real*real-x.im*im;
 			im=x.real*im+x.im*real;
 			real=realT;
 		}
 		
-		public function div(x:Complex) {
+		public function mulClone(x:Complex):Complex {
+			return new Complex(
+				x.real*real-x.im*im,
+				x.real*im+x.im*real
+			);
+		}
+		
+		public function divEq(x:Complex):void {
 			var divisor:Number=x.real*x.real+x.im*x.im;
 			var realT:Number=(real*x.real+im*x.im)/divisor;
 			im=(im*x.real-real*x.im)/divisor;
 		}
 		
-		public function intDiv(x:Number) {
+		public function intDivEq(x:Number):void {
 			im/=x;
 			real/=x;
 		}
 		
-		public function neg():void {
+		public function negEq():void {
 			im=-im;
 			real=-real;
 		}
@@ -66,7 +81,7 @@
 			return new Complex(real,im);
 		}
 		
-		public function toString() {
+		public function toString():String {
 			return real+"+i"+im;
 		}
 	}

@@ -48,7 +48,7 @@ package HTools {
 			super();
 			loader=new Loader();
 			loader.loadBytes(data);
-			addEventListener(Event.ENTER_FRAME,onEnterFrame,false,0,true);
+			//addEventListener(Event.ENTER_FRAME,onEnterFrame,false,0,true);
 			loader.contentLoaderInfo.addEventListener(Event.COMPLETE,onComplete,false,0,true);
 		}
 		
@@ -69,6 +69,7 @@ package HTools {
 		
 		private function onComplete(e:Event):void {
 			trace("e");
+			dispatchEvent(e);
 		}
 		
 	}

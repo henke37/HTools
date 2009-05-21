@@ -6,13 +6,12 @@
 	
 	public class FFT {
 		
-		/*
-		Fast fouirer transform class based on code copyright to Reliable Software 2006 (unknown license)
-		*/
+		
 		
 		public var values:Vector.<Complex>;
 		
 		private var exponentials:Vector.<Vector.<Complex> >;
+		private var reverseExponentials:Vector.<Vector.<Complex> >;
 		private var posMap:Vector.<uint>;
 		private var invPosMap:Vector.<uint>;
 		private var points:uint;
@@ -25,6 +24,7 @@
 			this.points=points;
 			
 			exponentials=new Vector.<Vector.<Complex> >();
+			reverseExponentials=new Vector.<Vector.<Complex> >();
 			
 			var sqrtPoints:Number = Math.sqrt(points);
 			// calculate binary log
@@ -38,13 +38,19 @@
 			var _2_l:int = 2;
 			for (var l:uint = 1; l <= logPoints; l++)	{
 				var subV:Vector.<Complex>=new Vector.<Complex>();
+				var RsubV:Vector.<Complex>=new Vector.<Complex>();
 	
 				for (i = 0; i < points; i++ )	{
 						var re:Number =  Math.cos (2. * Math.PI * i / _2_l);
 						var im:Number = -Math.sin (2. * Math.PI * i / _2_l);
+						RsubV.push( new Complex(re, im) );
+						
+						re =  Math.cos (-2. * Math.PI * i / _2_l);
+						im = -Math.sin (-2. * Math.PI * i / _2_l);
 						subV.push( new Complex(re, im) );
 				}
 				exponentials.push(subV);
+				reverseExponentials.push(RsubV);
 				_2_l *= 2;
 			}
 			
@@ -89,8 +95,8 @@
 		
 		public function unloadSamples(b:ByteArray) {
 			
-			for(var i:uint=points;i>0;i--) {
-				var sample=values[posMap[i-1]].real/i;
+			for(var i:uint=0;i<points;i++) {
+				var sample=values[posMap[i]].real;
 				b.writeFloat(sample);
 				CONFIG::DOUBLE_READ {
 					b.writeFloat(sample)
@@ -104,6 +110,14 @@
 		}
 		
 		public function transform() {
+			_transform(exponentials);
+		}
+		
+		public function _transform(exponents:Vector.<Vector.<Complex> >) {
+			
+			/*
+				Fast fouirer transform class based on code copyright to Reliable Software 2006 (unknown license)
+			*/
 			
 			var step:uint = 1;
 			for (var level:uint = 1; level <= logPoints; level++)	{
@@ -111,7 +125,7 @@
 				
 				for (var j:uint = 0; j < step; j++) {
 					// U = exp ( - 2 PI j / 2 ^ level )
-					var U:Complex = exponentials[level-1][j];
+					var U:Complex = exponents[level-1][j];
 					
 					for (var i:uint = j; i < points; i += increm)	{
 						// in-place butterfly
@@ -120,17 +134,34 @@
 						// X'=X+ U * Y
 						// Y'=X- U * Y
 						var T:Complex = U.clone();
-						T.mul(values[i+step]);
+						T.mulEq(values[i+step]);
 						values[i+step]=values[i].clone();
-						values[i+step].sub(T);
-						values[i].add( T);
+						values[i+step].subEq(T);
+						values[i].addEq(T);
 					}
 				}
 				step *= 2;
 			}
 		}
 		
-		public function untransform() {
+		public function reverseTransform():void {
+			var i:uint;
+			
+			for(i=points/2;i>0;--i) {
+				var t:Complex=values[i-1];
+				values[i-1]=values[points/2+i-1];
+				values[points/2+i-1]=t;
+			}
+			
+			_transform(reverseExponentials);
+			for(i=0;i<points;++i) {
+				values[i].intDivEq(points);
+			}
+			
+			
+		}
+		
+		public function oldreverseTransform() {
 			
 			var step:uint = 1;
 			for (var level:uint = 1; level <= logPoints; level++)	{
@@ -148,12 +179,12 @@
 						// Y'=X- U * Y
 						
 						var newX:Complex=values[i].clone();
-						newX.add(values[i+step]);
-						newX.intDiv(2);
+						newX.addEq(values[i+step]);
+						newX.intDivEq(2);
 						//I can now clober the real copies
-						values[i+step].intDiv(2);
-						values[i].sub(values[i+step]);
-						values[i].div(U);
+						values[i+step].intDivEq(2);
+						values[i].subEq(values[i+step]);
+						values[i].divEq(U);
 						var newY:Complex=values[i];
 						
 						//now, I can overwrite the old data with these fresh objects.
