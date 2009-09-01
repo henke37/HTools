@@ -5,11 +5,12 @@
 	import flash.ui.*;
 	import flash.utils.*;
 	
-	public class Cursor extends MovieClip {
+	public class Cursor extends Sprite {
 		
+		protected var _hidden:Boolean=false;
 		protected var resetTimer:Timer;
-		private var _systemCursor:Boolean=true;
-		private var s:Stage;
+		protected var _systemCursor:Boolean=true;
+		protected var s:Stage;
 		
 		public function Cursor(_s:Stage) {
 			s=_s;
@@ -48,6 +49,10 @@
 				
 			}
 			_systemCursor=m;
+		}
+
+		public function get systemCursor():Boolean {
+			return _systemCursor;
 		}
 		
 		private function moving(e:MouseEvent) {
