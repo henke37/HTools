@@ -5,7 +5,7 @@
 	import flash.ui.*;
 	import flash.utils.*;
 	
-	public class Cursor extends Sprite {
+	public class Cursor extends MovieClip {
 		
 		protected var _hidden:Boolean=false;
 		protected var resetTimer:Timer;
