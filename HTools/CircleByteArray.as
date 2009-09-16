@@ -30,6 +30,16 @@
 			readPosition+=l;
 		}
 		
+		public override function get length():uint {
+			return super.length;
+		}
+		
+		public override function set length(l:uint):void {
+			_readPosition%=l;
+			_writePosition%=l;
+			super.length=l;
+		}
+		
 		public override function writeBytes(bytes:ByteArray,offset:uint=0,l:uint=0):void {
 			if(l==0) {
 				l=length;
