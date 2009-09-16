@@ -1,13 +1,15 @@
-﻿package  {
+﻿package HTools {
+	
+	import flash.utils.*;
 	
 	public class CircleByteArray extends ByteArray {
 		
-		private property _writePosition:uint;
-		private property _readPosition:uint;
+		private var _writePosition:uint;
+		private var _readPosition:uint;
 
 		public function CircleByteArray(l:uint) {
 			// constructor code
-			lenght=l;
+			length=l;
 		}
 		
 		public override function readBytes(bytes:ByteArray,offset:uint=0,l:uint=0):void {
@@ -41,7 +43,7 @@
 				position=0;
 				super.writeBytes(bytes,offset+firstBlock,l-firstBlock);
 			} else {
-				super.writeBytes(bytes.offset,l);
+				super.writeBytes(bytes,offset,l);
 			}
 			writePosition+=l;
 		}
@@ -138,12 +140,6 @@
 			super.writeBoolean(x);
 		}
 		
-		public override function writeBoolean(x:int):void {
-			position=_writePosition;
-			writePosition+=1;
-			super.writeByte(x);
-		}
-		
 		public override function writeDouble(x:Number):void {
 			position=_writePosition;
 			writePosition+=8;
@@ -172,18 +168,6 @@
 			position=_writePosition;
 			writePosition+=4;
 			super.writeUnsignedInt(x);
-		}
-		
-		public override function writeUnsignedShort(x:uint):void {
-			position=_writePosition;
-			writePosition+=2;
-			super.writeUnsignedShort(x);
-		}
-		
-		public override function writeUnsignedByte(x:uint):void {
-			position=_writePosition;
-			writePosition+=1;
-			super.writeUnsignedByte(x);
 		}
 		
 	}
