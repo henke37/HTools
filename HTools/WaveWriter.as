@@ -1,4 +1,4 @@
-﻿package {
+﻿package HTools {
 	
 	import flash.utils.*;
 	
