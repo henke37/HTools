@@ -65,19 +65,22 @@
 		
 		public function updateSizeFields():void {
 			//update length values that's not been updated during bulk writing
+			
+			//position difference from begining of data tag to end of data,
+			// not counting the size field itself
 			var sampleByteLength:uint=writePointer-(dataSizePointer+4);
 			
-			//riff size + wave size + fmt size + data header size + data body size
+			//riff tag size + wave tag size + fmt tag size + data tag header size + data tag body size
 			var fileLength:uint=8+4+0x18+8+sampleByteLength;
 			
 			if(fileLength<8+4+0x18+8) {
-				throw new ArgumentError("Oh shit, the file wraped");
+				throw new ArgumentError("Oh shit, the file wrapped");
 			}
 			
 			outBuffer.endian=Endian.LITTLE_ENDIAN;
 			
 			outBuffer.position=riffSizePointer;
-			outBuffer.writeUnsignedInt(fileLength-8);
+			outBuffer.writeUnsignedInt(fileLength-8);//RIFF header does not count in the RIFF header
 			
 			outBuffer.position=dataSizePointer;
 			outBuffer.writeUnsignedInt(sampleByteLength);
@@ -97,8 +100,8 @@
 					outBuffer.writeByte(left*128+127);
 					outBuffer.writeByte(right*128+127);
 				} else {//assume signed 16 bit
-					outBuffer.writeShort(left*32767);
-					outBuffer.writeShort(right*32767);
+					outBuffer.writeShort((left*(2<<16-1)) & 0xFFFF);
+					outBuffer.writeShort((right*(2<<16-1)) & 0xFFFF);
 				}
 			}
 			writePointer=outBuffer.position;
