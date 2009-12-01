@@ -15,9 +15,10 @@
 		public function Cursor(_s:Stage) {
 			s=_s;
 
-			resetTimer=new Timer(2000);
+			//resetTimer=new Timer(2000);
 			systemCursor=false;
-			
+			mouseEnabled=false;
+			mouseChildren=false;
 		}
 		
 		private function fixCursor(e:TimerEvent) {
@@ -30,19 +31,21 @@
 			}
 			
 			if(!m) {
-				resetTimer.start();
-				resetTimer.addEventListener(TimerEvent.TIMER,fixCursor,false,0,true);
+				//resetTimer.start();
+				//resetTimer.addEventListener(TimerEvent.TIMER,fixCursor,false,0,true);
 				Mouse.hide();
 				s.addChild(this);
 				s.addEventListener(MouseEvent.MOUSE_MOVE,moving,false,-20,true);
-				s.addEventListener(Event.ADDED,stealTop,false,0,true);
+				//s.addEventListener(Event.ADDED,stealTop,false,0,true);
+				s.addEventListener(MouseEvent.MOUSE_OUT,out,false,0,true);
 				x=s.mouseX;
 				y=s.mouseY;
 			} else {
-				resetTimer.stop();
+				//resetTimer.stop();
 				
 				s.removeEventListener(MouseEvent.MOUSE_MOVE,moving,false);
-				s.removeEventListener(Event.ADDED,stealTop,false);
+				//s.removeEventListener(Event.ADDED,stealTop,false);
+				s.removeEventListener(MouseEvent.MOUSE_OUT,out,false);
 				
 				Mouse.show();
 				s.removeChild(this);
@@ -58,7 +61,17 @@
 		private function moving(e:MouseEvent) {
 			x=e.stageX;
 			y=e.stageY;
+			//s.addChild(this);
+			Mouse.hide();
+			//resetTimer.start();
 			e.updateAfterEvent();
+		}
+		
+		private function out(e:MouseEvent) {
+			if(e.target!=s) return;
+			//resetTimer.stop();
+			Mouse.show();
+			s.removeChild(this);
 		}
 		
 		private function stealTop(e:Event) {
