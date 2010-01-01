@@ -9,11 +9,12 @@
 		
 		private const stereo:Boolean=true;
 		private const sampleRate:uint=44100;
-		private var bitsPerSample:uint=8;
+		private var bitsPerSample:uint=16;
+		private var useFloat:Boolean=false;
 		
 		private var writePointer:uint;
 		
-		private var riffSizePointer:uint, dataSizePointer:uint;
+		private var riffSizePointer:uint, dataSizePointer:uint, factSamplesPointer:uint;
 		
 		public function WaveWriter(b:ByteArray=null) {
 			
@@ -43,13 +44,43 @@
 			
 			outBuffer.endian=Endian.LITTLE_ENDIAN;
 			
-			outBuffer.writeUnsignedInt(16);//length of the chunk
-			outBuffer.writeShort(1);//commpression, uncompressed PCM
+			var bytesPerSample:uint=bitsPerSample/8;
+			var blockSize:uint=(stereo+1)*bytesPerSample;
+			
+			outBuffer.writeUnsignedInt((useFloat?22:0)+16);//length of the chunk
+			outBuffer.writeShort(useFloat?0xFFFE:1);//commpression, uncompressed PCM
 			outBuffer.writeShort(stereo+1);//channel count
 			outBuffer.writeUnsignedInt(sampleRate);//samplerate
-			outBuffer.writeUnsignedInt(sampleRate*(stereo+1)*bitsPerSample/8);//ByteRate
-			outBuffer.writeShort((stereo+1)*bitsPerSample/8);//Block align
+			outBuffer.writeUnsignedInt(sampleRate*blockSize);//ByteRate
+			outBuffer.writeShort(blockSize);//Block align
 			outBuffer.writeShort(bitsPerSample);//bits per sample
+			
+			if(useFloat) {
+				//Extra data length
+				outBuffer.writeShort(22);
+				outBuffer.writeShort(bitsPerSample);
+				outBuffer.writeUnsignedInt(3);//channel order flag field thingy
+				
+				outBuffer.writeShort(0x0003);//float type
+				outBuffer.writeShort(0x0000);
+				outBuffer.writeShort(0x0010);
+				outBuffer.writeByte(0x80);
+				outBuffer.writeByte(0x00);
+				outBuffer.writeByte(0x00);
+				outBuffer.writeByte(0xaa);
+				outBuffer.writeByte(0x00);
+				outBuffer.writeByte(0x38);
+				outBuffer.writeByte(0x9b);
+				outBuffer.writeByte(0x71);
+				
+				//fact chunk
+				outBuffer.endian=Endian.BIG_ENDIAN;
+				outBuffer.writeUnsignedInt(0x66616374);//fact marker
+				outBuffer.endian=Endian.LITTLE_ENDIAN;
+				outBuffer.writeUnsignedInt(12);//chunk length
+				factSamplesPointer=outBuffer.position
+				outBuffer.writeUnsignedInt(1);//number of sample pairs, to be filled in later
+			}
 			
 			//write the data chunk now
 			outBuffer.endian=Endian.BIG_ENDIAN;
@@ -63,24 +94,37 @@
 			
 		}
 		
+		public function finalize(): void {
+			if( dataLength % 2 == 1) {
+				outBuffer.position=writePointer;
+				outBuffer.writeByte(0);
+				writePointer=outBuffer.position;
+			}
+			updateSizeFields();
+		}
+			
+		/** position difference from begining of data tag to end of data,
+			  not counting the size field itself
+		*/
+		private function get dataLength():uint {
+			return writePointer-(dataSizePointer+4);
+		}
+		
 		public function updateSizeFields():void {
 			//update length values that's not been updated during bulk writing
 			
-			//position difference from begining of data tag to end of data,
-			// not counting the size field itself
-			var sampleByteLength:uint=writePointer-(dataSizePointer+4);
 			
-			//riff tag size + wave tag size + fmt tag size + data tag header size + data tag body size
-			var fileLength:uint=8+4+0x18+8+sampleByteLength;
-			
-			if(fileLength<8+4+0x18+8) {
-				throw new ArgumentError("Oh shit, the file wrapped");
-			}
+			var sampleByteLength:uint=dataLength;
 			
 			outBuffer.endian=Endian.LITTLE_ENDIAN;
 			
 			outBuffer.position=riffSizePointer;
-			outBuffer.writeUnsignedInt(fileLength-8);//RIFF header does not count in the RIFF header
+			outBuffer.writeUnsignedInt(outBuffer.length-8);//RIFF header does not count in the RIFF header
+			
+			if(useFloat) {
+				outBuffer.position=factSamplesPointer;
+				outBuffer.writeUnsignedInt(sampleByteLength/(bitsPerSample/8));
+			}
 			
 			outBuffer.position=dataSizePointer;
 			outBuffer.writeUnsignedInt(sampleByteLength);
@@ -91,20 +135,41 @@
 			outBuffer.position=writePointer;
 			outBuffer.endian=Endian.LITTLE_ENDIAN;
 			
+			//todo, add fast buffer copy for floats
+			
 			while(sb.position<sb.length) {
 				var left:Number=sb.readFloat();
 				var right:Number=sb.readFloat();
 				
-				if(bitsPerSample==8) {
-					//scale to unsigned byte
-					outBuffer.writeByte(left*128+127);
-					outBuffer.writeByte(right*128+127);
-				} else {//assume signed 16 bit
-					outBuffer.writeShort((left*(2<<16-1)) & 0xFFFF);
-					outBuffer.writeShort((right*(2<<16-1)) & 0xFFFF);
+				if(useFloat) {
+					if(bitsPerSample==32) {
+						outBuffer.writeFloat(left);
+						outBuffer.writeFloat(right);
+					} else {//assume 64 bit
+						outBuffer.writeDouble(left);
+						outBuffer.writeDouble(right);
+					}
+				} else {
+				
+					if(bitsPerSample==8) {
+						//scale to unsigned byte
+						outBuffer.writeByte(numberTo8bit(left));
+						outBuffer.writeByte(numberTo8bit(right));
+					} else {//assume signed 16 bit
+						outBuffer.writeShort(numberTo16bit(left));
+						outBuffer.writeShort(numberTo16bit(right));
+					}
 				}
 			}
 			writePointer=outBuffer.position;
+		}
+		
+		public static function numberTo8bit(x:Number):uint {
+			return x*128+127;
+		}
+		
+		public static function numberTo16bit(x:Number):uint {
+			return int(x * 32767 +0.5);
 		}
 	}
 }
