@@ -56,13 +56,13 @@
 		
 		public static function rightCut(original:Rectangle,ammount):Rectangle {
 			var rect:Rectangle=new Rectangle(original.right-ammount,original.y,ammount,original.height);
-			original.width-=ammount;
+			original.right-=ammount;
 			return rect;
 		}
 		
 		public static function bottomCut(original:Rectangle,ammount):Rectangle {
 			var rect:Rectangle=new Rectangle(original.left,original.bottom-ammount,original.width,ammount);
-			original.height-=ammount;
+			original.bottom-=ammount;
 			return rect;
 		}
 		
