@@ -11,16 +11,16 @@
 		public var fpsDisplay_txt:TextField;
 		
 		public function update(e:Event) {
-			fpsDisplay_txt.text=e.target.FPS+"fps, speedratio: "+(e.target.FPS/this.stage.frameRate).toPrecision(2);
+			fpsDisplay_txt.text=e.target.FPS+"fps, skip: "+counter.frameSkip+", speedratio: "+(e.target.FPS/this.stage.frameRate).toPrecision(2);
 		}
 		
 		public function FrameRateDisplay() {
-			counter=new FPSCounter(this);
 			addEventListener(Event.ADDED_TO_STAGE,run);
 			addEventListener(Event.REMOVED_FROM_STAGE,halt);
 		}
 		
-		private function run(e) {
+		private function run(e) {			
+			counter=new FPSCounter(stage);
 			counter.addEventListener(FPSCounter.FPSUPDATE,update);
 		}
 		
