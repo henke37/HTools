@@ -9,8 +9,8 @@
 		
 		private const stereo:Boolean=true;
 		private const sampleRate:uint=44100;
-		private var bitsPerSample:uint=16;
-		private var useFloat:Boolean=false;
+		private var bitsPerSample:uint=32;
+		private var useFloat:Boolean=true;
 		
 		private var writePointer:uint;
 		
@@ -47,8 +47,8 @@
 			var bytesPerSample:uint=bitsPerSample/8;
 			var blockSize:uint=(stereo+1)*bytesPerSample;
 			
-			outBuffer.writeUnsignedInt((useFloat?22:0)+16);//length of the chunk
-			outBuffer.writeShort(useFloat?0xFFFE:1);//commpression, uncompressed PCM
+			outBuffer.writeUnsignedInt((useFloat?(22+2):0)+16);//length of the chunk
+			outBuffer.writeShort(useFloat?0xFFFE:1);//compression, uncompressed PCM
 			outBuffer.writeShort(stereo+1);//channel count
 			outBuffer.writeUnsignedInt(sampleRate);//samplerate
 			outBuffer.writeUnsignedInt(sampleRate*blockSize);//ByteRate
@@ -56,13 +56,14 @@
 			outBuffer.writeShort(bitsPerSample);//bits per sample
 			
 			if(useFloat) {
-				//Extra data length
-				outBuffer.writeShort(22);
-				outBuffer.writeShort(bitsPerSample);
+				
+				outBuffer.writeShort(22);//Extra data length
+				outBuffer.writeShort(bitsPerSample);//valid bits per sample
 				outBuffer.writeUnsignedInt(3);//channel order flag field thingy
 				
-				outBuffer.writeShort(0x0003);//float type
-				outBuffer.writeShort(0x0000);
+				outBuffer.writeUnsignedInt(0x0003);//float type
+				
+				outBuffer.writeShort(0x0000);//rest of GUID
 				outBuffer.writeShort(0x0010);
 				outBuffer.writeByte(0x80);
 				outBuffer.writeByte(0x00);
@@ -77,7 +78,7 @@
 				outBuffer.endian=Endian.BIG_ENDIAN;
 				outBuffer.writeUnsignedInt(0x66616374);//fact marker
 				outBuffer.endian=Endian.LITTLE_ENDIAN;
-				outBuffer.writeUnsignedInt(12);//chunk length
+				outBuffer.writeUnsignedInt(4);//chunk length, not counting the header
 				factSamplesPointer=outBuffer.position
 				outBuffer.writeUnsignedInt(1);//number of sample pairs, to be filled in later
 			}
@@ -95,7 +96,7 @@
 		}
 		
 		public function finalize(): void {
-			if( dataLength % 2 == 1) {
+			if( dataLength % 2 == 1) {//add one byte of padding to the data block, if needed
 				outBuffer.position=writePointer;
 				outBuffer.writeByte(0);
 				writePointer=outBuffer.position;
