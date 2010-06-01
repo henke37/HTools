@@ -16,7 +16,10 @@
 		
 		private var riffSizePointer:uint, dataSizePointer:uint, factSamplesPointer:uint;
 		
-		public function WaveWriter(b:ByteArray=null) {
+		public function WaveWriter(bits:uint=32,b:ByteArray=null) {
+			
+			bitsPerSample=bits;
+			useFloat=bits>=32;
 			
 			if(b) {
 				outBuffer=b;
