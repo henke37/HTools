@@ -29,24 +29,28 @@
 			dispatchEvent(e);
 		}
 		
-		public function connect(host:String,port:int) {
+		public function connect(host:String,port:int):void {
 			sock.connect(host,port);
 		}
 		
-		public function sendLine(line:String) {
+		public function close():void {
+			sock.close();
+		}
+		
+		public function sendLine(line:String):void {
 			sock.writeUTFBytes(line+"\r\n");
 			sock.flush();
 		}
 		
-		private function onData(e:ProgressEvent) {
+		private function onData(e:ProgressEvent):void {
 			try {
 				sock.readBytes(readBuf);
 				
 				for(var i:uint=1;i<readBuf.length;++i) {
-					if(readBuf[i]==13 && readBuf[i+1]==10) {
+					if(readBuf[i-1]==13 && readBuf[i]==10) {
 						dispatchEvent(
 							new LineSocketEvent(
-								readBuf.readUTFBytes(i)
+								readBuf.readUTFBytes(i).substr(0,-1)
 							)
 						);
 						var newBuf=new ByteArray();
