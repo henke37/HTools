@@ -7,7 +7,7 @@
 		
 		public var outBuffer:ByteArray;
 		
-		private const stereo:Boolean=true;
+		private var stereo:Boolean=true;
 		private const sampleRate:uint=44100;
 		private var bitsPerSample:uint=32;
 		private var useFloat:Boolean=true;
@@ -16,8 +16,9 @@
 		
 		private var riffSizePointer:uint, dataSizePointer:uint, factSamplesPointer:uint;
 		
-		public function WaveWriter(bits:uint=32,b:ByteArray=null) {
+		public function WaveWriter(s:Boolean,bits:uint=32,b:ByteArray=null) {
 			
+			stereo=s;
 			bitsPerSample=bits;
 			useFloat=bits>=32;
 			
@@ -135,36 +136,59 @@
 			
 		}
 		
-		public function addSamples(sb:ByteArray) {
+		public function addSamples(sb:ByteArray):void {
 			outBuffer.position=writePointer;
 			outBuffer.endian=Endian.LITTLE_ENDIAN;
 			
-			//todo, add fast buffer copy for floats
-			
-			while(sb.position<sb.length) {
-				var left:Number=sb.readFloat();
-				var right:Number=sb.readFloat();
-				
-				if(useFloat) {
-					if(bitsPerSample==32) {
-						outBuffer.writeFloat(left);
-						outBuffer.writeFloat(right);
-					} else {//assume 64 bit
-						outBuffer.writeDouble(left);
-						outBuffer.writeDouble(right);
-					}
-				} else {
-				
-					if(bitsPerSample==8) {
-						//scale to unsigned byte
-						outBuffer.writeByte(numberTo8bit(left));
-						outBuffer.writeByte(numberTo8bit(right));
-					} else {//assume signed 16 bit
-						outBuffer.writeShort(numberTo16bit(left));
-						outBuffer.writeShort(numberTo16bit(right));
-					}
-				}
-			}
+			if(stereo && useFloat && bitsPerSample==32 && sb.endian==Endian.LITTLE_ENDIAN) {
+				//endianness missmatch prevents a fast copy
+				outBuffer.writeBytes(sb);
+			} else if(stereo) {			
+				while(sb.position<sb.length) {
+					var left:Number=sb.readFloat();
+					var right:Number=sb.readFloat();
+					
+					if(useFloat) {
+						if(bitsPerSample==32) {
+							outBuffer.writeFloat(left);
+							outBuffer.writeFloat(right);
+						} else {//assume 64 bit
+							outBuffer.writeDouble(left);
+							outBuffer.writeDouble(right);
+						}
+					} else {
+					
+						if(bitsPerSample==8) {
+							//scale to unsigned byte
+							outBuffer.writeByte(numberTo8bit(left));
+							outBuffer.writeByte(numberTo8bit(right));
+						} else {//assume signed 16 bit
+							outBuffer.writeShort(numberTo16bit(left));
+							outBuffer.writeShort(numberTo16bit(right));
+						}
+					}//end if use float
+				}//end while
+			} else {// mono
+				while(sb.position<sb.length) {
+					var left:Number=sb.readFloat();
+					
+					if(useFloat) {
+						if(bitsPerSample==32) {
+							outBuffer.writeFloat(left);
+						} else {//assume 64 bit
+							outBuffer.writeDouble(left);
+						}
+					} else {
+					
+						if(bitsPerSample==8) {
+							//scale to unsigned byte
+							outBuffer.writeByte(numberTo8bit(left));
+						} else {//assume signed 16 bit
+							outBuffer.writeShort(numberTo16bit(left));
+						}
+					}//end if useFloat
+				}//end while
+			}//end if mono
 			writePointer=outBuffer.position;
 		}
 		
