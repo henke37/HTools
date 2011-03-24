@@ -1,4 +1,4 @@
-﻿package HTools {
+﻿package HTools.Audio {
 	
 	import flash.utils.*;
 	

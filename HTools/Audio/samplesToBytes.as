@@ -1,4 +1,4 @@
-﻿package HTools {
+﻿package HTools.Audio {
 	
 	public function samplesToBytes(samples:uint,stereo:Boolean):uint {
 		if(stereo) {
