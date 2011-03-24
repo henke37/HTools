@@ -8,7 +8,7 @@
 		public var outBuffer:ByteArray;
 		
 		private var stereo:Boolean=true;
-		private const sampleRate:uint=44100;
+		private var sampleRate:uint;
 		private var bitsPerSample:uint=32;
 		private var useFloat:Boolean=true;
 		
@@ -16,11 +16,12 @@
 		
 		private var riffSizePointer:uint, dataSizePointer:uint, factSamplesPointer:uint;
 		
-		public function WaveWriter(s:Boolean,bits:uint=32,b:ByteArray=null) {
+		public function WaveWriter(s:Boolean,bits:uint=32,rate:uint=44100,b:ByteArray=null) {
 			
 			stereo=s;
 			bitsPerSample=bits;
 			useFloat=bits>=32;
+			sampleRate=rate;
 			
 			if(b) {
 				outBuffer=b;
@@ -52,7 +53,7 @@
 			var blockSize:uint=(stereo+1)*bytesPerSample;
 			
 			outBuffer.writeUnsignedInt((useFloat?(22+2):0)+16);//length of the chunk
-			outBuffer.writeShort(useFloat?0xFFFE:1);//compression, uncompressed PCM
+			outBuffer.writeShort(useFloat?0xFFFE:1);//compression, uncompressed PCM or extended wave
 			outBuffer.writeShort(stereo+1);//channel count
 			outBuffer.writeUnsignedInt(sampleRate);//samplerate
 			outBuffer.writeUnsignedInt(sampleRate*blockSize);//ByteRate
@@ -65,7 +66,7 @@
 				outBuffer.writeShort(bitsPerSample);//valid bits per sample
 				outBuffer.writeUnsignedInt(3);//channel order flag field thingy
 				
-				outBuffer.writeUnsignedInt(0x0003);//float type
+				outBuffer.writeUnsignedInt(0x0003);//real type, float
 				
 				outBuffer.writeShort(0x0000);//rest of GUID
 				outBuffer.writeShort(0x0010);
@@ -115,7 +116,7 @@
 			return writePointer-(dataSizePointer+4);
 		}
 		
-		public function updateSizeFields():void {
+		private function updateSizeFields():void {
 			//update length values that's not been updated during bulk writing
 			
 			
@@ -170,7 +171,7 @@
 				}//end while
 			} else {// mono
 				while(sb.position<sb.length) {
-					var left:Number=sb.readFloat();
+					left=sb.readFloat();
 					
 					if(useFloat) {
 						if(bitsPerSample==32) {
