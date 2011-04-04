@@ -11,6 +11,8 @@
 		
 		private var score:int;
 		
+		private var leftInBuff:uint;
+		
 		private var buff:ByteArray;
 
 		public function HoldResampler(inRate:uint,outRate:uint,source:Function) {
@@ -26,6 +28,7 @@
 		public function reset():void {
 			buff.length=0;
 			score=0;
+			leftInBuff=0;
 		}
 		
 		private var left:Number,right:Number;
@@ -40,15 +43,23 @@
 				
 				for(;score<=0;score+=outputRate) {
 				
-					if(buff.position==buff.length) {
+					if(leftInBuff==0) {
 						buff.position=0;
 						var readLen:uint=source(buff,readSize);
 						buff.position=0;
-						if(readLen!=readSize) return i;
+						
+						leftInBuff=readLen;
+						if(readLen<readSize) genLength=leftInBuff;
 					}
 					
 					left=buff.readFloat();
 					right=buff.readFloat();
+					
+					if(leftInBuff) {
+						--leftInBuff;
+					} else {
+						break;
+					}
 				}
 				
 				for(;score>0 && i<genLength;score-=inputRate,++i) {
