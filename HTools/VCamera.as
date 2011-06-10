@@ -8,7 +8,7 @@
  * Special Thanks to the authors of the other vcams, I wouldn't have been able to do this without their inspiration.
  *
  * @author Henrik "henke37" Andersson
- * @version 1.1
+ * @version 1.2
  * @created 24-June-2009
  *
  * Requirements: Flash CS3+ & Actionscript 3
@@ -41,6 +41,7 @@
 				parent.blendMode="layer";
 			}
 			addEventListener(Event.ENTER_FRAME,eFrame,false,0,true);
+			stage.invalidate();
 			
 		}
 		
