@@ -15,7 +15,7 @@
 		}
 		
 		public function unscale(y:Number):Number {
-			return y/k-m;
+			return (y-m)/k;
 		}
 
 	}
