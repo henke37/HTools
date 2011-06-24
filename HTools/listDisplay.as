@@ -4,6 +4,7 @@
 	import flash.utils.*;
 	
 	public function listDisplay(obj:DisplayObject):XML {
+		if(!obj) return <null />;
 		var type:String=getQualifiedClassName(obj).replace("::",".");
 		var out:XML=<{type} />;
 		
