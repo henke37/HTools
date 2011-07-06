@@ -54,19 +54,19 @@
 			return rect;
 		}
 		
-		public static function rightCut(original:Rectangle,ammount):Rectangle {
+		public static function rightCut(original:Rectangle,ammount:Number):Rectangle {
 			var rect:Rectangle=new Rectangle(original.right-ammount,original.y,ammount,original.height);
 			original.right-=ammount+1;
 			return rect;
 		}
 		
-		public static function bottomCut(original:Rectangle,ammount):Rectangle {
+		public static function bottomCut(original:Rectangle,ammount:Number):Rectangle {
 			var rect:Rectangle=new Rectangle(original.left,original.bottom-ammount,original.width,ammount);
 			original.bottom-=ammount+1;
 			return rect;
 		}
 		
-		public static function topCut(original:Rectangle,ammount):Rectangle {
+		public static function topCut(original:Rectangle,ammount:Number):Rectangle {
 			var rect:Rectangle=new Rectangle(original.left,original.top,original.width,ammount);
 			original.top+=ammount+1;
 			return rect;
