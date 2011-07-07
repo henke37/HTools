@@ -18,6 +18,7 @@
 		}
 		
 		public override function set width(w:Number):void {
+			if(w<=0) throw new RangeError();
 			_width=w;
 		}
 		
@@ -26,6 +27,7 @@
 		}
 		
 		public override function set height(h:Number):void {
+			if(h<=0) throw new RangeError();
 			_height=h;
 		}
 
