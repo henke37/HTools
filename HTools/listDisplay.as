@@ -2,6 +2,7 @@
 	
 	import flash.display.*;
 	import flash.utils.*;
+	import flash.text.*;
 	
 	public function listDisplay(obj:DisplayObject):XML {
 		if(!obj) return <null />;
@@ -20,6 +21,25 @@
 				out.appendChild(listDisplay(child));
 			}
 		}
+		
+		var tf:TextField=obj as TextField;		
+		if(tf) {
+			out.appendChild(tf.htmlText);
+		}
+		
+		var btn:SimpleButton=obj as SimpleButton;		
+		if(btn) {
+			out.appendChild(listDisplay(btn.upState));
+			out.appendChild(listDisplay(btn.overState));
+			out.appendChild(listDisplay(btn.downState));
+			out.appendChild(listDisplay(btn.hitTestState));
+		}
+		
+		var st:StaticText=obj as StaticText;
+		if(st) {
+			out.appendChild(st.text);
+		}
+		
 		return out;
 	}
 }
