@@ -6,6 +6,9 @@
 	
 		protected var _height:Number;
 		protected var _width:Number;
+		
+		protected var minHeight:Number=0;
+		protected var minWidth:Number=0;
 
 		public function SmartSized() {
 			
@@ -18,7 +21,7 @@
 		}
 		
 		public override function set width(w:Number):void {
-			if(w<=0) throw new RangeError();
+			if(w<=minWidth) throw new RangeError();
 			_width=w;
 		}
 		
@@ -27,7 +30,7 @@
 		}
 		
 		public override function set height(h:Number):void {
-			if(h<=0) throw new RangeError();
+			if(h<=minHeight) throw new RangeError();
 			_height=h;
 		}
 
