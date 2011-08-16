@@ -5,7 +5,7 @@
 	public class LineSocketEvent extends Event {
 		public var line:String;
 		
-		public static const LINESOCKETEVENT="linesocketevent";
+		public static const LINESOCKETEVENT:String="linesocketevent";
 		public function LineSocketEvent(s:String) {
 			super(LINESOCKETEVENT);
 			line=s;

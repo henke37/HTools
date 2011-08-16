@@ -1,6 +1,6 @@
 ﻿package HTools.Math {
 	
-	public function GaussianRandom(mean:Number=0,stddev:Number=0.5,samples:uint=10) {
+	public function GaussianRandom(mean:Number=0,stddev:Number=0.5,samples:uint=10):Number {
 		
 		var value:Number=0;
 		

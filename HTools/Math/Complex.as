@@ -14,14 +14,14 @@
 			return Math.sqrt(im*im+real*real);
 		}
 		
-		public function set mod(m:Number) {
+		public function set mod(m:Number):void {
 			var p:Number=phase;
 			im=Math.sin(p)*m;
 			real=Math.cos(p)*m;		
 		}
 		
-		public function set phase(p:Number) {
-			var m=mod;
+		public function set phase(p:Number):void {
+			var m:Number=mod;
 			im=Math.sin(p)*m;
 			real=Math.cos(p)*m;
 		}

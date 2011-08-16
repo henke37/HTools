@@ -21,11 +21,11 @@
 			mouseChildren=false;
 		}
 		
-		private function fixCursor(e:TimerEvent) {
+		private function fixCursor(e:TimerEvent):void {
 			Mouse.hide();
 		}
 		
-		public function set systemCursor(m:Boolean) {
+		public function set systemCursor(m:Boolean):void {
 			if(m==_systemCursor) {
 				return;
 			}
@@ -58,7 +58,7 @@
 			return _systemCursor;
 		}
 		
-		private function moving(e:MouseEvent) {
+		private function moving(e:MouseEvent):void {
 			x=e.stageX;
 			y=e.stageY;
 			//s.addChild(this);
@@ -67,14 +67,14 @@
 			e.updateAfterEvent();
 		}
 		
-		private function out(e:MouseEvent) {
+		private function out(e:MouseEvent):void {
 			if(e.target!=s) return;
 			//resetTimer.stop();
 			Mouse.show();
 			s.removeChild(this);
 		}
 		
-		private function stealTop(e:Event) {
+		private function stealTop(e:Event):void {
 			s.setChildIndex(this,s.numChildren-1);
 		}
 	}

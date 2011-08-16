@@ -17,7 +17,7 @@
 		private var points:uint;
 		private var logPoints:uint;
 		
-		private function buildExponentials(points:uint) {
+		private function buildExponentials(points:uint):void {
 			
 			var i:uint;
 			
@@ -29,7 +29,7 @@
 			var sqrtPoints:Number = Math.sqrt(points);
 			// calculate binary log
 			
-			var tempPoints=points-1;
+			var tempPoints:int=points-1;
 			while (tempPoints != 0)	{
 				tempPoints >>= 1;
 				logPoints++;
@@ -79,7 +79,7 @@
 			posMap[points-1] = points-1;
 		}
 		
-		public function loadSamples(b:ByteArray) {
+		public function loadSamples(b:ByteArray):void {
 			
 			values=new Vector.<Complex>();
 			values.length=points;
@@ -93,10 +93,10 @@
 			
 		}
 		
-		public function unloadSamples(b:ByteArray) {
+		public function unloadSamples(b:ByteArray):void {
 			
 			for(var i:uint=0;i<points;i++) {
-				var sample=values[posMap[i]].real;
+				var sample:Number=values[posMap[i]].real;
 				b.writeFloat(sample);
 				CONFIG::DOUBLE_READ {
 					b.writeFloat(sample)
@@ -109,11 +109,11 @@
 			buildExponentials(points);
 		}
 		
-		public function transform() {
+		public function transform():void {
 			_transform(exponentials);
 		}
 		
-		public function _transform(exponents:Vector.<Vector.<Complex> >) {
+		public function _transform(exponents:Vector.<Vector.<Complex> >):void {
 			
 			/*
 				Fast fouirer transform class based on code copyright to Reliable Software 2006 (unknown license)
@@ -161,7 +161,7 @@
 			
 		}
 		
-		public function oldreverseTransform() {
+		public function oldreverseTransform():void {
 			
 			var step:uint = 1;
 			for (var level:uint = 1; level <= logPoints; level++)	{
@@ -200,7 +200,7 @@
 			return 44100/points*point;
 		}
 		
-		public function freqToPoint(freq:Number) {
+		public function freqToPoint(freq:Number):uint {
 			return points * freq / 44100;
 		}
 	}

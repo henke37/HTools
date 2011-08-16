@@ -9,16 +9,16 @@
 	
 	public class SingletonSWF extends EventDispatcher {
 		public var isServer:Boolean=true;
-		var conprefix:String;
+		private var conprefix:String;
 		
 		//client only
-		public var ID;
-		var serverToClient:LocalConnection;
+		public var ID:uint;
+		private var serverToClient:LocalConnection;
 		
 		//server only
-		var masterCon:LocalConnection;
-		var clients:Array;
-		var clientCons:Dictionary;
+		private var masterCon:LocalConnection;
+		private var clients:Array;
+		private var clientCons:Dictionary;
 		
 		public function SingletonSWF(conprefix_p:String="singleton") {
 			conprefix=conprefix_p;
@@ -35,13 +35,13 @@
 			}
 		}
 		
-		private function initServer() {
+		private function initServer():void {
 			clients=[];
 			clientCons=new Dictionary();
 			ID=0;
 		}
 		
-		private function initClient() {
+		private function initClient():void {
 			var newID:uint;
 			
 			serverToClient=new LocalConnection();
@@ -60,11 +60,11 @@
 			
 		}
 		
-		public function dispatch(e:String) {
+		public function dispatch(e:String):void {
 			dispatchEvent(new SingletonSWF_Event(e));
 		}
 		
-		public function registerClient(newID) {
+		public function registerClient(newID:uint):void {
 			var newCon:LocalConnection=new LocalConnection();
 			newCon.addEventListener(StatusEvent.STATUS,onStatus,false,0,false);
 			clientCons[newCon]=newID;
@@ -73,39 +73,39 @@
 			dispatchEvent(new Event("newclient"));//todo, make a custom event object
 		}
 		
-		private function onStatus(e:StatusEvent) {
+		private function onStatus(e:StatusEvent):void {
 			if(e.level=="error") {
-				var ID=clientCons[e.currentTarget];
+				var ID:uint=clientCons[e.currentTarget];
 				delete clients[ID];
 			}
 		}
 		
-		public function broadcastString(m:String,includeSelf:Boolean=true) {
+		public function broadcastString(m:String,includeSelf:Boolean=true):void {
 			remoteBroadcastString(ID+"@"+m);
 			if(includeSelf) {
 				dispatch(m);
 			}
 		}
 		
-		public function remoteBroadcastString(m:String) {
+		public function remoteBroadcastString(m:String):void {
 			trace(m);
 			var atpos:int=m.indexOf("@");
 			var senderID:int=int(m.substr(0,atpos));
 			m=m.substr(atpos+1);
 			if(isServer) {
-				for each(var client in clients) {
-					if(senderID==client["id"]) {
+				for each(var client:Object in clients) {
+					if(senderID==client.id) {
 						continue;
 					}
 					try {
-						var con:LocalConnection=client["con"] as LocalConnection;
+						var con:LocalConnection=client.con as LocalConnection;
 						con.send(
-							conprefix+"_client"+client["id"],
+							conprefix+"_client"+client.id,
 							"dispatch",
 							m
 						);
 					} catch (e:Error) {
-						delete clients[client["id"]];
+						delete clients[client.id];
 					}
 				}
 				if(senderID!=0) {

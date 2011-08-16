@@ -52,7 +52,7 @@
 			sock.connect(host,port);
 		}
 		
-		private function onConnect(e:Event) {
+		private function onConnect(e:Event):void {
 			if(servpass!="") {
 				sendCommand("PASS",[servpass]);
 			}
@@ -70,23 +70,23 @@
 			addEventListener("ircevent_353",onNamesEntry,false,0,false);
 		}
 		
-		public function join(channel:String,password:String=""){
+		public function join(channel:String,password:String=""):void {
 			sendCommand("JOIN",[channel,password]);
 		}
 		
-		public function msg(targets_p:Object,message:String) {
+		public function msg(targets_p:Object,message:String):void {
 			var targets:String=targetsToString(targets_p);
 			sendCommand("PRIVMSG",[targets,message]);
 		}
 		
-		public function notice(targets_p:Object,message:String) {
+		public function notice(targets_p:Object,message:String):void {
 			var targets:String=targetsToString(targets_p);
 			sendCommand("NOTICE",[targets,message]);
 		}
 		
-		private function targetsToString(targets:Object) {
+		private function targetsToString(targets:Object):String {
 			if(targets is String) {
-				return targets;
+				return String(targets);
 			} else if(targets is Array) {
 				return (targets as Array).join(",");
 			} else {
@@ -94,8 +94,8 @@
 			}
 		}
 		
-		public function onLine(e:LineSocketEvent) {
-			var prefix;
+		public function onLine(e:LineSocketEvent):void {
+			var prefix:Sender;
 			var line:String=e.line;
 			var spacePos:int;
 			if(line.charAt(0)==":") {
@@ -147,13 +147,13 @@
 				
 		}
 		
-		private function sendCommand(command:String,args:Array) {
+		private function sendCommand(command:String,args:Array):void {
 			var outLine:String=command;
 			
 			if(args.length>0) {
-				var lastArg=args.pop();
+				var lastArg:String=args.pop();
 				
-				for each(var arg in args) {
+				for each(var arg:String in args) {
 					outLine+=" ";
 					outLine+=arg;
 				}
@@ -176,7 +176,7 @@
 			}
 		}
 		
-		private function getSender(name:String) {
+		private function getSender(name:String):Sender {
 			if(isChannelName(name)) {
 				return getChannel(name);
 			} else {
@@ -184,7 +184,7 @@
 			}
 		}
 		
-		private function getChannel(name:String) {
+		private function getChannel(name:String):Channel {
 			if(channels[name]) {
 				return channels[name];
 			} else {
@@ -192,7 +192,7 @@
 			}
 		}
 		
-		private function getServer(name:String) {
+		private function getServer(name:String):Server {
 			if(servers[name]) {
 				return servers[name];
 			} else {
@@ -200,7 +200,7 @@
 			}
 		}
 		
-		private function getUser(name:String) {
+		private function getUser(name:String):User {
 			if(users[name]) {
 				return users[name];
 			} else {
@@ -208,25 +208,25 @@
 			}
 		}
 		
-		private function onJoin(e:IRCEvent) {
+		private function onJoin(e:IRCEvent):void {
 			var channel:Channel=getChannel(e.args[0]);
 			if(e.prefix==this) {
 				joinedChannels[channel.name]=channel;
 			}
 			channel.users[e.prefix.name]=e.prefix;
-			dispatchEvent(new Join(e.prefix, channel));
+			dispatchEvent(new Join(User(e.prefix), channel));
 		}
 		
-		private function onPart(e:IRCEvent) {
+		private function onPart(e:IRCEvent):void {
 			var channel:Channel=getChannel(e.args[0]);
 			if(e.prefix==this) {
 				delete joinedChannels[channel.name];
 			}
 			delete channel.users[e.prefix.name];
-			dispatchEvent(new Part(e.prefix, channel));
+			dispatchEvent(new Part(User(e.prefix), channel));
 		}
 		
-		private function onNick(e:IRCEvent) {
+		private function onNick(e:IRCEvent):void {
 			var oldNick:String=e.prefix.name;
 			var newNick:String=e.prefix.name=e.args[0];
 			
@@ -242,10 +242,10 @@
 			
 		}
 		
-		private function onPrivmsg(e:IRCEvent) {
+		private function onPrivmsg(e:IRCEvent):void {
 			var sender:Sender=getSender(e.args[0]);
 			var message:String=e.args[1];
-			var source=e.prefix;
+			var source:Sender=e.prefix;
 			
 			if(sender is User) {
 				dispatchEvent(new PM(sender,source,message));
@@ -254,21 +254,21 @@
 			}
 		}
 		
-		private function onTopic(e:IRCEvent) {
+		private function onTopic(e:IRCEvent):void {
 			var channel:Channel=getChannel(e.args[0]);
 			var topic:String=e.args[1];
 			channel.topic=topic;
 		}
 		
-		private function onPing(e:IRCEvent) {
+		private function onPing(e:IRCEvent):void {
 			sendCommand("PONG",e.args);
 		}
 		
-		private function onLine_trace(e:LineSocketEvent) {
+		private function onLine_trace(e:LineSocketEvent):void {
 			trace("In: "+e.line);
 		}
 		
-		private function onCapabilities(e:IRCEvent) {
+		private function onCapabilities(e:IRCEvent):void {
 			e.args.pop();//last argument is human readable trash
 			
 			for each(var capabilityRaw:String in e.args) {
@@ -297,8 +297,8 @@
 			}
 		}
 		
-		private function onNamesEntry(e:IRCEvent) {
-			var channel=getChannel(e.args[0]);
+		private function onNamesEntry(e:IRCEvent):void {
+			var channel:Channel=getChannel(e.args[0]);
 			
 			for each(var user:String in e.args[1].split(" ")) {
 				if(channelAccessPrefixes.hasOwnProperty(user.charAt(0))) {

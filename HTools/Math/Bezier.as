@@ -14,7 +14,7 @@
 		public var x5:Number,y5:Number; */
 		public var x6:Number,y6:Number;
 		
-		public function Beizer() {}
+		public function Bezier() {}
 		
 		public function calcT():void {
 			t=1-r;
@@ -23,13 +23,13 @@
 		public function calcRFromFourXPoints():void {
 			
 			var divisor:Number=x3-2*x2-x1;
-			var halfP=2*x2/(divisor*2);
-			var q=(x1-x6)/divisor;
+			var halfP:Number=2*x2/(divisor*2);
+			var q:Number=(x1-x6)/divisor;
 			
-			var rooted=Math.sqrt(halfP*halfP - q);
+			var rooted:Number=Math.sqrt(halfP*halfP - q);
 			//var r=-halfP +- rooted;
-			var r1=-halfP + rooted;
-			var r2=-halfP - rooted;
+			var r1:Number=-halfP + rooted;
+			var r2:Number=-halfP - rooted;
 			
 			//trace(r1,r2);
 			

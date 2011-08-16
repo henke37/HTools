@@ -3,11 +3,11 @@
 	import HTools.IRC.*;
 	
 	public class User extends Sender {
-		var ident:String;
-		var longName:String;
-		var host:String;
+		public var ident:String;
+		public var longName:String;
+		public var host:String;
 		
-		function User(name_p,ident_p="",host_p="",longName_p="") {
+		function User(name_p:String,ident_p:String="",host_p:String="",longName_p:String="") {
 			super(name_p);
 			ident=ident_p;
 			host=host_p;

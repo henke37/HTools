@@ -5,9 +5,9 @@
 		
 		public var command:String;
 		public var args:Array;
-		public var prefix;
+		public var prefix:Sender;
 		
-		function IRCEvent(prefix_p,command_p:String,args_p:Array) {
+		function IRCEvent(prefix_p:Sender,command_p:String,args_p:Array) {
 			prefix=prefix_p;
 			command=command_p;
 			args=args_p;

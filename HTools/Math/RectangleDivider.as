@@ -29,7 +29,7 @@
 		public static function xDivide(original:Rectangle,ratios:Vector.<Number>):Vector.<Rectangle> {
 			var o:Vector.<Rectangle>=new Vector.<Rectangle>();
 			var xPos:Number=0;
-			for each(var ratio in ratios) {
+			for each(var ratio:Number in ratios) {
 				o.push(new Rectangle(xPos,original.y,original.width*ratio,original.height));
 				xPos+=original.width*ratio;
 			}
@@ -40,7 +40,7 @@
 		public static function yDivide(original:Rectangle,ratios:Vector.<Number>):Vector.<Rectangle> {
 			var o:Vector.<Rectangle>=new Vector.<Rectangle>();
 			var yPos:Number=0;
-			for each(var ratio in ratios) {
+			for each(var ratio:Number in ratios) {
 				o.push(new Rectangle(original.x,yPos,original.width,original.height*ratio));
 				yPos+=original.height*ratio;
 			}
@@ -49,7 +49,7 @@
 		}
 		
 		public static function leftCut(original:Rectangle,ammount:Number):Rectangle {
-			var rect=new Rectangle(original.x,original.y,ammount,original.height);
+			var rect:Rectangle=new Rectangle(original.x,original.y,ammount,original.height);
 			original.left+=ammount+1;
 			return rect;
 		}

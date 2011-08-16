@@ -7,8 +7,8 @@
 	import HTools.LineSocketEvent;
 	
 	public class LineSocket extends EventDispatcher {
-		var sock:Socket;
-		var readBuf:ByteArray;
+		private var sock:Socket;
+		private var readBuf:ByteArray;
 		
 		public function LineSocket(host:String="",port:int=0) {
 			sock=new Socket();
@@ -25,7 +25,7 @@
 			}
 		}
 		
-		private function anyEvent(e:Event) {
+		private function anyEvent(e:Event):void {
 			dispatchEvent(e);
 		}
 		
@@ -53,7 +53,7 @@
 								readBuf.readUTFBytes(i).substr(0,-1)
 							)
 						);
-						var newBuf=new ByteArray();
+						var newBuf:ByteArray=new ByteArray();
 						readBuf.position=i+2;
 						readBuf.readBytes(newBuf);
 						readBuf.clear();

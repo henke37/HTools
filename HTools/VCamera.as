@@ -34,7 +34,7 @@
 			trace("new cam");
 		}
 		
-		private function added(e:Event=null) {
+		private function added(e:Event=null):void {
 			if(parent.blendMode==BlendMode.NORMAL) {
 				//if there isn't any blendmode set yet,
 				//set it as layer so that possible alpha rendering actually looks good
@@ -45,7 +45,7 @@
 			
 		}
 		
-		private function removed(e:Event) {
+		private function removed(e:Event):void {
 			removeEventListener(Event.ENTER_FRAME,eFrame,false);
 			parent.transform.matrix=new Matrix();
 			parent.transform.colorTransform=new ColorTransform();
@@ -53,11 +53,11 @@
 		}
 			
 		
-		private function eFrame(e:Event) {
+		private function eFrame(e:Event):void {
 			stage.invalidate();
 		}
 		
-		private function onRend(e:Event) {
+		private function onRend(e:Event):void {
 			
 			//set up the movement/rotation data
 			//first make a copy so that we don't corrupt the camera position

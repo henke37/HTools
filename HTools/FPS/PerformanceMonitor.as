@@ -45,7 +45,7 @@
 			
 			contextMenu=new ContextMenu();
 			
-			var logEntry=new ContextMenuItem("Log");
+			var logEntry:ContextMenuItem=new ContextMenuItem("Log");
 			logEntry.addEventListener(ContextMenuEvent.MENU_ITEM_SELECT,doLog);
 			contextMenu.customItems.push(logEntry);
 			
@@ -128,7 +128,7 @@
 			renderTime=getTimer();
 		}
 		
-		private function enter(e:Event) {
+		private function enter(e:Event):void {
 			
 			prevEnterTime=enterTime;
 			enterTime=getTimer();
@@ -156,7 +156,7 @@
 			redraw();
 		}
 		
-		private function doLog(e:Event) {
+		private function doLog(e:Event):void {
 			if(logging) {				
 				saveRef=new FileReference();
 				saveRef.save(logFile,"performanceLog.csv");
