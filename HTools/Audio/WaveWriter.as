@@ -2,6 +2,7 @@
 	
 	import flash.utils.*;
 	
+	/** Writes samples to a wave file. */
 	public class WaveWriter {
 		
 		
@@ -191,6 +192,10 @@
 				}//end while
 			}//end if mono
 			writePointer=outBuffer.position;
+		}
+		
+		public function destroy():void {
+			outBuffer.clear();
 		}
 		
 		public static function numberTo8bit(x:Number):uint {

@@ -2,10 +2,14 @@
 	
 	import flash.utils.*;
 	
+	/** Resamples audio by either duplicating samples or by skiping samples. */
 	public class HoldResampler implements Resampler {
 		
+		/** The callback used to read samples from the input.*/
 		public var source:Function;
+		/** The samplerate of the output signal.*/
 		public var outputRate:uint;
+		/** The samplerate of the input signal. */
 		public var inputRate:uint;
 		
 		
@@ -26,6 +30,8 @@
 		}
 		
 		public function reset():void {
+			left=0;
+			right=0;
 			buff.length=0;
 			score=0;
 			leftInBuff=0;

@@ -4,6 +4,9 @@
 	import flash.utils.*;
 	import flash.text.*;
 	
+	/** Debuging aid that dumps the contents of the display tree into an idiot proof xml format.
+	@return The XML tree for the contents.
+	@param obj The DisplayObject to start the dump from. */
 	public function listDisplay(obj:DisplayObject):XML {
 		if(!obj) return <null />;
 		var type:String=getQualifiedClassName(obj).replace("::",".");

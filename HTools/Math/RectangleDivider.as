@@ -1,7 +1,7 @@
 ﻿package HTools.Math {
 	
 	import flash.geom.*;
-	
+	/** Utility class that provides various ways to divide Rectangles.*/
 	public class RectangleDivider {
 
 		public function RectangleDivider() {

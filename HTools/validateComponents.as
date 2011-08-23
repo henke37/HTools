@@ -3,6 +3,8 @@
 	import fl.core.*;
 	import flash.display.*;
 	
+	/** Function to quickly ensure that all flash components have had their layout completed so that they can be properly measured.
+	@param obj The object to validate components on. */
 	public function validateComponents(obj:DisplayObject):void {
 		if(!obj) return;
 		
