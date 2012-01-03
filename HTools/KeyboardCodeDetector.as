@@ -37,6 +37,8 @@
 		private function typed(e:KeyboardEvent):void {
 			if(ignoreTextFields && e.target is TextField) return;
 			
+			if(!e.charCode) return;//modifier keys don't count
+			
 			codeBuff=codeBuff+String.fromCharCode(e.charCode);
 			if(codeBuff.length>longestCode) {
 				codeBuff=codeBuff.substr(codeBuff.length-longestCode);
