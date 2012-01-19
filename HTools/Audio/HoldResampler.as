@@ -7,10 +7,9 @@
 		
 		/** The callback used to read samples from the input.*/
 		public var source:Function;
-		/** The samplerate of the output signal.*/
-		public var outputRate:uint;
-		/** The samplerate of the input signal. */
-		public var inputRate:uint;
+		
+		private var _outputRate:uint;
+		private var _inputRate:uint;
 		
 		
 		private var score:int;
@@ -36,6 +35,12 @@
 			score=0;
 			leftInBuff=0;
 		}
+		
+		public function set inputRate(r:uint):void { _inputRate=r; }
+		public function get inputRate():uint { return _inputRate; }
+		
+		public function set outputRate(r:uint):void { _outputRate=r; }
+		public function get outputRate():uint { return _outputRate; }
 		
 		private var left:Number,right:Number;
 		
