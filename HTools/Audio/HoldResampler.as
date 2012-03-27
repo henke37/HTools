@@ -42,15 +42,19 @@
 		public function set outputRate(r:uint):void { _outputRate=r; }
 		public function get outputRate():uint { return _outputRate; }
 		
+		private function get ratio():Number { return _outputRate/_inputRate; }
+		
 		private var left:Number,right:Number;
 		
-		public function generate(ob:ByteArray,genLength:uint):uint {
+		public function generate(ob:ByteArray,samples:uint):uint {
 			
 			var i:uint;
 			
 			const readSize:uint=4000;
 			
-			do {
+			var genLength:uint=samples;
+			
+			outer: do {
 				
 				for(;score<=0;score+=outputRate) {
 				
@@ -59,8 +63,17 @@
 						var readLen:uint=source(buff,readSize);
 						buff.position=0;
 						
+						if(readLen==0) {
+							leftInBuff=0;
+							genLength=0
+							break outer;
+						}
+						
 						leftInBuff=readLen;
-						if(readLen<readSize) genLength=leftInBuff;
+						if(readLen<readSize) {
+							genLength=leftInBuff*ratio+i;
+							if(genLength>samples) genLength=samples;
+						}
 					}
 					
 					left=buff.readFloat();
@@ -68,8 +81,6 @@
 					
 					if(leftInBuff) {
 						--leftInBuff;
-					} else {
-						break;
 					}
 				}
 				
@@ -78,6 +89,8 @@
 					ob.writeFloat(right);
 				}
 			} while(i<genLength);
+			
+			if(i>samples) throw new Error("Generated too many samples!");
 			
 			return i;
 		}
