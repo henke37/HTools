@@ -68,6 +68,7 @@
 			addEventListener("ircevent_PING",onPing,false,0,false);
 			addEventListener("ircevent_005",onCapabilities,false,0,false);
 			addEventListener("ircevent_353",onNamesEntry,false,0,false);
+			addEventListener("ircevent_376",onMotdOver);
 		}
 		
 		public function join(channel:String,password:String=""):void {
@@ -95,7 +96,7 @@
 		}
 		
 		public function onLine(e:LineSocketEvent):void {
-			var prefix:Sender;
+			var prefix;
 			var line:String=e.line;
 			var spacePos:int;
 			if(line.charAt(0)==":") {
@@ -118,6 +119,11 @@
 				
 				line=line.substr(spacePos+1);
 				
+			} else {
+				spacePos = line.indexOf(" ");
+				prefix = getServer(line.substr(0,spacePos-1));
+				
+				line=line.substr(spacePos+1);
 			}
 			
 			spacePos=line.indexOf(" ");
@@ -151,9 +157,9 @@
 			var outLine:String=command;
 			
 			if(args.length>0) {
-				var lastArg:String=args.pop();
+				var lastArg=args.pop();
 				
-				for each(var arg:String in args) {
+				for each(var arg in args) {
 					outLine+=" ";
 					outLine+=arg;
 				}
@@ -213,17 +219,22 @@
 			if(e.prefix==this) {
 				joinedChannels[channel.name]=channel;
 			}
-			channel.users[e.prefix.name]=e.prefix;
-			dispatchEvent(new Join(User(e.prefix), channel));
+			
+			var user:User=User(e.prefix);
+			
+			channel.users[e.prefix.name]=user;
+			dispatchEvent(new Join(user, channel));
 		}
 		
 		private function onPart(e:IRCEvent):void {
 			var channel:Channel=getChannel(e.args[0]);
-			if(e.prefix==this) {
+			var user:User=User(e.prefix);
+			
+			if(user==this) {
 				delete joinedChannels[channel.name];
 			}
-			delete channel.users[e.prefix.name];
-			dispatchEvent(new Part(User(e.prefix), channel));
+			delete channel.users[user.name];
+			dispatchEvent(new Part(user, channel));
 		}
 		
 		private function onNick(e:IRCEvent):void {
@@ -245,7 +256,7 @@
 		private function onPrivmsg(e:IRCEvent):void {
 			var sender:Sender=getSender(e.args[0]);
 			var message:String=e.args[1];
-			var source:Sender=e.prefix;
+			var source=e.prefix;
 			
 			if(sender is User) {
 				dispatchEvent(new PM(sender,source,message));
@@ -298,7 +309,7 @@
 		}
 		
 		private function onNamesEntry(e:IRCEvent):void {
-			var channel:Channel=getChannel(e.args[0]);
+			var channel=getChannel(e.args[0]);
 			
 			for each(var user:String in e.args[1].split(" ")) {
 				if(channelAccessPrefixes.hasOwnProperty(user.charAt(0))) {
@@ -308,7 +319,10 @@
 				channel.users[user]=getUser(user);
 			}
 		}
-					
+		
+		private function onMotdOver(e:Event):void {
+			dispatchEvent(new Event("Connected"));
+		}
 	}
 }
 				
