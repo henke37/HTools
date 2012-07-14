@@ -142,7 +142,7 @@
 			outBuffer.position=writePointer;
 			outBuffer.endian=Endian.LITTLE_ENDIAN;
 			
-			if(stereo && useFloat && bitsPerSample==32 && sb.endian==Endian.LITTLE_ENDIAN) {
+			if(useFloat && bitsPerSample==32 && sb.endian==Endian.LITTLE_ENDIAN) {
 				//endianness missmatch prevents a fast copy
 				outBuffer.writeBytes(sb);
 			} else if(stereo) {			
