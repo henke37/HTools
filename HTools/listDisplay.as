@@ -36,7 +36,7 @@
 		}
 		
 		var btn:SimpleButton=obj as SimpleButton;		
-		if(btn) {
+		if(btn && verbosity>=1) {
 			var state:XML;
 			
 			state=listDisplay(btn.upState,verbosity);
