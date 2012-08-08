@@ -7,7 +7,7 @@
 	/** Debuging aid that dumps the contents of the display tree into an idiot proof xml format.
 	@return The XML tree for the contents.
 	@param obj The DisplayObject to start the dump from. */
-	public function listDisplay(obj:DisplayObject):XML {
+	public function listDisplay(obj:DisplayObject,verbosity:uint=0):XML {
 		if(!obj) return <null />;
 		var type:String=getQualifiedClassName(obj).replace("::",".");
 		var out:XML=<{type} />;
@@ -21,30 +21,73 @@
 		
 			for(var i:uint;i<container.numChildren;++i) {
 				var child:DisplayObject=container.getChildAt(i);
-				out.appendChild(listDisplay(child));
+				out.appendChild(listDisplay(child,verbosity));
 			}
 		}
 		
+		var mc:MovieClip=obj as MovieClip;
+		if(mc) {
+			out.@currentFrame=mc.currentFrame;
+		}
+		
 		var tf:TextField=obj as TextField;		
-		if(tf) {
+		if(tf && verbosity>=3) {
 			out.appendChild(tf.htmlText);
 		}
 		
 		var btn:SimpleButton=obj as SimpleButton;		
 		if(btn) {
-			out.appendChild(listDisplay(btn.upState));
-			out.appendChild(listDisplay(btn.overState));
-			out.appendChild(listDisplay(btn.downState));
-			out.appendChild(listDisplay(btn.hitTestState));
+			var state:XML;
+			
+			state=listDisplay(btn.upState,verbosity);
+			state.@buttonState="upState";
+			out.appendChild(state);
+			
+			state=listDisplay(btn.overState,verbosity);
+			state.@buttonState="overState";
+			out.appendChild(state);
+			
+			state=listDisplay(btn.upState,verbosity);
+			state.@buttonState="downState";
+			out.appendChild(state);
+			
+			state=listDisplay(btn.hitTestState,verbosity);
+			state.@buttonState="hitTestState";
+			out.appendChild(state);
 		}
 		
 		var st:StaticText=obj as StaticText;
-		if(st) {
+		if(st && verbosity>=3) {
 			out.appendChild(st.text);
+		}
+		
+		if(verbosity>=7) {
+			var dd:XML=describeType(obj);
+			
+			if(verbosity < 50) {
+				cleanDescribeType(dd);
+			}
+			
+			out.appendChild(dd);
 		}
 		
 		return out;
 	}
+}
+
+function cleanDescribeType(dd:XML):void {
+	var newChildren:XML=<junk />;
+	for each(var child:XML in dd.children()) {
+		if(child.@declaredBy.length()>0) {
+			if(String(child.@declaredBy).match(/^(flash|fl|flashx)\./)) {
+				continue;
+			}
+		}
+		
+		newChildren.appendChild(child);
+	}
+	
+	dd.setChildren(newChildren.children());
 }
 		
 			
