@@ -12,8 +12,8 @@
 		
 		public static const subHeaderSize:uint=4;
 
-		public function LISTChunk(listType:String) {
-			super("LIST");
+		public function LISTChunk(listType:String,chunkType:String="LIST") {
+			super(chunkType);
 			
 			if(!listType || listType.length!=4) throw new ArgumentError("Invalid listType!");
 			this.listType=listType;
