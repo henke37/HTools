@@ -1,0 +1,126 @@
+﻿package HTools.Starling {
+	
+	import starling.display.*;
+	import starling.textures.*;
+	
+	import flash.display.*;
+	import flash.geom.*;
+	
+	public class AtlasGen {
+		
+		public var atlas:TextureAtlas;
+		public var bmd:BitmapData;
+		private var texture:Texture;
+		
+		private var mc:flash.display.DisplayObject;
+		
+		private var totalBounds:Rectangle;
+		
+		private var scaleFactor:Number=1;
+		private var padding:Number=1;
+		
+		private var frames:Vector.<FrameEntry>;
+		
+		private var lastX:Number=0;
+		private var lastY:Number=0;
+		private var lineHeight:Number=0;
+
+		public function AtlasGen(mc:flash.display.DisplayObject,width:uint,height:uint) {
+			this.mc=mc;
+			
+			frames=new Vector.<FrameEntry>();
+			
+			bmd=new BitmapData(width,height,true,0x00000000);
+			totalBounds=new Rectangle(0,0,width,height);
+		}
+		
+		public function drawFrame():void {
+			var currFrameRect:Rectangle=mc.getBounds(mc);
+			//trace("currFrameRect",currFrameRect);
+			
+			var frameRect:Rectangle=currFrameRect.clone();
+			frameRect.offset(-currFrameRect.left,-currFrameRect.top);
+			frameRect.x*=scaleFactor;
+			frameRect.y*=scaleFactor;
+			frameRect.width*=scaleFactor;
+			frameRect.height*=scaleFactor;
+			frameRect.inflate(padding,padding);
+
+			frameRect=fitFrameRect(frameRect);
+			
+			var drawM:Matrix=new Matrix();
+			drawM.translate(-currFrameRect.x,-currFrameRect.y);
+			drawM.scale(scaleFactor,scaleFactor);
+			drawM.translate(frameRect.x,frameRect.y);
+			
+			bmd.draw(mc,drawM,null,null,frameRect);
+			
+			var frameEnt:FrameEntry=new FrameEntry();
+			frameEnt.rect=frameRect;
+			frameEnt.xOffset=currFrameRect.left;
+			frameEnt.yOffset=currFrameRect.top;
+			
+			frames.push(frameEnt);
+		}
+		
+		private function fitFrameRect(frameRect:Rectangle):Rectangle {
+			frameRect.x=lastX;
+			frameRect.y=lastY;
+			
+			if(!totalBounds.containsRect(frameRect)) {
+				lastY+=lineHeight;
+				lineHeight=0;
+				lastX=0;
+				
+				frameRect.x=lastX;
+				frameRect.y=lastY;
+			}
+			
+			lineHeight=Math.max(frameRect.height,lineHeight);
+			lastX+=frameRect.width;
+			
+			trace("frameRect",frameRect);
+			
+			if(frameRect.x<0 || frameRect.y<0) throw new Error("Framerect out of bounds!");
+			
+			return frameRect;
+		}
+		
+		public function buildStarling(mipMaps:Boolean=false):void {
+			texture=Texture.fromBitmapData(bmd,mipMaps);
+			buildAtlas();
+		}
+		
+		public function buildSeq(startFrame:uint,endFrame:uint):ImageSequence {
+			var frameSet:Vector.<FrameEntry>=frames.slice(startFrame,endFrame);
+			var seq:ImageSequence=new ImageSequence(frameSet);
+			
+			return seq;
+		}
+		
+		public function get length():uint { return frames.length; }
+		
+		private function buildAtlas():void {
+			atlas=new TextureAtlas(texture);
+			
+			const frameC:uint=frames.length;
+			for(var i:uint=0;i<frameC;++i) {
+				var frame:FrameEntry=frames[i];
+				
+				var region:Rectangle=frame.rect;
+				var unpadded:Rectangle=region.clone();
+				unpadded.inflate(-padding,-padding);
+				
+				if(region.x<0 || region.y<0) throw new Error("Framerect out of bounds!");				
+				
+				trace(region);
+				var texName:String="Frame"+i;
+				atlas.addRegion(texName,unpadded);//,region);
+				
+				frame.tex=atlas.getTexture(texName);
+			}
+		}
+
+	}
+	
+}
