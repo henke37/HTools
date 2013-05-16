@@ -16,14 +16,24 @@
 		
 		public var ignoreTextFields:Boolean=true;
 		
+		public var debugCodes:Boolean;
+		
 		private var codeBuff:String="";
 
 		public function KeyboardCodeDetector(stage:Stage) {
 			this.stage=stage;
 			
-			stage.addEventListener(KeyboardEvent.KEY_DOWN,typed);
-			
 			codes={};
+			
+			enable();
+		}
+		
+		public function enable():void {
+			stage.addEventListener(KeyboardEvent.KEY_DOWN,typed);
+		}
+		
+		public function disable():void {
+			stage.removeEventListener(KeyboardEvent.KEY_DOWN,typed);
 		}
 		
 		public function addCode(code:String,listener:Function):void {
@@ -76,7 +86,7 @@
 				codeBuff=codeBuff.substr(codeBuff.length-longestCode);
 			}
 			
-			trace(codeBuff);
+			if(debugCodes) trace(codeBuff);
 			
 			for(var code:String in codes) {
 				if(code.length>codeBuff.length) continue;
