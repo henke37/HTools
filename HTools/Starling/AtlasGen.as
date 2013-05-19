@@ -12,7 +12,7 @@
 		public var bmd:BitmapData;
 		private var texture:Texture;
 		
-		private var mc:flash.display.DisplayObject;
+		public var source:flash.display.DisplayObject;
 		
 		private var totalBounds:Rectangle;
 		
@@ -24,9 +24,10 @@
 		private var lastX:Number=0;
 		private var lastY:Number=0;
 		private var lineHeight:Number=0;
+		
+		public var rasterHook:Function;
 
-		public function AtlasGen(mc:flash.display.DisplayObject,width:uint,height:uint) {
-			this.mc=mc;
+		public function AtlasGen(width:uint,height:uint) {
 			
 			frames=new Vector.<FrameEntry>();
 			
@@ -34,8 +35,25 @@
 			totalBounds=new Rectangle(0,0,width,height);
 		}
 		
+		public function drawMC(mc:flash.display.MovieClip):ImageSequence {
+			source=mc;
+			
+			const startFrame:uint=frames.length;
+			for(var i:uint=1;i<=mc.totalFrames;++i) {
+				
+				drawFrame();
+				mc.nextFrame();
+				if(Boolean(rasterHook)) rasterHook(i);
+			}
+			
+			const endFrame:uint=length;
+			
+			const seq:ImageSequence=buildSeq(startFrame,endFrame);
+			return seq;
+		}
+		
 		public function drawFrame():void {
-			var currFrameRect:Rectangle=mc.getBounds(mc);
+			var currFrameRect:Rectangle=source.getBounds(source);
 			//trace("currFrameRect",currFrameRect);
 			
 			var frameRect:Rectangle=currFrameRect.clone();
@@ -53,7 +71,7 @@
 			drawM.scale(scaleFactor,scaleFactor);
 			drawM.translate(frameRect.x,frameRect.y);
 			
-			bmd.draw(mc,drawM,null,null,frameRect);
+			bmd.draw(source,drawM,null,null,frameRect);
 			
 			var frameEnt:FrameEntry=new FrameEntry();
 			frameEnt.rect=frameRect;
@@ -120,6 +138,8 @@
 				frame.tex=atlas.getTexture(texName);
 			}
 		}
+		
+		
 
 	}
 	
