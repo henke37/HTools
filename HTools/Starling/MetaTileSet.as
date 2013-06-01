@@ -12,17 +12,15 @@
 			animations=new Vector.<AnimatedTile>();
 		}
 		
-		public function addDrawing(drawing:DisplayObject):void {
+		public function addDrawing(drawing:DisplayObject,atts:Object=null):Object {
 			if(drawing is MovieClip) {
-				drawMC(MovieClip(drawing));
+				return drawMC(MovieClip(drawing),atts);
 			} else {
-				var bmd:BitmapData=new BitmapData(drawing.width,drawing.height);
-				bmd.draw(drawing);
-				buildAndAddMetaTile(bmd);
+				return buildAndAddMetaTileFromDisplayObject(drawing,atts);
 			}
 		}
 		
-		private function drawMC(drawing:MovieClip):AnimatedTile {
+		public function drawMC(drawing:MovieClip,atts:Object=null):AnimatedTile {
 			var anim:AnimatedTile=new AnimatedTile();
 			const frameC:uint=drawing.totalFrames-1;
 			anim.frames.length=frameC;
@@ -33,7 +31,7 @@
 				
 				drawing.nextFrame();
 				
-				var metaTile:MetaTile=buildAndAddMetaTile(bmd);
+				var metaTile:MetaTile=buildAndAddMetaTileFromBitmapData(bmd,atts);
 				metaTile.animation=anim;
 				
 				var frame:AnimatedTileFrame=new AnimatedTileFrame(metaTile);
@@ -44,10 +42,16 @@
 			
 			return anim;
 		}
+		
+		public function buildAndAddMetaTileFromDisplayObject(drawing:DisplayObject,atts=null):MetaTile {
+			var bmd:BitmapData=new BitmapData(drawing.width,drawing.height);
+			bmd.draw(drawing);
+			return buildAndAddMetaTileFromBitmapData(bmd,atts);
+		}
 
 		/**
 		@return The created MetaTile*/
-		public function buildAndAddMetaTile(baseBMD:BitmapData):MetaTile {
+		public function buildAndAddMetaTileFromBitmapData(baseBMD:BitmapData,atts:Object=null):MetaTile {
 			var tilesX:uint=Math.ceil(baseBMD.width/tileWidth);
 			var tilesY:uint=Math.ceil(baseBMD.height/tileHeight);
 			
@@ -64,15 +68,33 @@
 					var tileBMD:BitmapData=new BitmapData(tileWidth,tileHeight);
 					tileBMD.copyPixels(baseBMD,src,dst);
 					
-					var tileIndex:uint=addTile(tileBMD);
+					var tile:TileSetTileData=addTile(tileBMD,atts);
 					
-					metaTile.setTile(tileX,tileY,new TileData(tileIndex));
+					metaTile.setTile(tileX,tileY,new TileData(tile.index));
 				}
 			}
 			
 			metaTiles[metaTiles.length]=metaTile;
 			
 			return metaTile;
+		}
+		
+		public function addTileByAttributes(attributes:Object):void {
+			var metaTileClass:Class=attributes.cl;
+			var drawing:DisplayObject=new metaTileClass();
+			
+			addDrawing(drawing,attributes);
+		}
+		
+		protected function markMetaSubtiles(metaTile:MetaTile,attributes:Object):void {
+			for(var tileY:uint=0;tileY<metaTile.height;++tileY) {
+				for(var tileX:uint=0;tileX<metaTile.width;++tileX) {
+					var tileData:TileData=metaTile.tileAt(tileX,tileY);
+					
+					var tile:TileSetTileData=tiles[tileData.tileId];
+					tile.attributes=attributes
+				}
+			}
 		}
 
 	}

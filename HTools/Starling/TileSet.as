@@ -13,10 +13,9 @@
 		public var tileWidth:int;
 		public var tileHeight:int;
 		
-		private var tileBMDs:Vector.<BitmapData>;
-		private var tileTexs:Vector.<Texture>;
-		
-		private var length:uint;
+		public var tiles:Vector.<TileSetTileData>;
+		//private var tileBMDs:Vector.<BitmapData>;
+		//private var tileTexs:Vector.<Texture>;
 		
 		private var masterTex:Texture;
 		
@@ -26,16 +25,21 @@
 			this.tileHeight=tileHeight;
 			this.tileWidth=tileWidth;
 			
-			tileBMDs=new Vector.<BitmapData>();
+			tiles=new Vector.<TileSetTileData>();
 		}
 		
-		public function addTile(tile:BitmapData):uint {
+		public function addTile(tile:BitmapData,atts:Object=null):TileSetTileData {
 			if(_uploaded) throw new Error("Can't add to an _uploaded tileset!");
 			if(tile.width!=tileWidth) throw new ArgumentError("Tiles must have the set width!");
 			if(tile.height!=tileHeight) throw new ArgumentError("Tiles must have the set height!");
-			tileBMDs[tileBMDs.length]=tile;
 			
-			return length++;
+			var tileData:TileSetTileData=new TileSetTileData(tile);
+			tileData.index=tiles.length;
+			tileData.attributes=atts;
+			
+			tiles[tiles.length]=tileData;
+			
+			return tileData;
 		}
 		
 		public function upload():void {
@@ -49,7 +53,7 @@
 		}
 		
 		private function buildMasterBMD():BitmapData {
-			const len:uint=tileBMDs.length;
+			const len:uint=tiles.length;
 			var master:BitmapData=new BitmapData(getNextPowerOfTwo(tileWidth*len),tileHeight);
 			master.lock();
 			
@@ -57,31 +61,31 @@
 			const dstPt:Point=new Point();
 			
 			for(var i:uint=0;i<len;++i) {
-				var tileBMD:BitmapData=tileBMDs[i];
+				var tile:TileSetTileData=tiles[i];
+				var tileBMD:BitmapData=tile.bitmap;
 				dstPt.x=i*tileWidth;
 				master.copyPixels(tileBMD,srcRect,dstPt);
 				
 				tileBMD.dispose();
+				tile.bitmap=null;
 			}
-			tileBMDs.length=0;
-			tileBMDs=null;
 			
 			master.unlock();
 			return master;
 		}
 		
 		private function buildTileTexs():void {
-			tileTexs=new Vector.<Texture>(length,true);
 			
 			for(var i:uint=0;i<length;++i) {
-				tileTexs[i]=getNewTileTex(i);
+				var tile:TileSetTileData=tiles[i];
+				tile.texture=getNewTileTex(i);
 			}
 			
 		}
 		
 		public function getTileTex(id:uint):Texture {
 			if(!_uploaded) throw new Error("Can't get tile textures without uploading the tileset!");
-			return tileTexs[id];
+			return tiles[id].texture;
 		}
 		
 		private function getNewTileTex(id:uint):Texture {
