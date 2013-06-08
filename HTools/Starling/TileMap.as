@@ -91,6 +91,26 @@
 			}
 		}
 		
+		public function resize(newWidth:uint,newHeight:uint):void {
+			
+			const tilesX:uint=(_width>newWidth?newWidth:_width);
+			const tilesY:uint=(_height>newHeight?newHeight:_height);
+			
+			var newTileMap:Vector.<TileData>=new Vector.<TileData>(newWidth*newHeight,true);
+			
+			for(var tileY:uint=0;tileY<tilesY;tileY++) {
+				for(var tileX:uint=0;tileX<tilesX;tileX++) {
+
+					var newI:uint=tileX+tileY*newWidth;
+					var oldI:uint=calcI(tileX,tileY);
+					
+					newTileMap[newI]=tileMap[oldI];
+				}
+			}
+			
+			tileMap=newTileMap;
+		}
+		
 		public function toString():String {
 			var o:String="";
 			for(var yPos:uint=0;yPos<_height;++yPos) {
