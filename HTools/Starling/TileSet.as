@@ -21,6 +21,8 @@
 		
 		private var _uploaded:Boolean;
 		
+		public var name:String;
+		
 		public function TileSet(tileWidth:int=32,tileHeight:int=32) {
 			this.tileHeight=tileHeight;
 			this.tileWidth=tileWidth;

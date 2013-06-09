@@ -16,10 +16,16 @@
 		private var tiles:Vector.<TileDisplay>;
 		private var tilesHolder:Sprite;
 		
+		/** Measured in pixels */
 		private var viewportWidth:Number;
+		/** Measured in pixels */
 		private var viewportHeight:Number;
 		
+		/** The offset of the rendered tilemap, measured from the left side of the tilemap.
+		Measured in pixels */
 		public var viewportX:Number;
+		/** The offset of the rendered tilemap, measured from the top side of the tilemap.
+		Measured in pixels */
 		public var viewportY:Number;
 
 		public function TileMapView(tileSet:TileSet,tileMap:TileMap,viewportWidth:Number,viewportHeight:Number) {
@@ -39,6 +45,7 @@
 			spawnTiles();
 		}
 		
+		/** Updates the display to match the current state of the tilemap */
 		public function draw():void {
 			
 			const tileWidth:Number=tileSet.tileWidth;
@@ -66,10 +73,14 @@
 			}
 		}
 		
+		/** The largest legal value possible for the viewportX property.*/
 		public function get viewportXMax():Number { return tileMap.width*tileSet.tileWidth-viewportWidth; }
+		/** The largest legal value possible for the viewportY property.*/
 		public function get viewportYMax():Number { return tileMap.height*tileSet.tileHeight-viewportHeight; }
 		
+		/** The number of tiles that are at least partialy displayed on the x axis */
 		public function get tilesY():uint { return Math.ceil(viewportHeight/tileSet.tileHeight)+1; }
+		/** The number of tiles that are at least partialy displayed on the y axis */
 		public function get tilesX():uint { return Math.ceil(viewportWidth/tileSet.tileWidth)+1; }
 		
 		private function spawnTiles():void {
