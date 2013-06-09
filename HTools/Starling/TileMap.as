@@ -111,6 +111,18 @@
 			tileMap=newTileMap;
 		}
 		
+		public function clone():TileMap {
+			var copy:TileMap=new TileMap(_width,_height);
+			
+			const maxI:uint=_width*_height;
+			
+			for (var i:uint=0;i<maxI;++i) {
+				copy.tileMap[i]=tileMap[i].clone();
+			}
+				
+			return copy;
+		}
+		
 		public function toString():String {
 			var o:String="";
 			for(var yPos:uint=0;yPos<_height;++yPos) {
