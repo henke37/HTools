@@ -2,16 +2,25 @@
 	import flash.display.*;
 	import flash.geom.*;
 	
+	/** A TileSet that supports MetaTiles */
 	public class MetaTileSet extends TileSet {
 		
+		/** The MetaTiles in this tileset */
 		public var metaTiles:Vector.<MetaTile>;
+		/** The AnimatedTiles in this tileset */
 		public var animations:Vector.<AnimatedTile>;
 
+		/** Creates a new MetaTileSet */
 		public function MetaTileSet() {
 			metaTiles=new Vector.<MetaTile>();
 			animations=new Vector.<AnimatedTile>();
 		}
 		
+		/** Adds a vector shape as either a MetaTile or an AnimatedTile depending on if it is a MovieClip or not
+		@param drawing The vector shape to add
+		@param atts The attribute object for the drawing object, if any
+		@return The created MetaTile or AnimatedTile
+		*/
 		public function addDrawing(drawing:DisplayObject,atts:Object=null):Object {
 			if(drawing is MovieClip) {
 				return drawMC(MovieClip(drawing),atts);
@@ -20,6 +29,11 @@
 			}
 		}
 		
+		/** Builds an AnimatedTile from a MovieClip
+		@param drawing The MovieClip to convert
+		@param atts The attribute object for the animation, if any
+		@throws Error Can't add to an uploaded tileset!
+		*/
 		public function drawMC(drawing:MovieClip,atts:Object=null):AnimatedTile {
 			var anim:AnimatedTile=new AnimatedTile();
 			const frameC:uint=drawing.totalFrames-1;
@@ -43,14 +57,24 @@
 			return anim;
 		}
 		
+		/** Builds a MetaTile from a DisplayObject
+		@param drawing The DisplayObject to build the MetaTile from
+		@param atts The attribute object for the MetaTile, if any
+		@return The created MetaTile
+		@throws Error Can't add to an uploaded tileset!
+		*/
 		public function buildAndAddMetaTileFromDisplayObject(drawing:DisplayObject,atts=null):MetaTile {
 			var bmd:BitmapData=new BitmapData(drawing.width,drawing.height);
 			bmd.draw(drawing);
 			return buildAndAddMetaTileFromBitmapData(bmd,atts);
 		}
 
-		/**
-		@return The created MetaTile*/
+		/** Builds a MetaTile from a BitmapData
+		@param baseBMD The BitmapData to build the MetaTile from
+		@param atts The attribute object for the MetaTile, if any
+		@return The created MetaTile
+		@throws Error Can't add to an uploaded tileset!
+		*/
 		public function buildAndAddMetaTileFromBitmapData(baseBMD:BitmapData,atts:Object=null):MetaTile {
 			var tilesX:uint=Math.ceil(baseBMD.width/tileWidth);
 			var tilesY:uint=Math.ceil(baseBMD.height/tileHeight);
@@ -79,6 +103,10 @@
 			return metaTile;
 		}
 		
+		/** Adds a vector shape as either a MetaTile or an AnimatedTile depending on if it is a MovieClip or not
+		@param attributes The attribute object for the drawing object
+		@return The created MetaTile or AnimatedTile
+		*/
 		public function addTileByAttributes(attributes:Object):void {
 			var metaTileClass:Class=attributes.cl;
 			var drawing:DisplayObject=new metaTileClass();

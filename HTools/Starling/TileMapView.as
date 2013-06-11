@@ -110,11 +110,12 @@
 			}
 		}
 		
-		private function xPosToTilePos(xPos:Number):uint {
+		/** Converts a x position in pixels to tiles */
+		public function xPosToTilePos(xPos:Number):uint {
 			return xPos/tileSet.tileWidth;
 		}
-		
-		private function yPosToTilePos(yPos:Number):uint {
+		/** Converts an y position in pixels to tiles */
+		public function yPosToTilePos(yPos:Number):uint {
 			return yPos/tileSet.tileHeight;
 		}
 

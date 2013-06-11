@@ -2,11 +2,14 @@
 	import starling.display.*;
 	import starling.textures.*;
 	
+	/** Displays a single tile from a tileset */
 	public class TileDisplay extends Sprite {
 		
 		private var img:Image;
 		private var tileSet:TileSet;
 		
+		/** Creates a new TileDisplay
+		@param tileSet The TileSet to use */
 		public function TileDisplay(tileSet:TileSet) {
 			this.tileSet=tileSet;
 			
@@ -16,6 +19,8 @@
 			addChild(img);
 		}
 		
+		/** Sets the TileData to show
+		@param tileData The TileData to show */
 		public function applyTileData(tileData:TileData):void {
 			
 			if(!tileData) {

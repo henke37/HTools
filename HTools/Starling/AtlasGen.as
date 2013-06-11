@@ -6,12 +6,19 @@
 	import flash.display.*;
 	import flash.geom.*;
 	
+	/**
+	Utility class that draws frames from one or more MovieClips to a BitmapData
+	and then uploads it as a texture*/
+	
 	public class AtlasGen {
 		
+		/** The atlas where individual frames are stored */
 		public var atlas:TextureAtlas;
+		/** The BitmapData where the frames are drawn before upload. */
 		public var bmd:BitmapData;
 		private var texture:Texture;
 		
+		/** The DisplayObject that is being drawn*/
 		public var source:flash.display.DisplayObject;
 		
 		private var totalBounds:Rectangle;
@@ -25,8 +32,12 @@
 		private var lastY:Number=0;
 		private var lineHeight:Number=0;
 		
+		/** Callback for capturing per frame data. */
 		public var rasterHook:Function;
 
+		/** Creates a new atlas generator.
+		@param width The width of the drawing surface
+		@param height The height of the drawing surface */
 		public function AtlasGen(width:uint,height:uint) {
 			
 			frames=new Vector.<FrameEntry>();
@@ -35,6 +46,10 @@
 			totalBounds=new Rectangle(0,0,width,height);
 		}
 		
+		/** Draws all the frames of a MovieClip to the BitmapData.
+		@param mc The MovieClip to draw
+		@return The ImageSequence to display the drawn data
+		*/
 		public function drawMC(mc:flash.display.MovieClip):ImageSequence {
 			source=mc;
 			
@@ -52,6 +67,7 @@
 			return seq;
 		}
 		
+		/** Draws a single frame to the BitmapData */
 		public function drawFrame():void {
 			var currFrameRect:Rectangle=source.getBounds(source);
 			//trace("currFrameRect",currFrameRect);
@@ -104,11 +120,16 @@
 			return frameRect;
 		}
 		
+		/** Readies the drawn content for use in starling. Must be called before displaying the drawn content. */
 		public function buildStarling(mipMaps:Boolean=false):void {
 			texture=Texture.fromBitmapData(bmd,mipMaps);
 			buildAtlas();
 		}
 		
+		/** Builds an image sequence to show a range of frames.
+		@param startFrame The first frame to show
+		@param endFrame The last frame to show
+		@return The ImageSequence to show the frames */
 		public function buildSeq(startFrame:uint,endFrame:uint):ImageSequence {
 			var frameSet:Vector.<FrameEntry>=frames.slice(startFrame,endFrame);
 			var seq:ImageSequence=new ImageSequence(frameSet);
@@ -116,6 +137,7 @@
 			return seq;
 		}
 		
+		/** The number of drawn frames */
 		public function get length():uint { return frames.length; }
 		
 		private function buildAtlas():void {

@@ -1,5 +1,7 @@
 ﻿package HTools.Starling {
 	
+	/** An instance of an animated tile */
+	
 	public class AnimatedTileInstance {
 		private var delay:uint;
 		private var currentFrame:uint;
@@ -7,12 +9,24 @@
 		private var animation:AnimatedTile;
 		private var tileMap:TileMap;
 		
+		/** Mirror the animation x wise */
 		public var flipX:Boolean;
+		/** Mirror the animation y wise */
 		public var flipY:Boolean;
 		
+		/** The left corner where the animation is located */
 		public var startX:uint;
+		/** The top edge where the animation is located */
 		public var startY:uint;
 
+		/** Creates a new instance of an AnimatedTile
+		@param animation The animation to instantiate
+		@param tileMap The tilemap to play the animation on
+		@param startX The left corner where the animation is located
+		@param startY The top edge where the animation is located
+		@param flipX Mirror the animation x wise
+		@param flipY Mirror the animation y wise
+		*/
 		public function AnimatedTileInstance(animation:AnimatedTile,tileMap:TileMap,startX:uint,startY:uint,flipX:Boolean=false,flipY:Boolean=false) {
 			this.animation=animation;
 			this.tileMap=tileMap;
@@ -27,6 +41,9 @@
 			this.flipY=flipY;
 		}
 		
+		/** Updates the animation
+		@param fullUpdate Update the tilemap if true
+		*/
 		public function tick(fullUpdate:Boolean=true):void {
 			if(delay) {
 				delay--;

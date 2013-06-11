@@ -6,21 +6,22 @@
 	import flash.display.BitmapData;
 	import flash.geom.Rectangle;
 	import flash.geom.Point;
-	import flash.display3D.textures.Texture;
 	
+	/** A set of tiles */
 	public class TileSet {
 
+		/** The width of a tile in the tileset */
 		public var tileWidth:int;
+		/** The hegiht of a tile in the tileset */
 		public var tileHeight:int;
 		
 		public var tiles:Vector.<TileSetTileData>;
-		//private var tileBMDs:Vector.<BitmapData>;
-		//private var tileTexs:Vector.<Texture>;
 		
 		private var masterTex:Texture;
 		
 		private var _uploaded:Boolean;
 		
+		/** The name of the tileset */
 		public var name:String;
 		
 		public function TileSet(tileWidth:int=32,tileHeight:int=32) {
@@ -30,8 +31,13 @@
 			tiles=new Vector.<TileSetTileData>();
 		}
 		
+		/** Adds a tile to the tileset 
+		@param tile The BitmapData for the tile
+		@param atts The attributes object for the tile, if any 
+		@return The TileSetTileData for the tile
+		@throws Error Can't add to an uploaded tileset!*/
 		public function addTile(tile:BitmapData,atts:Object=null):TileSetTileData {
-			if(_uploaded) throw new Error("Can't add to an _uploaded tileset!");
+			if(_uploaded) throw new Error("Can't add to an uploaded tileset!");
 			if(tile.width!=tileWidth) throw new ArgumentError("Tiles must have the set width!");
 			if(tile.height!=tileHeight) throw new ArgumentError("Tiles must have the set height!");
 			
@@ -44,6 +50,8 @@
 			return tileData;
 		}
 		
+		/** Uploads the tiles to the GPU, making them ready for display in starling
+		@throws Error Can't upload a tileset twice! */
 		public function upload():void {
 			if(_uploaded) throw new Error("can't upload a tileset twice!");
 			_uploaded=true;
@@ -85,6 +93,11 @@
 			
 		}
 		
+		/** Gets the Texture for a tile
+		@param id The id of the tile
+		@return The Texture for the tile
+		@throws Error Can't get tile textures without uploading the tileset!
+		*/
 		public function getTileTex(id:uint):Texture {
 			if(!_uploaded) throw new Error("Can't get tile textures without uploading the tileset!");
 			return tiles[id].texture;
@@ -97,6 +110,7 @@
 			return tex;
 		}
 		
+		/** True if the tileset has been uploaded to the GPU */
 		public function get uploaded():Boolean { return _uploaded; }
 
 	}

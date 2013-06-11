@@ -17,6 +17,10 @@
 		private static const TILE_TYPE_ANIMATION:uint=3;
 		private static const TILE_TYPE_BLANK:uint=0;
 
+		/** initializes an empty tilemap
+		@param width The number of tiles on the x axis
+		@param height The number of tiles on the y axis
+		*/
 		public function TileMap(width:uint,height:uint) {
 			const len:uint=width*height;
 			tileMap=new Vector.<TileData>(len,true);
@@ -24,6 +28,10 @@
 			_height=height;
 		}
 		
+		/**
+		@param x The tile position (in tiles) from the left edge of the tilemap
+		@param y The tile position (in tiles) from the top edge of the tilemap
+		*/
 		public function tileAt(x:uint,y:uint):TileData {
 			const i:uint=calcI(x,y);
 			return tileMap[i];
@@ -34,7 +42,9 @@
 			tileMap[i]=tile;
 		}
 		
+		/** The width of the tilemap, in tiles */
 		public function get width():uint { return _width; }
+		/** The height of the tilemap, in tiles */
 		public function get height():uint { return _height; }
 		
 		protected function calcI(x:uint,y:uint):uint {
@@ -44,6 +54,7 @@
 			return x+y*_width;
 		}
 		
+		/** Clears the tilemap */
 		public function clear():void {
 			const len:uint=_width*_height;
 			for(var i:uint=0;i<len;++i) {
@@ -51,6 +62,10 @@
 			}
 		}
 		
+		/** Loads a tilemap from a ByteArray
+		@param data The ByteArray to load from
+		@param metaTileSet The MetaTileSet to use, if using metatiles
+		*/
 		public function loadTileMap(data:ByteArray,metaTileSet:MetaTileSet=null):void {
 			
 			for(var tileY:uint=0;tileY<_height;tileY++) {
@@ -91,6 +106,10 @@
 			}
 		}
 		
+		/** Resizes the tilemap, keeping the old content where possible. New areas are empty.
+		@param newWidth The new width of the tilemap, in tiles
+		@param newHeight The new height of the tilemap, in tiles
+		*/
 		public function resize(newWidth:uint,newHeight:uint):void {
 			
 			const tilesX:uint=(_width>newWidth?newWidth:_width);
@@ -111,6 +130,7 @@
 			tileMap=newTileMap;
 		}
 		
+		/** Duplicates the tilemap, creating a deep copy that can be edited independently. */
 		public function clone():TileMap {
 			var copy:TileMap=new TileMap(_width,_height);
 			
