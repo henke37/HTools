@@ -2,8 +2,6 @@
 	
 	import starling.display.*;
 	import starling.textures.*;
-	import flash.display.Sprite;
-	import flash.display3D.textures.Texture;
 	
 	/** A tilemap that shows a matrix of tiles on the screen */
 	
