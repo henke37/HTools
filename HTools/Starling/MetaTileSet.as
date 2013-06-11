@@ -63,7 +63,7 @@
 		@return The created MetaTile
 		@throws Error Can't add to an uploaded tileset!
 		*/
-		public function buildAndAddMetaTileFromDisplayObject(drawing:DisplayObject,atts=null):MetaTile {
+		public function buildAndAddMetaTileFromDisplayObject(drawing:DisplayObject,atts:Object=null):MetaTile {
 			var bmd:BitmapData=new BitmapData(drawing.width,drawing.height);
 			bmd.draw(drawing);
 			return buildAndAddMetaTileFromBitmapData(bmd,atts);
