@@ -68,7 +68,10 @@
 		private function buildMasterBMD(tilesPerRow:uint):BitmapData {
 			const len:uint=tiles.length;
 			const rows:uint=Math.ceil(tiles.length/tilesPerRow);
-			var master:BitmapData=new BitmapData(getNextPowerOfTwo(tileWidth*tilesPerRow),getNextPowerOfTwo(tileHeight*rows));
+			
+			const masterWidth:Number=getNextPowerOfTwo(tileWidth*tilesPerRow);
+			const masterHeight:Number=getNextPowerOfTwo(tileHeight*rows);
+			var master:BitmapData=new BitmapData(masterWidth,masterHeight);
 			master.lock();
 			
 			const srcRect:Rectangle=new Rectangle(0,0,tileWidth,tileHeight);
@@ -78,7 +81,7 @@
 				var tile:TileSetTileData=tiles[i];
 				var tileBMD:BitmapData=tile.bitmap;
 				dstPt.x=(i%tilesPerRow)*tileWidth;
-				dstPt.y=(i/tilesPerRow)*tileHeight;
+				dstPt.y=uint(i/tilesPerRow)*tileHeight;
 				master.copyPixels(tileBMD,srcRect,dstPt);
 				
 				tileBMD.dispose();
@@ -95,7 +98,7 @@
 				var tile:TileSetTileData=tiles[i];
 				var region:Rectangle=new Rectangle(
 					(i%tilesPerRow)*tileWidth,
-					(i/tilesPerRow)*tileHeight,
+					uint(i/tilesPerRow)*tileHeight,
 					tileWidth,
 					tileHeight
 				);
