@@ -57,6 +57,9 @@
 			const tilesY:uint=this.tilesY;
 			const tilesX:uint=this.tilesX;
 			
+			tilesHolder.x=-viewportX%tileSet.tileWidth;
+			tilesHolder.y=-viewportY%tileSet.tileHeight;
+			
 			for(var yPos:Number=startY, viewportTileYPos:uint=0;viewportTileYPos<tilesY;yPos+=tileHeight,viewportTileYPos++) {
 				var yTilePos:uint=yPosToTilePos(yPos);
 				for(var xPos:Number=startX, viewportTileXPos:uint=0;viewportTileXPos<tilesX;xPos+=tileHeight,viewportTileXPos++) {
@@ -72,9 +75,9 @@
 		}
 		
 		/** The largest legal value possible for the viewportX property.*/
-		public function get viewportXMax():Number { return tileMap.width*tileSet.tileWidth-viewportWidth; }
+		public function get viewportXMax():Number { return (tileMap.width-1)*tileSet.tileWidth-viewportWidth; }
 		/** The largest legal value possible for the viewportY property.*/
-		public function get viewportYMax():Number { return tileMap.height*tileSet.tileHeight-viewportHeight; }
+		public function get viewportYMax():Number { return (tileMap.height-1)*tileSet.tileHeight-viewportHeight; }
 		
 		/** The number of tiles that are at least partialy displayed on the x axis */
 		public function get tilesY():uint { return Math.ceil(viewportHeight/tileSet.tileHeight)+1; }

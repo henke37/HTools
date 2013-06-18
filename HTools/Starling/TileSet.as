@@ -86,7 +86,7 @@
 		
 		private function buildTileTexs():void {
 			
-			for(var i:uint=0;i<length;++i) {
+			for(var i:uint=0;i<tiles.length;++i) {
 				var tile:TileSetTileData=tiles[i];
 				tile.texture=getNewTileTex(i);
 			}
@@ -112,6 +112,9 @@
 		
 		/** True if the tileset has been uploaded to the GPU */
 		public function get uploaded():Boolean { return _uploaded; }
+		
+		/** The ammount of tiles in the tileset*/
+		public function get length():uint { return tiles.length; }
 
 	}
 	

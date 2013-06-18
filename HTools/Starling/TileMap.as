@@ -56,9 +56,16 @@
 		
 		/** Clears the tilemap */
 		public function clear():void {
+			fill(null);
+		}
+		
+		/** Sets all tiles to a specific TileData.
+		@param tile The TileData to assign to all tiles. It will <strong>not</strong> be cloned.
+		*/
+		public function fill(tile:TileData):void {
 			const len:uint=_width*_height;
 			for(var i:uint=0;i<len;++i) {
-				tileMap[i]=null;
+				tileMap[i]=tile;
 			}
 		}
 		
