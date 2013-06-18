@@ -42,7 +42,7 @@
 						outTileX+=myTileX;
 					}
 					var i:uint=calcI(myTileX,myTileY);
-					var myTileData:TileData=tileMap[i];
+					var myTileData:TileData=this.tileMap[i];
 					
 					if(!myTileData) continue;
 					

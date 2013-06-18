@@ -53,18 +53,22 @@
 		/** Uploads the tiles to the GPU, making them ready for display in starling
 		@throws Error Can't upload a tileset twice! */
 		public function upload():void {
+			const maxTextureWidth:Number=2048;
+			const tilesPerRow:uint=Math.floor(maxTextureWidth/tileWidth);
+			
 			if(_uploaded) throw new Error("can't upload a tileset twice!");
 			_uploaded=true;
 			
-			var masterBMD:BitmapData=buildMasterBMD();
+			var masterBMD:BitmapData=buildMasterBMD(tilesPerRow);
 			masterTex=Texture.fromBitmapData(masterBMD);
 			
-			buildTileTexs();
+			buildTileTexs(tilesPerRow);
 		}
 		
-		private function buildMasterBMD():BitmapData {
+		private function buildMasterBMD(tilesPerRow:uint):BitmapData {
 			const len:uint=tiles.length;
-			var master:BitmapData=new BitmapData(getNextPowerOfTwo(tileWidth*len),tileHeight);
+			const rows:uint=Math.ceil(tiles.length/tilesPerRow);
+			var master:BitmapData=new BitmapData(getNextPowerOfTwo(tileWidth*tilesPerRow),getNextPowerOfTwo(tileHeight*rows));
 			master.lock();
 			
 			const srcRect:Rectangle=new Rectangle(0,0,tileWidth,tileHeight);
@@ -73,7 +77,8 @@
 			for(var i:uint=0;i<len;++i) {
 				var tile:TileSetTileData=tiles[i];
 				var tileBMD:BitmapData=tile.bitmap;
-				dstPt.x=i*tileWidth;
+				dstPt.x=(i%tilesPerRow)*tileWidth;
+				dstPt.y=(i/tilesPerRow)*tileHeight;
 				master.copyPixels(tileBMD,srcRect,dstPt);
 				
 				tileBMD.dispose();
@@ -84,11 +89,17 @@
 			return master;
 		}
 		
-		private function buildTileTexs():void {
+		private function buildTileTexs(tilesPerRow:uint):void {
 			
 			for(var i:uint=0;i<tiles.length;++i) {
 				var tile:TileSetTileData=tiles[i];
-				tile.texture=getNewTileTex(i);
+				var region:Rectangle=new Rectangle(
+					(i%tilesPerRow)*tileWidth,
+					(i/tilesPerRow)*tileHeight,
+					tileWidth,
+					tileHeight
+				);
+				tile.texture=new SubTexture(masterTex,region);
 			}
 			
 		}
@@ -101,13 +112,6 @@
 		public function getTileTex(id:uint):Texture {
 			if(!_uploaded) throw new Error("Can't get tile textures without uploading the tileset!");
 			return tiles[id].texture;
-		}
-		
-		private function getNewTileTex(id:uint):Texture {
-			if(!_uploaded) throw new Error("Can't get tile textures without uploading the tileset!");
-			const region:Rectangle=new Rectangle(tileWidth*id,0,tileWidth,tileHeight);
-			var tex:Texture=new SubTexture(masterTex,region);
-			return tex;
 		}
 		
 		/** True if the tileset has been uploaded to the GPU */
