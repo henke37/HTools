@@ -28,7 +28,7 @@
 			for(var myTileY:uint=0;myTileY<_height;myTileY++) {
 				var outTileY:uint=baseTileY;
 				if(flipY) {
-					outTileY+=_height;
+					outTileY+=_height-1;
 					outTileY-=myTileY;
 				} else {
 					outTileY+=myTileY;
@@ -36,7 +36,7 @@
 				for(var myTileX:uint=0;myTileX<_width;myTileX++) {
 					var outTileX:uint=baseTileX;
 					if(flipX) {
-						outTileX+=_width;
+						outTileX+=_width-1;
 						outTileX-=myTileX;
 					} else {
 						outTileX+=myTileX;
