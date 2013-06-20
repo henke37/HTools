@@ -7,7 +7,7 @@
 		
 		internal var tileMap:Vector.<TileData>;
 		
-		internal var animations:Vector.<AnimatedTileInstance>;
+		public var animations:Vector.<AnimatedTileInstance>;
 		
 		protected var _width:uint;
 		protected var _height:uint;
@@ -24,6 +24,7 @@
 		public function TileMap(width:uint,height:uint) {
 			const len:uint=width*height;
 			tileMap=new Vector.<TileData>(len,true);
+			animations=new Vector.<AnimatedTileInstance>();
 			_width=width;
 			_height=height;
 		}
@@ -97,7 +98,7 @@
 					switch(type) {
 						case TILE_TYPE_ANIMATION:
 							var animInst:AnimatedTileInstance=metaTileSet.animations[tileIndex].instantiate(this,tileX,tileY,flipX,flipY);
-							//TODO: figure out what to do with the instance
+							animations[animations.length]=animInst;
 						break;
 						
 						case TILE_TYPE_META:
@@ -110,6 +111,12 @@
 						break;
 					}
 				}
+			}
+		}
+		
+		public function runAnimations():void {
+			for each(var anim:AnimatedTileInstance in animations) {
+				anim.tick();
 			}
 		}
 		
