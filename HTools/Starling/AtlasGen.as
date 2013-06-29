@@ -113,7 +113,7 @@
 			lineHeight=Math.max(frameRect.height,lineHeight);
 			lastX+=frameRect.width;
 			
-			trace("frameRect",frameRect);
+			//trace("frameRect",frameRect);
 			
 			if(frameRect.x<0 || frameRect.y<0) throw new Error("Framerect out of bounds!");
 			
@@ -153,7 +153,7 @@
 				
 				if(region.x<0 || region.y<0) throw new Error("Framerect out of bounds!");				
 				
-				trace(region);
+				//trace(region);
 				var texName:String="Frame"+i;
 				atlas.addRegion(texName,unpadded);//,region);
 				
