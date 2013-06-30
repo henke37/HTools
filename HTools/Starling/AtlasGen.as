@@ -16,7 +16,7 @@
 		public var atlas:TextureAtlas;
 		/** The BitmapData where the frames are drawn before upload. */
 		public var bmd:BitmapData;
-		private var texture:Texture;
+		public var texture:Texture;
 		
 		/** The DisplayObject that is being drawn*/
 		public var source:flash.display.DisplayObject;
@@ -70,6 +70,10 @@
 		/** Draws a single frame to the BitmapData */
 		public function drawFrame():void {
 			var currFrameRect:Rectangle=source.getBounds(source);
+			currFrameRect.top==Math.floor(currFrameRect.top);
+			currFrameRect.left==Math.floor(currFrameRect.left);
+			currFrameRect.right=Math.ceil(currFrameRect.right);
+			currFrameRect.bottom=Math.ceil(currFrameRect.bottom);
 			//trace("currFrameRect",currFrameRect);
 			
 			var frameRect:Rectangle=currFrameRect.clone();
@@ -115,7 +119,8 @@
 			
 			//trace("frameRect",frameRect);
 			
-			if(frameRect.x<0 || frameRect.y<0) throw new Error("Framerect out of bounds!");
+			if(frameRect.x<0 || frameRect.y<0) throw new RangeError("Framerect out of bounds!");
+			if(frameRect.x>=bmd.width || frameRect.y>=bmd.height) throw new RangeError("Framerect out of bounds!");
 			
 			return frameRect;
 		}
