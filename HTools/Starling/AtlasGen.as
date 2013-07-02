@@ -119,8 +119,7 @@
 			
 			//trace("frameRect",frameRect);
 			
-			if(frameRect.x<0 || frameRect.y<0) throw new RangeError("Framerect out of bounds!");
-			if(frameRect.right>=bmd.width || frameRect.bottom>=bmd.height) throw new RangeError("Framerect out of bounds!");
+			if(!totalBounds.containsRect(frameRect)) throw new RangeError("Framerect out of bounds!");
 			
 			return frameRect;
 		}
