@@ -60,7 +60,9 @@
 			delay=frame.delay;
 			
 			if(fullUpdate) {
-				frame.metaTile.writeToTileMap(tileMap,startX,startY,flipX,flipY);
+				var metaInstance:MetaTileInstance=frame.metaTile.instantiate(startX,startY,flipX,flipY);
+				metaInstance.animInst=this;
+				metaInstance.writeToTileMap(tileMap);
 			}
 		}
 
