@@ -10,6 +10,9 @@
 		public var flipX:Boolean;
 		/** Mirror the tile y wise */
 		public var flipY:Boolean;
+		
+		/** The associated MetaTileInstance, if any */
+		public var metaInstance:MetaTileInstance;
 
 		/** Creates a new TileId instance
 		@param tileId The tile id in the tileset 

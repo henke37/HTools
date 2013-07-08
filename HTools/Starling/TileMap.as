@@ -48,7 +48,7 @@
 		/** The height of the tilemap, in tiles */
 		public function get height():uint { return _height; }
 		
-		protected function calcI(x:uint,y:uint):uint {
+		public function calcI(x:uint,y:uint):uint {
 			if(x>=_width) throw new RangeError("x is larger than the map width!");
 			if(y>=_height) throw new RangeError("y is larger than the map height!");
 			
@@ -103,7 +103,8 @@
 						
 						case TILE_TYPE_META:
 							var metaTile:MetaTile=metaTileSet.metaTiles[tileIndex];
-							metaTile.writeToTileMap(this,tileX,tileY,flipX,flipY);
+							var metaInst:MetaTileInstance=metaTile.instantiate(tileX,tileY,flipX,flipY);
+							metaInst.writeToTileMap(this);
 						break;
 					
 						case TILE_TYPE_NORMAL:
