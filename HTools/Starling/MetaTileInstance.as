@@ -1,4 +1,5 @@
 ﻿package HTools.Starling {
+	import flash.utils.ByteArray;
 	
 	public class MetaTileInstance {
 		
@@ -9,6 +10,8 @@
 		
 		public var flipX:Boolean;
 		public var flipY:Boolean;
+		
+		public var animInst:AnimatedTileInstance;
 
 		public function MetaTileInstance(metaTile:MetaTile,baseTileX:uint,baseTileY:uint,flipX:Boolean=false,flipY:Boolean=false) {
 			

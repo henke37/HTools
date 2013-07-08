@@ -1,5 +1,6 @@
 ﻿package HTools.Starling {
 	import flash.utils.ByteArray;
+	import flash.utils.Dictionary;
 	
 	/** A tilemap  */
 	
@@ -113,6 +114,61 @@
 					}
 				}
 			}
+		}
+		
+		public function saveTileMap(metaTileSet:MetaTileSet=null):ByteArray {
+
+			var out:ByteArray=new ByteArray();
+			var writtenMetas:Dictionary=new Dictionary();
+			
+			for(var tileY:uint=0;tileY<_height;tileY++) {
+				xLoop: for(var tileX:uint=0;tileX<_width;tileX++) {
+					var i:uint=calcI(tileX,tileY);
+					var tileData:TileData=tileMap[i];
+					
+					//check for blanks
+					if(!tileData) {
+						out.writeByte(TILE_TYPE_BLANK);
+						continue;
+					}
+					
+					var flags:uint;
+					var tileIndex:uint;
+					
+					var metaData:MetaTileInstance=tileData.metaInstance;
+					
+					if(metaData) {
+						if(metaData in writtenMetas) {
+							continue;
+						}
+						writtenMetas[metaData]=true;
+						
+						var animData:AnimatedTileInstance=metaData.animInst;
+						
+						if(animData) {
+							flags=TILE_TYPE_ANIMATION;
+							flags|=animData.flipX?(1<<7):0;
+							flags|=animData.flipY?(1<<6):0;
+							tileIndex=metaTileSet.animations.indexOf(animData.animation);
+						} else {						
+							flags=TILE_TYPE_META;
+							flags|=metaData.flipX?(1<<7):0;
+							flags|=metaData.flipY?(1<<6):0;
+							tileIndex=metaTileSet.metaTiles.indexOf(metaData.metaTile);
+						}
+					} else {
+						flags=TILE_TYPE_NORMAL;
+						flags|=tileData.flipX?(1<<7):0;
+						flags|=tileData.flipY?(1<<6):0;
+						tileIndex=tileData.tileId;
+					}
+					
+					out.writeByte(flags);
+					out.writeByte(tileIndex);
+				}
+			}
+			
+			return out;
 		}
 		
 		public function runAnimations():void {

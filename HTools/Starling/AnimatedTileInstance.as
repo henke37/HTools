@@ -6,7 +6,7 @@
 		private var delay:uint;
 		private var currentFrame:uint;
 		
-		private var animation:AnimatedTile;
+		public var animation:AnimatedTile;
 		private var tileMap:TileMap;
 		
 		/** Mirror the animation x wise */
