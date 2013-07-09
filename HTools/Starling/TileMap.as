@@ -2,6 +2,9 @@
 	import flash.utils.ByteArray;
 	import flash.utils.Dictionary;
 	
+	import HTools.readVarLen;
+	import HTools.writeVarLen;
+	
 	/** A tilemap  */
 	
 	public class TileMap {
@@ -94,7 +97,7 @@
 						continue;
 					}
 					
-					var tileIndex:uint=data.readByte();
+					var tileIndex:uint=readVarLen(data);
 					
 					switch(type) {
 						case TILE_TYPE_ANIMATION:
@@ -164,7 +167,7 @@
 					}
 					
 					out.writeByte(flags);
-					out.writeByte(tileIndex);
+					writeVarLen(out,tileIndex);
 				}
 			}
 			
