@@ -77,8 +77,19 @@
 		/** Loads a tilemap from a ByteArray
 		@param data The ByteArray to load from
 		@param metaTileSet The MetaTileSet to use, if using metatiles
+		@return The loaded tilemap
 		*/
-		public function loadTileMap(data:ByteArray,metaTileSet:MetaTileSet=null):void {
+		public static function loadTileMap(data:ByteArray,metaTileSet:MetaTileSet=null):TileMap {
+			var tilesX:uint=data.readInt();
+			var tilesY:uint=data.readInt();
+			
+			var map:TileMap=new TileMap(tilesX,tilesY);
+			map.internalLoadTileMap(data,metaTileSet);
+			
+			return map;
+		}
+		
+		private function internalLoadTileMap(data:ByteArray,metaTileSet:MetaTileSet=null):void {
 			
 			for(var tileY:uint=0;tileY<_height;tileY++) {
 				xLoop: for(var tileX:uint=0;tileX<_width;tileX++) {
@@ -119,9 +130,13 @@
 			}
 		}
 		
-		public function saveTileMap(metaTileSet:MetaTileSet=null):ByteArray {
+		public function saveTileMap(metaTileSet:MetaTileSet=null,out:ByteArray=null):ByteArray {
 
-			var out:ByteArray=new ByteArray();
+			out||=new ByteArray();
+			
+			out.writeUnsignedInt(_width);
+			out.writeUnsignedInt(_height);			
+			
 			var writtenMetas:Dictionary=new Dictionary();
 			
 			for(var tileY:uint=0;tileY<_height;tileY++) {
