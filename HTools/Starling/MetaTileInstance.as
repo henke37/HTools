@@ -28,6 +28,9 @@
 		@param tileMap The TileMap to write to
 		*/
 		public function writeToTileMap(tileMap:TileMap):void {
+			
+			//trace("Writing metatile",baseTileX,baseTileY,flipX,flipY);
+			
 			if(metaTile.width+baseTileX>=tileMap.width) throw new RangeError("Can't apply a metatile out of bounds!");
 			if(metaTile.height+baseTileY>=tileMap.height) throw new RangeError("Can't apply a metatile out of bounds!");
 			

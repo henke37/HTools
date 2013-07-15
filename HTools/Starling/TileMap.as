@@ -98,7 +98,9 @@
 					var tileData:TileData=tileMap[i];
 					if(tileData) continue;
 					
-					var b:uint=data.readByte();
+					var b:uint=data.readUnsignedByte();
+					
+					//trace(flagsToString(b),tileX,tileY);
 					
 					var flipX:Boolean=Boolean(b& 1<<7);
 					var flipY:Boolean=Boolean(b& 1<<6);
@@ -114,6 +116,7 @@
 						case TILE_TYPE_ANIMATION:
 							var animInst:AnimatedTileInstance=metaTileSet.animations[tileIndex].instantiate(this,tileX,tileY,flipX,flipY);
 							animations[animations.length]=animInst;
+							animInst.tick();
 						break;
 						
 						case TILE_TYPE_META:
@@ -124,6 +127,10 @@
 					
 						case TILE_TYPE_NORMAL:
 							tileMap[i]=new TileData(tileIndex,flipX,flipY);
+						break;
+						
+						default:
+							throw new ArgumentError("Unknown tile type!");
 						break;
 					}
 				}
@@ -146,6 +153,7 @@
 					
 					//check for blanks
 					if(!tileData) {
+						//trace(flagsToString(TILE_TYPE_BLANK),tileX,tileY);
 						out.writeByte(TILE_TYPE_BLANK);
 						continue;
 					}
@@ -180,6 +188,8 @@
 						flags|=tileData.flipY?(1<<6):0;
 						tileIndex=tileData.tileId;
 					}
+					
+					//trace(flagsToString(flags),tileX,tileY);
 					
 					out.writeByte(flags);
 					writeVarLen(out,tileIndex);
@@ -241,6 +251,17 @@
 				o+="\n";
 			}
 			return o;
+		}
+		
+		private function flagsToString(flags:uint):String {
+			var tileType:uint=flags &3;
+			const tileTypes:Object={0: "B", 1: "N", 2: "M", 3: "A" }
+			var tileTypeName:String=tileTypes [tileType];
+			
+			var flipX:Boolean=Boolean(flags& 1<<7);
+			var flipY:Boolean=Boolean(flags& 1<<6);
+			
+			return tileTypeName+(flipX?"T":"F")+(flipY?"T":"F");
 		}
 
 	}
