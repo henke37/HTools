@@ -37,6 +37,8 @@
 			this.viewportWidth=viewportWidth;
 			this.viewportHeight=viewportHeight;
 			
+			if(viewportXMax<0 || viewportYMax<0) throw new RangeError("Viewport is larger than the entire map!");
+			
 			viewportX=0;
 			viewportY=0;
 			
