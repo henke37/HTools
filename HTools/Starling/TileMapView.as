@@ -2,6 +2,7 @@
 	
 	import starling.display.*;
 	import starling.textures.*;
+	import flash.geom.Rectangle;
 	
 	/** A tilemap that shows a matrix of tiles on the screen */
 	
@@ -36,6 +37,10 @@
 			
 			this.viewportWidth=viewportWidth;
 			this.viewportHeight=viewportHeight;
+			
+			if("clipRect" in this) {
+				this["clipRect"]=new Rectangle(0,0,viewportWidth,viewportHeight);
+			}
 			
 			if(viewportXMax<0 || viewportYMax<0) throw new RangeError("Viewport is larger than the entire map!");
 			
