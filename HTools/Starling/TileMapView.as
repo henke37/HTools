@@ -53,29 +53,27 @@
 		/** Updates the display to match the current state of the tilemap */
 		public function draw():void {
 			
+			const tilesY:uint=this.tilesY;
+			const tilesX:uint=this.tilesX;
+			
 			const tileWidth:Number=tileSet.tileWidth;
 			const tileHeight:Number=tileSet.tileHeight;
 			
-			const startX:Number=viewportX;
-			const startY:Number=viewportY;
-			const endX:Number=viewportX+viewportWidth;
-			const endY:Number=viewportY+viewportHeight;
-			
-			const tilesY:uint=this.tilesY;
-			const tilesX:uint=this.tilesX;
+			const startX:uint=viewportX/tileWidth;
+			const startY:uint=viewportY/tileHeight;
+			const endX:uint=startX+tilesX;
+			const endY:uint=startY+tilesY;
 			
 			tilesHolder.x=-viewportX%tileSet.tileWidth;
 			tilesHolder.y=-viewportY%tileSet.tileHeight;
 			
-			for(var yPos:Number=startY, viewportTileYPos:uint=0;viewportTileYPos<tilesY;yPos+=tileHeight,viewportTileYPos++) {
-				var yTilePos:uint=yPosToTilePos(yPos);
-				for(var xPos:Number=startX, viewportTileXPos:uint=0;viewportTileXPos<tilesX;xPos+=tileHeight,viewportTileXPos++) {
-					var xTilePos:uint=xPosToTilePos(xPos);
+			for(var tilemapY:uint=startY, viewportTileYPos:uint=0;viewportTileYPos<tilesY;tilemapY++,viewportTileYPos++) {
+				for(var tilemapX:uint=startX, viewportTileXPos:uint=0;viewportTileXPos<tilesX;tilemapX++,viewportTileXPos++) {
 					
 					var tileIndex:uint=viewportTileXPos+viewportTileYPos*tilesX;
 					var tile:TileDisplay=tiles[tileIndex];
 					
-					var tileData:TileData=tileMap.tileAt(xTilePos,yTilePos);
+					var tileData:TileData=tileMap.tileAt(tilemapX,tilemapY);
 					tile.applyTileData(tileData);
 				}
 			}
