@@ -7,7 +7,7 @@
 	
 	/** A tilemap  */
 	
-	public class TileMap {
+	public class TileMap implements ITileMap {
 		
 		internal var tileMap:Vector.<TileData>;
 		
@@ -36,13 +36,14 @@
 		/**
 		@param x The tile position (in tiles) from the left edge of the tilemap
 		@param y The tile position (in tiles) from the top edge of the tilemap
+		@throws RangeError The coordinate is out of bounds
 		*/
-		public function tileAt(x:uint,y:uint):TileData {
+		public function tileAt(x:int,y:int):TileData {
 			const i:uint=calcI(x,y);
 			return tileMap[i];
 		}
 		
-		public function setTile(x:uint,y:uint,tile:TileData):void {
+		public function setTile(x:int,y:int,tile:TileData):void {
 			const i:uint=calcI(x,y);
 			tileMap[i]=tile;
 		}
@@ -52,7 +53,9 @@
 		/** The height of the tilemap, in tiles */
 		public function get height():uint { return _height; }
 		
-		public function calcI(x:uint,y:uint):uint {
+		public function calcI(x:int,y:int):uint {
+			if(x<0) throw new RangeError("x is smaller than 0!");
+			if(y<0) throw new RangeError("y is smaller than 0!");
 			if(x>=_width) throw new RangeError("x is larger than the map width!");
 			if(y>=_height) throw new RangeError("y is larger than the map height!");
 			

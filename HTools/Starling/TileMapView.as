@@ -10,7 +10,7 @@
 		
 		private var tileSet:TileSet;
 		
-		private var tileMap:TileMap;
+		private var tileMap:ITileMap;
 		
 		private var tiles:Vector.<TileDisplay>;
 		private var tilesHolder:Sprite;
@@ -27,7 +27,7 @@
 		Measured in pixels */
 		public var viewportY:Number;
 
-		public function TileMapView(tileSet:TileSet,tileMap:TileMap,viewportWidth:Number,viewportHeight:Number) {
+		public function TileMapView(tileSet:TileSet,tileMap:ITileMap,viewportWidth:Number,viewportHeight:Number) {
 			if(!tileSet) throw new ArgumentError("tileSet can't be null!");
 			if(!tileSet.uploaded) throw new ArgumentError("tileSet must be uploaded!");
 			this.tileSet=tileSet;
@@ -59,10 +59,10 @@
 			const tileWidth:Number=tileSet.tileWidth;
 			const tileHeight:Number=tileSet.tileHeight;
 			
-			const startX:uint=viewportX/tileWidth;
-			const startY:uint=viewportY/tileHeight;
-			const endX:uint=startX+tilesX;
-			const endY:uint=startY+tilesY;
+			const startX:int=viewportX/tileWidth;
+			const startY:int=viewportY/tileHeight;
+			const endX:int=startX+tilesX;
+			const endY:int=startY+tilesY;
 			
 			tilesHolder.x=-viewportX%tileSet.tileWidth;
 			tilesHolder.y=-viewportY%tileSet.tileHeight;
