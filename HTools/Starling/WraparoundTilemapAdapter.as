@@ -1,6 +1,6 @@
 ﻿package HTools.Starling {
 	
-	public class WraparoundTilemapAdapter {
+	public class WraparoundTilemapAdapter implements ITileMap {
 		
 		private var real:ITileMap;
 
