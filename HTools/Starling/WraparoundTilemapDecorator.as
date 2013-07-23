@@ -1,10 +1,10 @@
 ﻿package HTools.Starling {
 	
-	public class WraparoundTilemapAdapter implements ITileMap {
+	public class WraparoundTilemapDecorator implements ITileMap {
 		
 		private var real:ITileMap;
 
-		public function WraparoundTilemapAdapter(real:ITileMap) {
+		public function WraparoundTilemapDecorator(real:ITileMap) {
 			if(!real) throw new ArgumentError("Tilemap must not be null!");
 			this.real=real;
 		}
