@@ -116,13 +116,27 @@
 			}
 		}
 		
-		/** Converts a x position in pixels to tiles */
-		public function xPosToTilePos(xPos:Number):uint {
-			return xPos/tileSet.tileWidth;
+		/** Converts a x position in pixels to tiles
+		@param xPos The x position measured in the coordinate system of the view
+		@return The x position measured in tiles on the tilemap*/
+		public function xPosToTilePos(xPos:Number):int {
+			return (xPos-viewportX)/tileSet.tileWidth;
 		}
-		/** Converts an y position in pixels to tiles */
-		public function yPosToTilePos(yPos:Number):uint {
-			return yPos/tileSet.tileHeight;
+		/** Converts an y position in pixels to tiles 
+		@param yPos The y position measured in the coordinate system of the view
+		@return The y position measured in tiles on the tilemap*/
+		public function yPosToTilePos(yPos:Number):int {
+			return (yPos-viewportY)/tileSet.tileHeight;
+		}
+		
+		/** Looks up the TileData at a spot in the tilemap displayed by the view
+		@param xPos The x position measured in the coordinate system of the view
+		@param yPos The y position measured in the coordinate system of the view
+		@return The TileData for the position in the tilemap */
+		public function tileAtPos(xPos:Number,yPos:Number):TileData {
+			const tileX:int=xPosToTilePos(xPos);
+			const tileY:int=yPosToTilePos(yPos);
+			return tileMap.tileAt(tileX,tileY);
 		}
 
 	}
