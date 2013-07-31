@@ -2,7 +2,9 @@
 	
 	import starling.display.*;
 	import starling.textures.*;
-	import flash.geom.Rectangle;
+	import starling.utils.MatrixUtil;
+	
+	import flash.geom.*;
 	
 	/** A tilemap that shows a matrix of tiles on the screen */
 	
@@ -138,7 +140,35 @@
 			const tileY:int=yPosToTilePos(yPos);
 			return tileMap.tileAt(tileX,tileY);
 		}
-
+		
+		private static var scratchMatrix:Matrix=new Matrix();
+		/** @inheritDoc
+		*/
+		public override function hitTest(localPoint:Point, forTouch:Boolean=false):DisplayObject {
+			if (forTouch && (!visible || !touchable)) {
+				return null;
+			}
+			
+			const tilesX:int=this.tilesX;
+			const tilesY:int=this.tilesY;
+			
+			
+			//Optimized version that jumps directly to the correct tile instead of doing a linear search
+			var viewportTileXPos:int=localPoint.x/tileSet.tileWidth;
+			var viewportTileYPos:int=localPoint.y/tileSet.tileHeight;
+			
+			if(viewportTileXPos<0 || viewportTileXPos>=tilesX) return null;
+			if(viewportTileYPos<0 || viewportTileYPos>=tilesY) return null;
+			
+			var tileIndex:uint=viewportTileXPos+viewportTileYPos*tilesX;
+			var tile:TileDisplay=tiles[tileIndex];
+			
+			
+			getTransformationMatrix(tile, scratchMatrix);                
+			MatrixUtil.transformCoords(scratchMatrix, localPoint.x, localPoint.y, localPoint);
+			
+			return tile.hitTest(localPoint, forTouch);
+		}
 	}
 	
 }
