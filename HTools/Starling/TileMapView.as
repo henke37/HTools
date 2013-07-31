@@ -32,7 +32,7 @@
 		Measured in pixels */
 		public var viewportY:Number;
 
-		public function TileMapView(tileSet:TileSet,tileMap:ITileMap,viewportWidth:Number,viewportHeight:Number) {
+		public function TileMapView(tileSet:TileSet,tileMap:ITileMap,viewportWidth:Number,viewportHeight:Number,displayClass:Class=null) {
 			if(!tileSet) throw new ArgumentError("tileSet can't be null!");
 			if(!tileSet.uploaded) throw new ArgumentError("tileSet must be uploaded!");
 			this.tileSet=tileSet;
@@ -52,7 +52,9 @@
 			viewportX=0;
 			viewportY=0;
 			
-			spawnTiles();
+			
+			if(!displayClass) displayClass=TileDisplay;
+			spawnTiles(displayClass);
 		}
 		
 		/** Updates the display to match the current state of the tilemap */
@@ -94,7 +96,7 @@
 		/** The number of tiles that are at least partialy displayed on the y axis */
 		public function get tilesX():uint { return Math.ceil(viewportWidth/tileSet.tileWidth)+1; }
 		
-		private function spawnTiles():void {
+		private function spawnTiles(displayClass:Class):void {
 			
 			tilesHolder=new Sprite();
 			addChild(tilesHolder);			
@@ -111,7 +113,7 @@
 				for(var xTilePos:uint=0;xTilePos<tilesX;++xTilePos) {
 					var xPos:Number=xTilePos*tileSet.tileWidth;
 					
-					var tile:TileDisplay=new TileDisplay(tileSet);
+					var tile:TileDisplay=new displayClass(tileSet);
 					tile.x=xPos;
 					tile.y=yPos;
 					
