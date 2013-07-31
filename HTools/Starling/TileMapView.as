@@ -6,7 +6,10 @@
 	
 	import flash.geom.*;
 	
-	/** A tilemap that shows a matrix of tiles on the screen */
+	/** A tilemap that shows a matrix of tiles on the screen
+	
+		<p>Warning: Rotation of the TileMapView is not supported. That includes inherited rotations.</p>
+	*/
 	
 	public class TileMapView extends Sprite {
 		
@@ -168,6 +171,12 @@
 			MatrixUtil.transformCoords(scratchMatrix, localPoint.x, localPoint.y, localPoint);
 			
 			return tile.hitTest(localPoint, forTouch);
+		}
+		
+		/** @inheritDoc */ 
+		public override function getBounds(targetSpace:DisplayObject, resultRect:Rectangle=null):Rectangle {
+			//another optimization trick to avoid itterating the children
+			return getClipRect(targetSpace, resultRect);
 		}
 	}
 	
