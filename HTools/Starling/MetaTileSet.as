@@ -11,7 +11,8 @@
 		public var animations:Vector.<AnimatedTile>;
 
 		/** Creates a new MetaTileSet */
-		public function MetaTileSet() {
+		public function MetaTileSet(tileWidth:int=32,tileHeight:int=32) {
+			super(tileWidth,tileHeight);
 			metaTiles=new Vector.<MetaTile>();
 			animations=new Vector.<AnimatedTile>();
 		}
