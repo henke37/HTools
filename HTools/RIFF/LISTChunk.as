@@ -47,6 +47,23 @@
 				}
 			}
 		}
+		
+		public static function parseChunk(data:ByteArray,parser:ChunkParser):Chunk {
+			var listType:String=data.readUTFBytes(4);
+			
+			var chunkClass:Class=LISTChunk;
+			if(parser.lastTag in parser.registeredLISTChunks) {
+				chunkClass=parser.registeredLISTChunks[parser.lastTag];
+			}
+			
+			const chunk:LISTChunk=new LISTChunk(listType);
+			
+			while(data.bytesAvailable>8) {
+				chunk.subchunks.push(parser.parse(data));
+			}
+			
+			return chunk;
+		}
 	}
 	
 }

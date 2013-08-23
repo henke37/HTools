@@ -6,8 +6,8 @@
 		
 		public var attributes:Object;
 
-		public function INFOChunk() {
-			super("INFO");
+		public function INFOChunk(listType:String="INFO") {
+			super(listType);
 			
 			attributes={};
 		}
