@@ -41,7 +41,9 @@
 			parser.registeredChunks["ITCH"]=ZSTRChunk.parseChunk;
 			
 			parser.registeredChunks["fmt "]=fmtChunk.parseChunk;
+			parser.registeredChunks["fact"]=factChunk.parseChunk;
 			parser.registeredChunks["data"]=dataChunk.parseChunk;
+			
 			parser.parse(data);
 		}
 
