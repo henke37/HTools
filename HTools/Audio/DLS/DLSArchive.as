@@ -22,12 +22,23 @@
 			parser.registeredChunks["art1"]=art1Chunk.parseChunk;
 			parser.registeredChunks["ptbl"]=ptblChunk.parseChunk;
 			
-			parser.registeredChunks["ISBJ"]=ZSTRChunk.parseChunk;
-			parser.registeredChunks["ISFT"]=ZSTRChunk.parseChunk;
-			parser.registeredChunks["INAM"]=ZSTRChunk.parseChunk;
-			parser.registeredChunks["IENG"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["IARL"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["IART"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["ICMS"]=ZSTRChunk.parseChunk;
 			parser.registeredChunks["ICMT"]=ZSTRChunk.parseChunk;
 			parser.registeredChunks["ICOP"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["ICRD"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["IENG"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["IGNR"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["IKEY"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["IMED"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["INAM"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["IPRD"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["ISBJ"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["ISFT"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["ISRC"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["ISRF"]=ZSTRChunk.parseChunk;
+			parser.registeredChunks["ITCH"]=ZSTRChunk.parseChunk;
 			
 			parser.registeredChunks["fmt "]=fmtChunk.parseChunk;
 			parser.registeredChunks["data"]=dataChunk.parseChunk;
