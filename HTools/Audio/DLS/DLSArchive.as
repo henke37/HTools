@@ -13,6 +13,8 @@
 		
 		public function parse(data:ByteArray):void {
 			var parser:ChunkParser=new ChunkParser();
+			
+			//dls chunks
 			parser.registeredChunks["vers"]=versChunk.parseChunk;
 			parser.registeredChunks["colh"]=colhChunk.parseChunk;
 			parser.registeredChunks["insh"]=inshChunk.parseChunk;
@@ -22,6 +24,7 @@
 			parser.registeredChunks["art1"]=art1Chunk.parseChunk;
 			parser.registeredChunks["ptbl"]=ptblChunk.parseChunk;
 			
+			//INFO chunks
 			parser.registeredChunks["IARL"]=ZSTRChunk.parseChunk;
 			parser.registeredChunks["IART"]=ZSTRChunk.parseChunk;
 			parser.registeredChunks["ICMS"]=ZSTRChunk.parseChunk;
@@ -40,6 +43,7 @@
 			parser.registeredChunks["ISRF"]=ZSTRChunk.parseChunk;
 			parser.registeredChunks["ITCH"]=ZSTRChunk.parseChunk;
 			
+			//wave chunks
 			parser.registeredChunks["fmt "]=fmtChunk.parseChunk;
 			parser.registeredChunks["fact"]=factChunk.parseChunk;
 			parser.registeredChunks["data"]=dataChunk.parseChunk;
