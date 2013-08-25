@@ -45,7 +45,7 @@
 			var trackCount:uint=chunkData.readUnsignedShort();
 			tickRate=chunkData.readUnsignedShort();
 			
-			trace(format, trackCount, tickRate);
+			//trace(format, trackCount, tickRate);
 		}
 		
 		private function parseTrack(data:ByteArray):void {
@@ -89,18 +89,19 @@
 					case 0xA0: //after touch
 						note=data.readUnsignedByte();
 						velocity=data.readUnsignedByte();
+						client.afterTouchNote(note,velocity);
 					break;
 					
 					case 0xB0://controller change
-						data.position+=2;
+						client.controller(channel,data.readUnsignedByte(),data.readUnsignedByte());
 					break;
 					
 					case 0xC0://program change
-						data.position+=1;
+						client.programChange(channel,data.readUnsignedByte());
 					break;
 					
 					case 0xD0: //aftertouch
-						data.position+=1;
+						client.afterTouchChannel(channel,data.readUnsignedByte());
 					break;
 					
 					case 0xE0://pitch bend
@@ -142,7 +143,7 @@
 			
 			var len:uint=data.readUnsignedByte();
 			
-			trace("Meta event "+type.toString(16));
+			//trace("Meta event "+type.toString(16));
 			
 			switch(type) {
 				
@@ -150,15 +151,16 @@
 					var seqNr:uint=data.readUnsignedShort();
 				break;
 
-				case 0x01:
-				case 0x02:
+				case 0x01: //text
+				case 0x02: //copyright
 				case 0x03: //track name
-				case 0x04:
-				case 0x05:
-				case 0x06:
-				case 0x07:
+				case 0x04: //instrument
+				case 0x05: //lyrics
+				case 0x06: //marker
+				case 0x07: //cuepoint
 					var text:String=data.readUTFBytes(len);
-					trace(type, text);
+					//trace(type, text);
+					client.textEvent(type,text);
 				break;
 				
 				case 0x20://channel on
@@ -173,7 +175,7 @@
 				case 0x51://tempo
 					var tempo:uint=read3ByteInt(data);
 					client.tempo(tempo);
-					trace("Tempo: "+tempo,60000000/tempo);
+					//trace("Tempo: "+tempo,60000000/tempo);
 				break;
 				
 				case 0x54: //SMTPE time
