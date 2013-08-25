@@ -18,9 +18,30 @@
 		internal function dispatchEvent(evt:MidiEvent):void {
 			if(evt is NoteEvent) {
 				noteEvent(NoteEvent(evt));
+				return;
 			}
 			if(evt is ProgramChangeEvent) {
 				programChange(ProgramChangeEvent(evt));
+				return;
+			}
+			if(evt is ControllerChangeEvent) {
+				controllerEvent(ControllerChangeEvent(evt));
+			}
+		}
+		
+		private function controllerEvent(evt:ControllerChangeEvent):void {
+			switch(evt.controller) {
+				
+				case ControllerChangeEvent.ALL_NOTES_OFF:
+					allOff();
+				break;
+			}
+		}
+
+		public function allOff():void {
+			for each(var voice:Voice in note2Voice) {
+				if(!voice) continue;
+				voice.noteOff();
 			}
 		}
 		
