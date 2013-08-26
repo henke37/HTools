@@ -21,6 +21,10 @@
 			const chunk:colhChunk=new colhChunk(count);
 			return chunk;
 		}
+		
+		public override function toXML():XML {
+			return <colh instrumentCount={instrumentCount} />;
+		}
 
 	}
 	

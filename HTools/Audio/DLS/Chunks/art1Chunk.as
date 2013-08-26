@@ -46,6 +46,14 @@
 			
 			return chunk;
 		}
+		
+		public override function toXML():XML {
+			var node:XML=<art1 />;
+			for each(var con:art1ChunkConnection in connections) {
+				node.appendChild(con.toXML());
+			}
+			return node;
+		}
 
 	}
 	

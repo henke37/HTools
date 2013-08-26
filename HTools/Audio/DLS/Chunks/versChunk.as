@@ -30,6 +30,10 @@
 			
 			return chunk;
 		}
+		
+		public override function toXML():XML {
+			return <vers major={major} minor={minor} revision={revision} build={build} />;
+		}
 
 	}
 	

@@ -5,12 +5,15 @@
 	
 	public class rgnhChunk extends Chunk {
 		
-		private var lowKey:uint;
-		private var highKey:uint;
+		public var lowKey:uint;
+		public var highKey:uint;
 		
-		private var flags:uint;
+		public var lowVel:uint=0;
+		public var highVel:uint=127;
 		
-		private var keyGroup:uint;
+		public var flags:uint;
+		
+		public var keyGroup:uint;
 		
 		public static const F_RGN_OPTION_SELFNONEXCLUSIVE:uint=1;
 
@@ -30,8 +33,8 @@
 			b.writeShort(highKey);
 			
 			//velocity range, always everything in DLS1
-			b.writeShort(0);
-			b.writeShort(127);
+			b.writeShort(lowVel);
+			b.writeShort(highVel);
 			
 			b.writeShort(flags);
 			b.writeShort(keyGroup);
@@ -47,8 +50,16 @@
 			var flags:uint=data.readUnsignedShort();
 			var keyGroup:uint=data.readUnsignedShort();
 			
-			return new rgnhChunk(lowKey,highKey,flags,keyGroup);
+			var chunk:rgnhChunk=new rgnhChunk(lowKey,highKey,flags,keyGroup);
 			
+			chunk.lowVel=lowVel;
+			chunk.highVel=highVel;
+			
+			return chunk;
+		}
+		
+		public override function toXML():XML {
+			return <rgnh lowKey={lowKey} highKey={highKey} lowVel={lowVel} highVel={highVel} flags={flags} keyGroup={keyGroup} />;
 		}
 
 	}

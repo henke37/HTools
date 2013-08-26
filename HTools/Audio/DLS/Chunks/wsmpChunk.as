@@ -71,6 +71,14 @@
 			
 			return chunk;
 		}
+		
+		public override function toXML():XML {
+			var node:XML=<wsmp unityNote={unityNote} fineTune={fineTune} attuneation={attuneation} flags={flags} />;
+			if(loopType) {
+				node.appendChild(<loop start={loopStart} len={loopLength} />);
+			}
+			return node;
+		}
 
 	}
 	

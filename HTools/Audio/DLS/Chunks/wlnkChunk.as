@@ -37,6 +37,10 @@
 			
 			return chunk;
 		}
+		
+		public override function toXML():XML {
+			return <wlnk tableIndex={tableIndex} channel={channel} phaseGroup={phaseGroup} flags={flags} />;
+		}
 
 	}
 	

@@ -54,6 +54,10 @@
 			scale=scl;
 			transform=trn;
 		}
+		
+		public function toXML():XML {
+			return <connection source={source} control={control} destination={destination} scale={scale} transform={transform} />;
+		}
 
 	}
 	
