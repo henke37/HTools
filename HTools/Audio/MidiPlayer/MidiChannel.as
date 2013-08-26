@@ -26,16 +26,30 @@
 			}
 			if(evt is ControllerChangeEvent) {
 				controllerEvent(ControllerChangeEvent(evt));
+				return;
 			}
 		}
 		
 		private function controllerEvent(evt:ControllerChangeEvent):void {
 			switch(evt.controller) {
 				
+				case ControllerChangeEvent.VOL:
+				case ControllerChangeEvent.PAN:
+				case ControllerChangeEvent.EXPRESSION:
+				break;
+				
+				case ControllerChangeEvent.ALL_CONTROLLERS_OFF:
+					resetControllers();
+				break;
+				
 				case ControllerChangeEvent.ALL_NOTES_OFF:
 					allOff();
 				break;
 			}
+		}
+		
+		public function resetControllers():void {
+			
 		}
 
 		public function allOff():void {
