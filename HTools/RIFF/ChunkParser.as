@@ -36,6 +36,7 @@
 				var parser:Function=registeredChunks[tag];
 				chunk=parser(contents,this);
 			} else {
+				chunk=new BadChunk(tag);
 				trace("Unknown chunk type: "+tag);
 			}
 			

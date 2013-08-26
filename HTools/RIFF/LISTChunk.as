@@ -21,6 +21,17 @@
 			subchunks=new Vector.<Chunk>();
 		}
 
+		public function getChunkByType(type:String):Chunk {
+			for each(var chunk:Chunk in subchunks) {
+				var listChunk:LISTChunk=chunk as LISTChunk;
+				if(listChunk) {
+					if(listChunk.listType==type) return chunk;
+				} else {
+					if(chunk.tag==type) return chunk;
+				}
+			}
+			return null;
+		}
 
 		protected override function writeContents(b:ByteArray):void {
 			b.writeUTFBytes(listType);
@@ -56,13 +67,25 @@
 				chunkClass=parser.registeredLISTChunks[parser.lastTag];
 			}
 			
-			const chunk:LISTChunk=new LISTChunk(listType);
+			const chunk:LISTChunk=new chunkClass(listType);
 			
 			while(data.bytesAvailable>8) {
 				chunk.subchunks.push(parser.parse(data));
 			}
 			
 			return chunk;
+		}
+		
+		public override function toXML():XML {
+			var list:XML=<LIST listType={listType} />;
+			for each(var chunk:Chunk in subchunks) {
+				if(!chunk) {
+					list.appendChild(<null />);
+					continue;
+				}
+				list.appendChild(chunk.toXML());
+			}
+			return list;
 		}
 	}
 	

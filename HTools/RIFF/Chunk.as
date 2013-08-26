@@ -42,6 +42,9 @@
 		}
 
 		protected function writeContents(b:ByteArray):void {}
+		
+		public function toXML():XML {
+			return <{tag} />;
+		}
 	}
-	
 }
