@@ -25,6 +25,12 @@
 			buildSubchunks();
 			return super.writeChunk();
 		}
+		
+		protected override function postParse():void {
+			for each(var chunk:ZSTRChunk in subchunks) {
+				attributes[chunk.tag]=chunk.value;
+			}
+		}
 
 	}
 	

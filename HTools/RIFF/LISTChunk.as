@@ -65,6 +65,8 @@
 			var chunkClass:Class=LISTChunk;
 			if(parser.lastTag in parser.registeredLISTChunks) {
 				chunkClass=parser.registeredLISTChunks[parser.lastTag];
+			} else if(listType in parser.registeredLISTChunks) {
+				chunkClass=parser.registeredLISTChunks[listType];
 			}
 			
 			const chunk:LISTChunk=new chunkClass(listType);
@@ -73,8 +75,12 @@
 				chunk.subchunks.push(parser.parse(data));
 			}
 			
+			chunk.postParse();
+			
 			return chunk;
 		}
+		
+		protected function postParse():void {}
 		
 		public override function toXML():XML {
 			var list:XML=<LIST listType={listType} />;
