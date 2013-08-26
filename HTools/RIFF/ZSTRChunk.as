@@ -21,6 +21,10 @@
 			data.position++;
 			return chunk;
 		}
+		
+		public override function toXML():XML {
+			return <{tag}>{value}</{tag}>;
+		}
 
 	}
 	
