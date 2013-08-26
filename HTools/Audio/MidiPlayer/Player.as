@@ -2,6 +2,7 @@
 	
 	import HTools.Audio.Midi.*;
 	import HTools.Audio.Midi.Events.*;
+	import HTools.Audio.DLS.DLSArchive;
 	
 	public class Player {
 		
@@ -13,6 +14,11 @@
 			voiceMan=new VoiceManager();
 			channels=new Vector.<MidiChannel>(16,true);
 			
+		}
+		
+		public function loadDLS(archive:DLSArchive):void {
+			var instrumentLoader:InstrumentLoader=new InstrumentLoader();
+			instrumentLoader.loadFromDLS(archive);
 		}
 		
 		private function dispatchEvent(evt:MidiEvent):void {
