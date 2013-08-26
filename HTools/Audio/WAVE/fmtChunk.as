@@ -6,6 +6,7 @@
 	public class fmtChunk extends Chunk {
 		
 		public static const WAVE_FORMAT_UNKNOWN:uint    = 0x0000;
+		public static const WAVE_FORMAT_PCM:uint        = 0x0001;
 		public static const WAVE_FORMAT_ADPCM:uint      = 0x0002;
 		public static const WAVE_FORMAT_IEEE_FLOAT:uint = 0x0003;
 		public static const WAVE_FORMAT_ALAW:uint       = 0x0006;
@@ -38,6 +39,10 @@
 			}
 			
 			return chunk;
+		}
+		
+		public override function toXML():XML {
+			return <fmt format={format} channels={channels} samplerate={sampleRate} byterate={byteRate} blockAlign={blockAlign} bitsPerSample={bitsPerSample} />;
 		}
 
 	}

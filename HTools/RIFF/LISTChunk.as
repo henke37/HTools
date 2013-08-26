@@ -83,7 +83,7 @@
 		protected function postParse():void {}
 		
 		public override function toXML():XML {
-			var list:XML=<LIST listType={listType} />;
+			var list:XML=<{tag} listType={listType} />;
 			for each(var chunk:Chunk in subchunks) {
 				if(!chunk) {
 					list.appendChild(<null />);

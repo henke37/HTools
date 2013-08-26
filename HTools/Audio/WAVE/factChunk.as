@@ -16,6 +16,9 @@
 			return new factChunk(sampleLen);
 		}
 
+		public override function toXML():XML {
+			return <fact sampleLength={sampleLength} />;
+		}
 	}
 	
 }
