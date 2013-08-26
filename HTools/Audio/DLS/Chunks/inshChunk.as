@@ -5,12 +5,12 @@
 	
 	public class inshChunk extends Chunk {
 		
-		private var bankId:uint;
-		private var instrumentId:uint;
+		public var bankId:uint;
+		public var instrumentId:uint;
 		
-		private var regionCount:uint;
+		public var regionCount:uint;
 		
-		private var drumkit:Boolean;
+		public var drumkit:Boolean;
 		
 		private static const F_INSTRUMENT_DRUMS:uint=0x80000000;
 
@@ -38,6 +38,10 @@
 			const instId:uint=data.readUnsignedInt();
 			
 			return new inshChunk(banks,instId,regions,drumkit);
+		}
+		
+		public override function toXML():XML {
+			return <insh bank={bankId} instrument={instrumentId} drumkit={drumkit?"true":"false"} />
 		}
 	}
 	

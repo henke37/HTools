@@ -6,6 +6,8 @@
 	import HTools.Audio.WAVE.*;
 	
 	public class DLSArchive {
+		
+		public var riffChunk:RIFFChunk;
 
 		public function DLSArchive() {
 			// constructor code
@@ -48,7 +50,7 @@
 			parser.registeredChunks["fact"]=factChunk.parseChunk;
 			parser.registeredChunks["data"]=dataChunk.parseChunk;
 			
-			parser.parse(data);
+			riffChunk=RIFFChunk(parser.parse(data));
 		}
 
 	}
