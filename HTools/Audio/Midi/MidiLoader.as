@@ -18,7 +18,7 @@
 		}
 		
 		private function addEvent(event:MidiEvent):void {
-			event.tick=parser.currentTick;
+			event.deltaTime=parser.deltaTime;
 		}
 		
 		internal function noteOn(channel:uint,note:uint,vel:uint):void {
@@ -51,7 +51,11 @@
 		}
 		
 		internal function tempo(t:uint):void {
-			
+			addEvent(new TempoEvent(t));
+		}
+		
+		internal function endOfTrack():void {
+			addEvent(new EndOfTrackEvent());
 		}
 
 	}

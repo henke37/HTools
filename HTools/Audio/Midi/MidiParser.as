@@ -7,6 +7,14 @@
 		private var client:Object;
 		
 		public var tickRate:uint;
+		
+		public static const FORMAT_SINGLE_TRACK:uint=0;
+		public static const FORMAT_MULTI_TRACK:uint=1;
+		public static const FORMAT_MULTI_SEQUENCE:uint=2;
+		
+		public var format:uint;
+		
+		var deltaTime:uint;
 		public var currentTick:uint;
 		
 		public function MidiParser(client:Object) {
@@ -41,7 +49,7 @@
 		}
 		
 		private function parseHead(chunkData:ByteArray):void {
-			var format:uint=chunkData.readUnsignedShort();
+			format=chunkData.readUnsignedShort();
 			var trackCount:uint=chunkData.readUnsignedShort();
 			tickRate=chunkData.readUnsignedShort();
 			
@@ -56,7 +64,7 @@
 			
 			var prevType:uint;
 			while(data.bytesAvailable) {
-				var deltaTime:uint=readVarLen(data);
+				deltaTime=readVarLen(data);
 				var evtType:uint=data.readUnsignedByte();
 				
 				currentTick+=deltaTime;
@@ -169,7 +177,7 @@
 				break;
 				
 				case 0x2f://End of track
-					data.position++;
+					client.endOfTrack();
 				break;
 				
 				case 0x51://tempo
