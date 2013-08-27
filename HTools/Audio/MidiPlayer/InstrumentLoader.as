@@ -24,12 +24,14 @@
 		private function loadInsChunk(ins:LISTChunk):void {
 			var insh:inshChunk=inshChunk(ins.getChunkByType("insh"));
 			var info:INFOChunk=INFOChunk(ins.getChunkByType("INFO"));
+			var masterArt:LISTChunk=LISTChunk(ins.getChunkByType("lart"));
+			var regions:LISTChunk=LISTChunk(ins.getChunkByType("lrgn"));
 			
 			if(info) {
 				var name:String=info.attributes["INAM"];
 			}
 			
-			trace(insh.toXML().toXMLString(),name);
+			//trace(insh.toXML().toXMLString(),name);
 		}
 
 	}
