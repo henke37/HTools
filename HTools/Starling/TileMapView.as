@@ -5,10 +5,11 @@
 	import starling.utils.MatrixUtil;
 	
 	import flash.geom.*;
+	import flash.display.Graphics;
 	
 	/** A tilemap that shows a matrix of tiles on the screen
 	
-		<p>Warning: Rotation of the TileMapView is not supported. That includes inherited rotations.</p>
+		<p>Warning: Rotation of the TileMapView is not supported. That includes inherited rotations. Skewing is outright out.</p>
 	*/
 	
 	public class TileMapView extends Sprite {
@@ -32,6 +33,13 @@
 		Measured in pixels */
 		public var viewportY:Number;
 
+		/** Creates a new TileMapView
+		@param tileSet The tile set to use
+		@param tileMap The tile map to display
+		@param viewportWidth How wide the viewport should be, in pixels
+		@param viewportHeight How high the viewport should be, in pixels
+		@param displayClass The class used to display individual tiles
+		*/
 		public function TileMapView(tileSet:TileSet,tileMap:ITileMap,viewportWidth:Number,viewportHeight:Number,displayClass:Class=null) {
 			if(!tileSet) throw new ArgumentError("tileSet can't be null!");
 			if(!tileSet.uploaded) throw new ArgumentError("tileSet must be uploaded!");
@@ -179,6 +187,45 @@
 		public override function getBounds(targetSpace:DisplayObject, resultRect:Rectangle=null):Rectangle {
 			//another optimization trick to avoid itterating the children
 			return getClipRect(targetSpace, resultRect);
+		}
+		
+		/** Draws a grid aligned to the displayed tilemap
+		@param g The Graphics object to draw on
+		*/
+		public function drawGrid(g:Graphics):void {
+			g.clear();
+			
+			const offsetX:Number=viewportX;
+			const offsetY:Number=viewportY;
+			
+			const tileWidth:int=tileSet.tileWidth;
+			const tileHeight:int=tileSet.tileHeight;
+			
+			const tileXStart:int=offsetX/tileWidth;
+			const tileXEnd:int=offsetX+tilesX;
+			
+			const tileYStart:int=offsetY/tileHeight;
+			const tileYEnd:int=offsetY+tilesY;
+			
+			g.lineStyle(1,0);
+			
+			const xMax:Number=viewportWidth;
+			const yMax:Number=viewportHeight;
+			
+			const xBase:Number= -offsetX;
+			const yBase:Number= -offsetY;
+			
+			for(var tileY:int=tileYStart;tileY<tileYEnd;++tileY) {
+				var yPos:Number=yBase+tileY*tileHeight;
+				g.moveTo(0,yPos);
+				g.lineTo(xMax,yPos);
+			}
+			
+			for(var tileX:int=tileXStart;tileX<tileXEnd;++tileX) {
+				var xPos:Number=xBase+tileX*tileWidth;
+				g.moveTo(xPos,0);
+				g.lineTo(xPos,yMax);
+			}
 		}
 	}
 	
