@@ -16,6 +16,7 @@
 			const defTex:Texture=tileSet.getTileTex(0);
 			
 			img=new Image(defTex);
+			img.smoothing=TextureSmoothing.NONE;
 			addChild(img);
 		}
 		

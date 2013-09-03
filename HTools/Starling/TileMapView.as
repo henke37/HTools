@@ -26,6 +26,8 @@
 		/** Measured in pixels */
 		private var viewportHeight:Number;
 		
+		private var displayClass:Class;
+		
 		/** The offset of the rendered tilemap, measured from the left side of the tilemap.
 		Measured in pixels */
 		public var viewportX:Number;
@@ -61,8 +63,26 @@
 			viewportY=0;
 			
 			
-			if(!displayClass) displayClass=TileDisplay;
-			spawnTiles(displayClass);
+			if(!displayClass) {
+				this.displayClass=TileDisplay;
+			} else {
+				this.displayClass=displayClass;
+			}
+			spawnTiles();
+		}
+		
+		/** Sets the width and height of the viewport
+		@param width The width, in pixels
+		@param height The height, in pixels
+		*/
+		public function setSize(width:Number,height:Number):void {
+			//kill the old tiles
+			removeChild(tilesHolder);
+			//set the viewport size
+			viewportWidth=width;
+			viewportHeight=height;
+			
+			spawnTiles();
 		}
 		
 		/** Updates the display to match the current state of the tilemap */
@@ -104,7 +124,7 @@
 		/** The number of tiles that are at least partialy displayed on the y axis */
 		public function get tilesX():uint { return Math.ceil(viewportWidth/tileSet.tileWidth)+1; }
 		
-		private function spawnTiles(displayClass:Class):void {
+		private function spawnTiles():void {
 			
 			tilesHolder=new Sprite();
 			addChild(tilesHolder);			
