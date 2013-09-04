@@ -82,6 +82,10 @@
 			viewportWidth=width;
 			viewportHeight=height;
 			
+			if("clipRect" in this) {
+				this["clipRect"]=new Rectangle(0,0,viewportWidth,viewportHeight);
+			}
+			
 			spawnTiles();
 		}
 		
