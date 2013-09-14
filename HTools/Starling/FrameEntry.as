@@ -14,6 +14,8 @@
 		public var xOffset:Number;
 		/** The y offset to apply to the frame when displaying it */
 		public var yOffset:Number;
+		
+		public var delay:uint=1;
 
 		public function FrameEntry() {
 			// constructor code
