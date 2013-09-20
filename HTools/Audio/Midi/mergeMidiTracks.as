@@ -28,7 +28,9 @@ trackEventLoop:
 					
 					trackDelayCounters[trackIndex]=0;
 					
-					out.push(nextEvent);
+					if(!nextEvent is EndOfTrackEvent) {
+						out.push(nextEvent);
+					}
 				
 					trackPositions[trackIndex]++;
 				}
@@ -36,6 +38,8 @@ trackEventLoop:
 				hasMore=true;
 			}
 		} while(hasMore);
+		
+		out.push( new EndOfTrackEvent());
 		
 		return out;
 	}
