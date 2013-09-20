@@ -10,11 +10,15 @@
 		var hasMore:Boolean;
 		do {
 			hasMore=false;
+			
+tracksLoop:
 			for(var trackIndex:uint=0;trackIndex<tracks.length;++trackIndex) {
 				var track:Vector.<MidiEvent>=tracks[trackIndex];
 				
 trackEventLoop:
 				for(;;) {
+					if(trackPositions[trackIndex]>=track.length) continue tracksLoop;
+					
 					var nextEvent:MidiEvent=track[trackPositions[trackIndex]];
 					
 					if(trackDelayCounters[trackIndex] <nextEvent.deltaTime) {
@@ -29,7 +33,7 @@ trackEventLoop:
 					trackPositions[trackIndex]++;
 				}
 				
-				hasMore||=trackPositions[trackIndex]<track.length;
+				hasMore=true;
 			}
 		} while(hasMore);
 		
