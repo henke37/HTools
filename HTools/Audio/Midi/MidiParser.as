@@ -38,7 +38,9 @@
 					break;
 					
 					case "MTrk":
+						client.trackStart();
 						parseTrack(chunkData);
+						client.trackEnd();
 					break;
 					
 					default:

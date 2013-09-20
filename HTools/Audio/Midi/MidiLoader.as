@@ -7,10 +7,13 @@
 		
 		private var events:Vector.<MidiEvent>;
 		private var parser:MidiParser;
+		
+		public var tracks:Vector.<Vector.<MidiEvent>>;
 
 		public function MidiLoader() {
-			events=new Vector.<MidiEvent>();
 			parser=new MidiParser(this);
+			
+			tracks=new Vector.<Vector.<MidiEvent>>();
 		}
 		
 		public function parse(data:ByteArray):void {
@@ -19,6 +22,7 @@
 		
 		private function addEvent(event:MidiEvent):void {
 			event.deltaTime=parser.deltaTime;
+			events.push(event);
 		}
 		
 		internal function noteOn(channel:uint,note:uint,vel:uint):void {
@@ -56,6 +60,15 @@
 		
 		internal function endOfTrack():void {
 			addEvent(new EndOfTrackEvent());
+		}
+		
+		internal function trackStart():void {
+			events=new Vector.<MidiEvent>();
+		}
+		
+		internal function trackEnd():void {
+			tracks.push(events);
+			events=null;
 		}
 
 	}
