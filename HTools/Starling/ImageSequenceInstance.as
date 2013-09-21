@@ -53,6 +53,8 @@
 			initFrame(i);
 		}
 		public function get currentFrameIndex():uint { return _currentFrameIndex; }
+		
+		public function get currentFrameEnt():FrameEntry { return sequence.frames[_currentFrameIndex]; }
 
 	}
 	

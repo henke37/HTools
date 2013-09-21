@@ -21,6 +21,8 @@
 		/** The DisplayObject that is being drawn*/
 		public var source:flash.display.DisplayObject;
 		
+		private var startFrame:uint;
+		
 		private var totalBounds:Rectangle;
 		
 		private var scaleFactor:Number=1;
@@ -51,24 +53,45 @@
 		@return The ImageSequence to display the drawn data
 		*/
 		public function drawMC(mc:flash.display.MovieClip):ImageSequence {
+			startDrawingMovieClip(mc);
+			
+			while(!tick()) {}
+			
+			return finishDrawingMovieClip();
+		}
+		
+		/** Begins drawing a MovieClip
+		@param mc The MovieClip to draw */
+		public function startDrawingMovieClip(mc:flash.display.MovieClip):void {
 			source=mc;
 			
-			const startFrame:uint=frames.length;
-			for(var i:uint=1;i<=mc.totalFrames;++i) {
-				
-				drawFrame();
-				mc.nextFrame();
-				if(Boolean(rasterHook)) rasterHook(i);
-			}
-			
+			startFrame=frames.length;
+		}
+		
+		/** Finishes drawing a MovieClip
+		@return The resulting ImageSequence */
+		public function finishDrawingMovieClip():ImageSequence {
 			const endFrame:uint=length;
 			
 			const seq:ImageSequence=buildSeq(startFrame,endFrame);
 			return seq;
 		}
 		
+		/** Draws one frame of a MovieClip
+		@return True if there are no more frames to draw */
+		public function tick():Boolean {
+			var frameEnt:FrameEntry=drawFrame();
+			var mc:flash.display.MovieClip=source as flash.display.MovieClip;
+			if(mc) {
+				mc.nextFrame();
+			}
+			if(Boolean(rasterHook)) rasterHook(frameEnt);
+			
+			return !mc || mc.currentFrame==mc.totalFrames;
+		}
+		
 		/** Draws a single frame to the BitmapData */
-		public function drawFrame():void {
+		public function drawFrame():FrameEntry {
 			var currFrameRect:Rectangle=source.getBounds(source);
 			currFrameRect.top==Math.floor(currFrameRect.top);
 			currFrameRect.left==Math.floor(currFrameRect.left);
@@ -99,6 +122,8 @@
 			frameEnt.yOffset=currFrameRect.top;
 			
 			frames.push(frameEnt);
+			
+			return frameEnt;
 		}
 		
 		private function fitFrameRect(frameRect:Rectangle):Rectangle {
@@ -117,7 +142,7 @@
 			lineHeight=Math.max(frameRect.height,lineHeight);
 			lastX+=frameRect.width;
 			
-			//trace("frameRect",frameRect);
+			trace("frameRect",frameRect);
 			
 			if(!totalBounds.containsRect(frameRect)) throw new RangeError("Framerect out of bounds!");
 			

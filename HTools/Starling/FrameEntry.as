@@ -15,7 +15,11 @@
 		/** The y offset to apply to the frame when displaying it */
 		public var yOffset:Number;
 		
+		/** The delay before showing the next frame. This includes the initial frame the frame is shown. */
 		public var delay:uint=1;
+		
+		/** User data extension point */
+		public var extData:*;
 
 		public function FrameEntry() {
 			// constructor code
