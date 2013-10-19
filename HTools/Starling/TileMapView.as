@@ -16,7 +16,7 @@
 		
 		private var tileSet:TileSet;
 		
-		private var tileMap:ITileMap;
+		public var tileMap:ITileMap;
 		
 		private var tiles:Vector.<TileDisplay>;
 		private var tilesHolder:Sprite;
