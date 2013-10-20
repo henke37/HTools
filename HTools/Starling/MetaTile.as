@@ -4,7 +4,7 @@
 	public class MetaTile extends TileMap {
 
 		/** The associated animation, if any */
-		internal var animation:AnimatedTile;
+		public var animation:AnimatedTile;
 		
 		/** Creates a new MetaTile
 		@param width The width of the MetaTile, in tiles
