@@ -27,6 +27,7 @@
 		*/
 		public function TileMap(width:uint,height:uint) {
 			const len:uint=width*height;
+			if(len==0) throw new RangeError("Width and height can't be zero!");
 			tileMap=new Vector.<TileData>(len,true);
 			animations=new Vector.<AnimatedTileInstance>();
 			_width=width;
