@@ -216,7 +216,7 @@
 		/** Draws a grid aligned to the displayed tilemap
 		@param g The Graphics object to draw on
 		*/
-		public function drawGrid(g:Graphics):void {
+		public function drawGrid(g:Graphics,majorColor:uint=0,majorInterval:uint=1,minorColor:uint=0,minorInterval:uint=1):void {
 			g.clear();
 			
 			const offsetX:Number=viewportX;
@@ -240,12 +240,26 @@
 			const yBase:Number= -offsetY;
 			
 			for(var tileY:int=tileYStart;tileY<tileYEnd;++tileY) {
+				if(tileY%majorInterval==0) {
+					g.lineStyle(1,majorColor);
+				} else if(tileY%minorInterval==0) {
+					g.lineStyle(1,minorColor);
+				} else {
+					continue;
+				}
 				var yPos:Number=yBase+tileY*tileHeight;
 				g.moveTo(0,yPos);
 				g.lineTo(xMax,yPos);
 			}
 			
 			for(var tileX:int=tileXStart;tileX<tileXEnd;++tileX) {
+				if(tileX%majorInterval==0) {
+					g.lineStyle(1,majorColor);
+				} else if(tileX%minorInterval==0) {
+					g.lineStyle(1,minorColor);
+				} else {
+					continue;
+				}
 				var xPos:Number=xBase+tileX*tileWidth;
 				g.moveTo(xPos,0);
 				g.lineTo(xPos,yMax);
