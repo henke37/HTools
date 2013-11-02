@@ -31,6 +31,24 @@
 			return true;
 		}
 		
+		public function breakUp(tileMap:TileMap):void {
+			for(var myTileY:uint=0;myTileY<metaTile.height;myTileY++) {
+				var outTileY:uint=baseTileY+myTileY;
+				
+				for(var myTileX:uint=0;myTileX<metaTile.width;myTileX++) {
+					var outTileX:uint=baseTileX+myTileX;
+					
+					var i:uint=tileMap.calcI(outTileX,outTileY);
+					
+					var tileData:TileData=tileMap.tileMap[i];
+					
+					if(!tileData) return;
+					
+					tileData.metaInstance=null;
+				}
+			}
+		}
+		
 		/** Writes the MetaTileInstance to a TileMap
 		@param tileMap The TileMap to write to
 		*/
@@ -60,6 +78,13 @@
 					var myTileData:TileData=metaTile.tileMap[i];
 					
 					if(!myTileData) continue;
+					
+					//ensure that any covered metatiles are correctly broken up so that
+					//any partial overlaps wont cause trouble for serialization
+					var theirOldTileData:TileData=tileMap.tileAt(outTileX,outTileY);
+					if(theirOldTileData && theirOldTileData.metaInstance) {
+						theirOldTileData.metaInstance.breakUp(tileMap);
+					}
 					
 					var theirTileData:TileData=myTileData.clone();
 					theirTileData.flipX=flipX != theirTileData.flipX;
