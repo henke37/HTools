@@ -31,8 +31,8 @@
 			
 			//trace("Writing metatile",baseTileX,baseTileY,flipX,flipY);
 			
-			if(metaTile.width+baseTileX>=tileMap.width) throw new RangeError("Can't apply a metatile out of bounds!");
-			if(metaTile.height+baseTileY>=tileMap.height) throw new RangeError("Can't apply a metatile out of bounds!");
+			if(metaTile.width+baseTileX>tileMap.width) throw new RangeError("Can't apply a metatile out of bounds!");
+			if(metaTile.height+baseTileY>tileMap.height) throw new RangeError("Can't apply a metatile out of bounds!");
 			
 			for(var myTileY:uint=0;myTileY<metaTile.height;myTileY++) {
 				var outTileY:uint=baseTileY;
