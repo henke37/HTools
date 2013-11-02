@@ -159,13 +159,13 @@
 		@param xPos The x position measured in the coordinate system of the view
 		@return The x position measured in tiles on the tilemap*/
 		public function xPosToTilePos(xPos:Number):int {
-			return (xPos-viewportX)/tileSet.tileWidth;
+			return (xPos+viewportX)/tileSet.tileWidth;
 		}
 		/** Converts an y position in pixels to tiles 
 		@param yPos The y position measured in the coordinate system of the view
 		@return The y position measured in tiles on the tilemap*/
 		public function yPosToTilePos(yPos:Number):int {
-			return (yPos-viewportY)/tileSet.tileHeight;
+			return (yPos+viewportY)/tileSet.tileHeight;
 		}
 		
 		/** Looks up the TileData at a spot in the tilemap displayed by the view
