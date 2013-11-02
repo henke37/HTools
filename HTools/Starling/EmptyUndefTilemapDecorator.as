@@ -4,11 +4,12 @@
 		
 		public var map:ITileMap
 
-		public function EmptyUndefTilemapDecorator(map:ITileMap) {
-			// constructor code
+		public function EmptyUndefTilemapDecorator(map:ITileMap=null) {
+			this.map=map;
 		}
 		
 		public function tileAt(x:int,y:int):TileData {
+			if(!map) return null;
 			if(x<0 || y<0) return null;
 			if(x>=map.width) return null;
 			if(y>=map.height) return null;
