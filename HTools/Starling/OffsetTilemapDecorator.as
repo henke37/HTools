@@ -12,14 +12,14 @@
 		}
 		
 		public function tileAt(x:int,y:int):TileData {
-			x+=xOffset;
-			y+=yOffset;
+			x-=xOffset;
+			y-=yOffset;
 			return map.tileAt(x,y);
 		}
 		
 		public function setTile(x:int,y:int,tile:TileData):void {
-			x+=xOffset;
-			y+=yOffset;
+			x-=xOffset;
+			y-=yOffset;
 			map.setTile(x,y,tile);
 		}
 		

@@ -18,6 +18,13 @@
 			return new MetaTileInstance(this,baseTileX,baseTileY,flipX,flipY);
 		}
 		
+		public function fitsAt(tileMap:ITileMap,baseTileX:uint,baseTileY:uint):Boolean {
+			if(width+baseTileX>tileMap.width) return false;
+			if(height+baseTileY>tileMap.height) return false;
+			
+			return true;
+		}
+		
 		/** Writes the MetaTile to a TileMap
 		@param tileMap The TileMap to write to
 		@param baseTileX The location of the left edge of the metatile in the tilemap 

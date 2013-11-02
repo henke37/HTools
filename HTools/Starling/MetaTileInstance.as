@@ -24,6 +24,13 @@
 			this.flipY=flipY;
 		}
 		
+		public function fitsOnMap(tileMap:TileMap):Boolean {
+			if(metaTile.width+baseTileX>tileMap.width) return false;
+			if(metaTile.height+baseTileY>tileMap.height) return false;
+			
+			return true;
+		}
+		
 		/** Writes the MetaTileInstance to a TileMap
 		@param tileMap The TileMap to write to
 		*/
@@ -31,8 +38,7 @@
 			
 			//trace("Writing metatile",baseTileX,baseTileY,flipX,flipY);
 			
-			if(metaTile.width+baseTileX>tileMap.width) throw new RangeError("Can't apply a metatile out of bounds!");
-			if(metaTile.height+baseTileY>tileMap.height) throw new RangeError("Can't apply a metatile out of bounds!");
+			if(!fitsOnMap(tileMap)) throw new RangeError("Can't apply a metatile out of bounds!");
 			
 			for(var myTileY:uint=0;myTileY<metaTile.height;myTileY++) {
 				var outTileY:uint=baseTileY;
