@@ -14,6 +14,7 @@
 		public function tileAt(x:int,y:int):TileData {
 			var tile:TileData;
 			for each(var map:ITileMap in tilemaps) {
+				if(!map) continue;
 				tile=map.tileAt(x,y);
 				if(tile) return tile;
 			}
