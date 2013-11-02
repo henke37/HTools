@@ -16,6 +16,14 @@
 			out.@name=obj.name;
 		}
 		
+		if(verbosity>=2) {
+			out.@x=obj.x;
+			out.@y=obj.y;
+			out.@scaleX=obj.scaleX;
+			out.@scaleY=obj.scaleY;
+			out.@rotation=obj.rotation/Math.PI*180;
+		}
+		
 		var container:DisplayObjectContainer=obj as DisplayObjectContainer;
 		if(container) {
 		
