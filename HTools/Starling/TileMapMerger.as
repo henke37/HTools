@@ -3,6 +3,8 @@
 	public class TileMapMerger implements ITileMap {
 		
 		public var tilemaps:Vector.<ITileMap>;
+		
+		public var masterIndex:uint=0;
 
 		public function TileMapMerger(tilemaps:Vector.<ITileMap>=null) {
 			tilemaps||=new Vector.<ITileMap>();
@@ -18,11 +20,11 @@
 			return null;
 		}
 		
-		public function get width():uint { return tilemaps[0].width; }
-		public function get height():uint { return tilemaps[0].height; }
+		public function get width():uint { return tilemaps[masterIndex].width; }
+		public function get height():uint { return tilemaps[masterIndex].height; }
 		
-		public function setTile(x:int,y,int,tile:TileData):void {
-			tilemaps[0].setTile(x,y,tile);
+		public function setTile(x:int,y:int,tile:TileData):void {
+			tilemaps[masterIndex].setTile(x,y,tile);
 		}
 
 	}
