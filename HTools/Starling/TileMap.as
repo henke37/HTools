@@ -215,6 +215,8 @@
 		*/
 		public function resize(newWidth:uint,newHeight:uint):void {
 			
+			if(newWidth==_width && newHeight==_height) return;
+			
 			const tilesX:uint=(_width>newWidth?newWidth:_width);
 			const tilesY:uint=(_height>newHeight?newHeight:_height);
 			
