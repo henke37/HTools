@@ -4,6 +4,8 @@
 	import starling.display.*;
 	import starling.textures.*;
 	
+	/** Support class for the BulkCatcher class. Don't instantiate it manually. 
+	*/
 	public class CatchingSupport extends RenderSupport {
 		
 		var batches:Vector.<QuadBatch>;
