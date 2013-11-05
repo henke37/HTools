@@ -1,4 +1,4 @@
-﻿package HTools.Starling {
+﻿package HTools.Starling.Tilemap {
 	import flash.display.BitmapData;
 	import starling.textures.Texture;
 	

@@ -1,4 +1,4 @@
-﻿package HTools.Starling {
+﻿package HTools.Starling.Tilemap {
 	
 	import starling.textures.*;
 	import starling.utils.*;

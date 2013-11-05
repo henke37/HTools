@@ -1,4 +1,6 @@
-﻿package HTools.Starling {
+﻿package HTools.Starling.Tilemap.Decorator {
+	
+	import HTools.Starling.Tilemap.*;
 	
 	public class TileMapMerger implements ITileMap {
 		

@@ -1,4 +1,4 @@
-﻿package HTools.Starling {
+﻿package HTools.Starling.Tilemap.Decorator {
 	
 	public class WraparoundTilemapDecorator implements ITileMap {
 		

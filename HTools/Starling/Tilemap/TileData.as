@@ -1,4 +1,4 @@
-﻿package HTools.Starling {
+﻿package HTools.Starling.Tilemap {
 	
 	/** The data for a single tile in a TileMap */
 	public class TileData {

@@ -1,4 +1,4 @@
-﻿package HTools.Starling {
+﻿package HTools.Starling.Tilemap {
 	
 	/** An animated tile */
 	public class AnimatedTile {

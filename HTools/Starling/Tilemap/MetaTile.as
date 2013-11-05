@@ -1,4 +1,4 @@
-﻿package HTools.Starling {
+﻿package HTools.Starling.Tilemap {
 	
 	/** A tile composed out of subtiles */
 	public class MetaTile extends TileMap {

@@ -1,4 +1,4 @@
-﻿package HTools.Starling {
+﻿package HTools.Starling.Tilemap {
 	import flash.display.*;
 	import flash.geom.*;
 	

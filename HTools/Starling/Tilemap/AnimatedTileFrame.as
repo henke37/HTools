@@ -1,4 +1,4 @@
-﻿package HTools.Starling {
+﻿package HTools.Starling.Tilemap {
 	
 	/** A frame in an AnimatedTile */	
 	public class AnimatedTileFrame {
