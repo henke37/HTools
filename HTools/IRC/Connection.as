@@ -59,16 +59,16 @@
 			sendCommand("NICK",[name]);
 			sendCommand("USER",[ident,"0","x",longName]);
 			
-			addEventListener("ircevent_JOIN",onJoin,false,0,false);
-			//addEventListener("ircevent_KICK",onKick,false,0,false);
-			addEventListener("ircevent_NICK",onNick,false,0,false);
-			addEventListener("ircevent_TOPIC",onTopic,false,0,false);
-			//addEventListener("ircevent_QUIT",onQuit,false,0,false);
-			addEventListener("ircevent_PRIVMSG",onPrivmsg,false,0,false);
-			addEventListener("ircevent_PING",onPing,false,0,false);
-			addEventListener("ircevent_005",onCapabilities,false,0,false);
-			addEventListener("ircevent_353",onNamesEntry,false,0,false);
-			addEventListener("ircevent_376",onMotdOver);
+			addEventListener("ircevent_JOIN",onJoin,false,10,false);
+			//addEventListener("ircevent_KICK",onKick,false,10,false);
+			addEventListener("ircevent_NICK",onNick,false,10,false);
+			addEventListener("ircevent_TOPIC",onTopic,false,10,false);
+			//addEventListener("ircevent_QUIT",onQuit,false,10,false);
+			addEventListener("ircevent_PRIVMSG",onPrivmsg,false,10,false);
+			addEventListener("ircevent_PING",onPing,false,10,false);
+			addEventListener("ircevent_005",onCapabilities,false,10,false);
+			addEventListener("ircevent_353",onNamesEntry,false,10,false);
+			addEventListener("ircevent_376",onMotdOver,false,10,false);
 		}
 		
 		public function join(channel:String,password:String=""):void {
@@ -95,9 +95,10 @@
 			}
 		}
 		
-		public function onLine(e:LineSocketEvent):void {
+		private function onLine(e:LineSocketEvent):void {
 			var prefix;
 			var line:String=e.line;
+			//trace("\""+line+"\"("+line.length+")");
 			var spacePos:int;
 			if(line.charAt(0)==":") {
 				spacePos=line.indexOf(" ");
@@ -119,11 +120,6 @@
 				
 				line=line.substr(spacePos+1);
 				
-			} else {
-				spacePos = line.indexOf(" ");
-				prefix = getServer(line.substr(0,spacePos-1));
-				
-				line=line.substr(spacePos+1);
 			}
 			
 			spacePos=line.indexOf(" ");
@@ -147,13 +143,15 @@
 				line=line.substr(spacePos+1);
 			}
 			
+			//trace(command,command.length);
+			
 			dispatchEvent(
 				new IRCEvent(prefix,command,args)
 			);
 				
 		}
 		
-		private function sendCommand(command:String,args:Array):void {
+		public function sendCommand(command:String,args:Array):void {
 			var outLine:String=command;
 			
 			if(args.length>0) {
@@ -190,7 +188,7 @@
 			}
 		}
 		
-		private function getChannel(name:String):Channel {
+		public function getChannel(name:String):Channel {
 			if(channels[name]) {
 				return channels[name];
 			} else {
@@ -198,7 +196,7 @@
 			}
 		}
 		
-		private function getServer(name:String):Server {
+		public function getServer(name:String):Server {
 			if(servers[name]) {
 				return servers[name];
 			} else {
@@ -206,7 +204,7 @@
 			}
 		}
 		
-		private function getUser(name:String):User {
+		public function getUser(name:String):User {
 			if(users[name]) {
 				return users[name];
 			} else {

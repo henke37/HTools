@@ -43,26 +43,37 @@
 		}
 		
 		private function onData(e:ProgressEvent):void {
-			try {
-				sock.readBytes(readBuf);
+			//trace("New read",sock.bytesAvailable);
+			sock.readBytes(readBuf,readBuf.length);
+			
+			for(var i:int=0;i<readBuf.length-1;++i) {
 				
-				for(var i:uint=1;i<readBuf.length;++i) {
-					if(readBuf[i-1]==13 && readBuf[i]==10) {
-						dispatchEvent(
-							new LineSocketEvent(
-								readBuf.readUTFBytes(i).substr(0,-1)
-							)
-						);
-						var newBuf:ByteArray=new ByteArray();
-						readBuf.position=i+2;
-						readBuf.readBytes(newBuf);
-						readBuf.clear();
-						readBuf=newBuf;
-						i=1;
-					}
-				}
+				
+				if(readBuf[i]==13 && readBuf[i+1]==10) {
 					
-			} catch (excpt:EOFError) {}
+					var lineLen:uint=i;
+					
+					//trace("linelen:",lineLen);
+
+					var line:String=readBuf.readUTFBytes(lineLen);
+					
+					//trace("\""+line+"\"("+line.length+")");
+					
+					dispatchEvent( new LineSocketEvent(line) );
+					
+					var newBuf:ByteArray=new ByteArray();
+					readBuf.position=i+2;
+					if(readBuf.bytesAvailable>0) {
+						readBuf.readBytes(newBuf);
+					}
+					readBuf.clear();
+					readBuf=newBuf;
+					
+					i=0;
+				}
+			}
+			
+			//trace("buflen,bufav:",readBuf.length,readBuf.bytesAvailable);
 		}
 	}
 }
