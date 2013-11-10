@@ -233,6 +233,9 @@
 			}
 			
 			tileMap=newTileMap;
+			
+			_width=newWidth;
+			_height=newHeight;
 		}
 		
 		/** Duplicates the tilemap, creating a deep copy that can be edited independently. */
