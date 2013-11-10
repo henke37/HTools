@@ -76,8 +76,6 @@
 		@param height The height, in pixels
 		*/
 		public function setSize(width:Number,height:Number):void {
-			//kill the old tiles
-			removeChild(tilesHolder);
 			//set the viewport size
 			viewportWidth=width;
 			viewportHeight=height;
@@ -87,6 +85,11 @@
 			}
 			
 			spawnTiles();
+		}
+		
+		public function changeTileSet(tileSet:TileSet):void {
+			this.tileSet=tileSet;
+			
 		}
 		
 		/** Updates the display to match the current state of the tilemap */
@@ -130,9 +133,12 @@
 		
 		private function spawnTiles():void {
 			
-			tilesHolder=new Sprite();
-			addChild(tilesHolder);			
-			
+			if(tilesHolder) {
+				tilesHolder.removeChildren();
+			} else {
+				tilesHolder=new Sprite();
+				addChild(tilesHolder);
+			}			
 		
 			const tilesY:uint=this.tilesY;
 			const tilesX:uint=this.tilesX;
@@ -226,10 +232,10 @@
 			const tileHeight:int=tileSet.tileHeight;
 			
 			const tileXStart:int=offsetX/tileWidth;
-			const tileXEnd:int=offsetX+tilesX;
+			const tileXEnd:int=offsetX+tileMap.width;
 			
 			const tileYStart:int=offsetY/tileHeight;
-			const tileYEnd:int=offsetY+tilesY;
+			const tileYEnd:int=offsetY+tileMap.height;
 			
 			g.lineStyle(1,0);
 			
