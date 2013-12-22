@@ -25,7 +25,7 @@
 		
 		private var totalBounds:Rectangle;
 		
-		private var scaleFactor:Number=1;
+		public var scaleFactor:Number=1;
 		private var padding:Number=1;
 		
 		private var frames:Vector.<FrameEntry>;
@@ -150,8 +150,8 @@
 		}
 		
 		/** Readies the drawn content for use in starling. Must be called before displaying the drawn content. */
-		public function buildStarling(mipMaps:Boolean=false):void {
-			texture=Texture.fromBitmapData(bmd,mipMaps);
+		public function buildStarling(mipMaps:Boolean=false,format:String="bgra"):void {
+			texture=Texture.fromBitmapData(bmd,mipMaps,false,scaleFactor,format);
 			buildAtlas();
 		}
 		
