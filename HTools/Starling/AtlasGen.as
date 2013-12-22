@@ -52,12 +52,12 @@
 		@param mc The MovieClip to draw
 		@return The ImageSequence to display the drawn data
 		*/
-		public function drawMC(mc:flash.display.MovieClip):ImageSequence {
+		public function drawMC(mc:flash.display.MovieClip,smoothing:String="linear"):ImageSequence {
 			startDrawingMovieClip(mc);
 			
 			while(!tick()) {}
 			
-			return finishDrawingMovieClip();
+			return finishDrawingMovieClip(smoothing);
 		}
 		
 		/** Begins drawing a MovieClip
@@ -70,10 +70,11 @@
 		
 		/** Finishes drawing a MovieClip
 		@return The resulting ImageSequence */
-		public function finishDrawingMovieClip():ImageSequence {
+		public function finishDrawingMovieClip(smoothing:String="linear"):ImageSequence {
 			const endFrame:uint=length;
 			
 			const seq:ImageSequence=buildSeq(startFrame,endFrame);
+			seq.smoothing=smoothing;
 			return seq;
 		}
 		
@@ -100,11 +101,11 @@
 			//trace("currFrameRect",currFrameRect);
 			
 			var frameRect:Rectangle=currFrameRect.clone();
-			frameRect.offset(-currFrameRect.left,-currFrameRect.top);
+			frameRect.offset(-currFrameRect.left,-currFrameRect.top);/*
 			frameRect.x*=scaleFactor;
 			frameRect.y*=scaleFactor;
 			frameRect.width*=scaleFactor;
-			frameRect.height*=scaleFactor;
+			frameRect.height*=scaleFactor;*/
 			frameRect.inflate(padding,padding);
 
 			frameRect=fitFrameRect(frameRect);
@@ -151,7 +152,7 @@
 		
 		/** Readies the drawn content for use in starling. Must be called before displaying the drawn content. */
 		public function buildStarling(mipMaps:Boolean=false,format:String="bgra"):void {
-			texture=Texture.fromBitmapData(bmd,mipMaps,false,scaleFactor,format);
+			texture=Texture.fromBitmapData(bmd,mipMaps,false,1,format);
 			buildAtlas();
 		}
 		
@@ -161,7 +162,7 @@
 		@return The ImageSequence to show the frames */
 		public function buildSeq(startFrame:uint,endFrame:uint):ImageSequence {
 			var frameSet:Vector.<FrameEntry>=frames.slice(startFrame,endFrame);
-			var seq:ImageSequence=new ImageSequence(frameSet);
+			var seq:ImageSequence=new ImageSequence(frameSet,invScaleFactor);
 			
 			return seq;
 		}
@@ -190,7 +191,7 @@
 			}
 		}
 		
-		
+		private function get invScaleFactor():Number { return 1/scaleFactor; }
 
 	}
 	

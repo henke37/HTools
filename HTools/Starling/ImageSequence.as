@@ -6,13 +6,17 @@
 	public class ImageSequence {
 		
 		internal var frames:Vector.<FrameEntry>;
+		
+		internal var scaleFactor:Number;
+		public var smoothing:String="linear";
 
-		public function ImageSequence(frames:Vector.<FrameEntry>=null) {
+		public function ImageSequence(frames:Vector.<FrameEntry>=null,scaleFactor:Number=1) {
 			if(frames) {
 				this.frames=frames;
 			} else {
 				this.frames=new Vector.<FrameEntry>();
 			}
+			this.scaleFactor=scaleFactor;
 		}
 		
 		/** The number of frames in the animation. */

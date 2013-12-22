@@ -43,6 +43,10 @@
 			img.x=frame.xOffset;
 			img.y=frame.yOffset;
 			
+			img.scaleX=sequence.scaleFactor;
+			img.scaleY=sequence.scaleFactor;
+			img.smoothing=sequence.smoothing;
+			
 			delayCounter=frame.delay;
 		}
 		
