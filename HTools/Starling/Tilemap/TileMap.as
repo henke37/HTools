@@ -245,6 +245,7 @@
 			const maxI:uint=_width*_height;
 			
 			for (var i:uint=0;i<maxI;++i) {
+				if(!tileMap[i]) continue;
 				copy.tileMap[i]=tileMap[i].clone();
 			}
 				
