@@ -142,7 +142,7 @@
 			lineHeight=Math.max(frameRect.height,lineHeight);
 			lastX+=frameRect.width;
 			
-			trace("frameRect",frameRect);
+			//trace("frameRect",frameRect);
 			
 			if(!totalBounds.containsRect(frameRect)) throw new RangeError("Framerect out of bounds!");
 			
