@@ -5,12 +5,17 @@
 	
 	public class ImageSequenceInstance extends Sprite {
 		
+		public static const ANIMATION_COMPLETE:String="AnimationComplete";
+		
 		public var sequence:ImageSequence;
 		
 		private var img:Image;
 		
 		private var _currentFrameIndex:uint;
 		private var delayCounter:uint=1;
+		
+		public var stepRate:int=1;
+		public var loop:Boolean=true;
 
 		public function ImageSequenceInstance(seq:ImageSequence) {
 			sequence=seq;
@@ -20,13 +25,25 @@
 		public function tick():void {
 			delayCounter--;
 			if(delayCounter==0) {
-				nextFrame();
+				advanceFrame();
 			}
 		}
 		
 		/** Goes to the next frame in the animation, wraping around to the first one after the last one. */
-		public function nextFrame():void {
-			var next:uint=(_currentFrameIndex+1)%sequence.frames.length;
+		public function advanceFrame():void {
+			var next:int=(_currentFrameIndex+stepRate);
+			if(loop) {
+				next%=sequence.frames.length;
+				if(next<0) next+=sequence.frames.length;
+			} else {
+				if(next>=sequence.frames.length) {
+					dispatchEventWith(ANIMATION_COMPLETE);
+					next=sequence.frames.length-1;
+				} else if(next<0) {
+					dispatchEventWith(ANIMATION_COMPLETE);
+					next=0;
+				}
+			}
 			currentFrameIndex=next;
 		}
 		
