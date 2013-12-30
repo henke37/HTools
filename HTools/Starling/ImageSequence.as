@@ -32,6 +32,15 @@
 			return new ImageSequenceInstance(this);
 		}
 
+		/** Disposes the image sequence and the used textures
+		*/
+		public function dispose():void {
+			for each(var frame:FrameEntry in frames) {
+				frame.tex.dispose();
+			}
+			frames.length=0;
+		}
+
 	}
 	
 }

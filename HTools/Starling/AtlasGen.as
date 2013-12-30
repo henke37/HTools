@@ -12,11 +12,9 @@
 	
 	public class AtlasGen {
 		
-		/** The atlas where individual frames are stored */
-		public var atlas:TextureAtlas;
 		/** The BitmapData where the frames are drawn before upload. */
 		public var bmd:BitmapData;
-		public var texture:Texture;
+		public var masterTexture:Texture;
 		
 		/** The DisplayObject that is being drawn*/
 		public var source:flash.display.DisplayObject;
@@ -152,8 +150,8 @@
 		
 		/** Readies the drawn content for use in starling. Must be called before displaying the drawn content. */
 		public function buildStarling(mipMaps:Boolean=false,format:String="bgra"):void {
-			texture=Texture.fromBitmapData(bmd,mipMaps,false,1,format);
-			buildAtlas();
+			masterTexture=Texture.fromBitmapData(bmd,mipMaps,false,1,format);
+			buildSubTextures();
 		}
 		
 		/** Builds an image sequence to show a range of frames.
@@ -170,8 +168,7 @@
 		/** The number of drawn frames */
 		public function get length():uint { return frames.length; }
 		
-		private function buildAtlas():void {
-			atlas=new TextureAtlas(texture);
+		private function buildSubTextures():void {
 			
 			const frameC:uint=frames.length;
 			for(var i:uint=0;i<frameC;++i) {
@@ -181,13 +178,9 @@
 				var unpadded:Rectangle=region.clone();
 				unpadded.inflate(-padding,-padding);
 				
-				if(region.x<0 || region.y<0) throw new Error("Framerect out of bounds!");				
+				if(region.x<0 || region.y<0) throw new Error("Framerect out of bounds!");
 				
-				//trace(region);
-				var texName:String="Frame"+i;
-				atlas.addRegion(texName,unpadded);//,region);
-				
-				frame.tex=atlas.getTexture(texName);
+				frame.tex=Texture.fromTexture(masterTexture,unpadded);
 			}
 		}
 		
