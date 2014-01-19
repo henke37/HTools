@@ -99,6 +99,8 @@
 				}
 			}
 			
+			markMetaSubtiles(metaTile,atts);
+			
 			metaTiles[metaTiles.length]=metaTile;
 			
 			return metaTile;
@@ -108,20 +110,21 @@
 		@param attributes The attribute object for the drawing object
 		@return The created MetaTile or AnimatedTile
 		*/
-		public function addTileByAttributes(attributes:Object):void {
+		public function addTileByAttributes(attributes:Object):Object{
 			var metaTileClass:Class=attributes.cl;
 			var drawing:DisplayObject=new metaTileClass();
 			
-			addDrawing(drawing,attributes);
+			return addDrawing(drawing,attributes);
 		}
 		
 		protected function markMetaSubtiles(metaTile:MetaTile,attributes:Object):void {
+			if(!("subTileAttributes" in attributes)) return;
 			for(var tileY:uint=0;tileY<metaTile.height;++tileY) {
 				for(var tileX:uint=0;tileX<metaTile.width;++tileX) {
 					var tileData:TileData=metaTile.tileAt(tileX,tileY);
 					
 					var tile:TileSetTileData=tiles[tileData.tileId];
-					tile.attributes=attributes
+					tile.attributes=attributes["subTileAttributes"][uint(tileX+tileY*metaTile.width)];
 				}
 			}
 		}
