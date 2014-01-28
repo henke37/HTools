@@ -19,6 +19,8 @@
 			img.smoothing=TextureSmoothing.NONE;
 			img.pivotX=tileSet.tileWidth/2;
 			img.pivotY=tileSet.tileHeight/2;
+			img.x=tileSet.tileWidth*0.5;
+			img.y=tileSet.tileHeight*0.5;
 			addChild(img);
 		}
 		
@@ -34,8 +36,6 @@
 			
 			var tileTex:Texture=tileSet.getTileTex(tileData.tileId);
 			img.texture=tileTex;
-			
-			img.x=tileSet.tileWidth*0.5;img.y=tileSet.tileHeight*0.5;
 			
 			if(tileData.flipX) {
 				img.scaleX=-1;

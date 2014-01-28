@@ -32,8 +32,19 @@
 		}
 		
 		public function fitsOnMap(tileMap:TileMap):Boolean {
-			if(metaTile.width+baseTileX>tileMap.width) return false;
-			if(metaTile.height+baseTileY>tileMap.height) return false;
+			var tilesX:uint;
+			var tilesY:uint;
+			
+			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
+				tilesY=metaTile.width;
+				tilesX=metaTile.height;
+			} else {
+				tilesX=metaTile.width;
+				tilesY=metaTile.height;
+			}
+			
+			if(tilesX+baseTileX>tileMap.width) return false;
+			if(tilesY+baseTileY>tileMap.height) return false;
 			
 			return true;
 		}
@@ -65,7 +76,20 @@
 			
 			if(!fitsOnMap(tileMap)) throw new RangeError("Can't apply a metatile out of bounds!");
 			
-			for(var myTileY:uint=0;myTileY<metaTile.height;myTileY++) {
+			var tilesX:uint;
+			var tilesY:uint;
+			
+			const adjustedRotation:uint=(rotation+uint(flipX)*2+uint(flipY)*2)%4;
+			
+			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
+				tilesY=metaTile.width;
+				tilesX=metaTile.height;
+			} else {
+				tilesX=metaTile.width;
+				tilesY=metaTile.height;
+			}
+			
+			for(var myTileY:uint=0;myTileY<tilesY;myTileY++) {
 				var outTileY:uint=baseTileY;
 				if(flipY) {
 					outTileY+=metaTile.height-1;
@@ -73,7 +97,7 @@
 				} else {
 					outTileY+=myTileY;
 				}
-				for(var myTileX:uint=0;myTileX<metaTile.width;myTileX++) {
+				for(var myTileX:uint=0;myTileX<tilesX;myTileX++) {
 					var outTileX:uint=baseTileX;
 					if(flipX) {
 						outTileX+=metaTile.width-1;
@@ -84,15 +108,16 @@
 					
 					var readX:uint,readY:uint;
 					
-					switch(rotation) {
+					switch(adjustedRotation) {
 						case TileData.ROTATE_NONE:
 							readX=myTileX;
 							readY=myTileY;
 						break;
 						
 						case TileData.ROTATE_90:
-							readY=myTileX;
-							readX=metaTile.width-1-myTileY;
+							readY=metaTile.height-1-myTileX;
+							readX=myTileY;
+							
 						break;
 						
 						case TileData.ROTATE_180:
@@ -101,8 +126,8 @@
 						break;
 						
 						case TileData.ROTATE_270:
-							readY=metaTile.width-1-myTileX;
-							readX=myTileY;
+							readY=myTileX;
+							readX=metaTile.width-1-myTileY;
 						break;
 					}
 					
