@@ -14,8 +14,8 @@
 			super(width,height);
 		}
 		
-		public function instantiate(baseTileX:uint,baseTileY:uint,flipX:Boolean=false,flipY:Boolean=false):MetaTileInstance {
-			return new MetaTileInstance(this,baseTileX,baseTileY,flipX,flipY);
+		public function instantiate(baseTileX:uint,baseTileY:uint,flipX:Boolean=false,flipY:Boolean=false,rotation:uint=0):MetaTileInstance {
+			return new MetaTileInstance(this,baseTileX,baseTileY,flipX,flipY,rotation);
 		}
 		
 		public function fitsAt(tileMap:ITileMap,baseTileX:uint,baseTileY:uint):Boolean {
@@ -32,8 +32,8 @@
 		@param flipX Mirror the metatile x wise
 		@param flipY Mirror the metatile y wise
 		*/
-		public function writeToTileMap(tileMap:TileMap,baseTileX:uint,baseTileY:uint,flipX:Boolean=false,flipY:Boolean=false):void {
-			instantiate(baseTileX,baseTileY,flipX,flipY).writeToTileMap(tileMap);
+		public function writeToTileMap(tileMap:TileMap,baseTileX:uint,baseTileY:uint,flipX:Boolean=false,flipY:Boolean=false,rotation:uint=0):void {
+			instantiate(baseTileX,baseTileY,flipX,flipY,rotation).writeToTileMap(tileMap);
 		}
 
 	}

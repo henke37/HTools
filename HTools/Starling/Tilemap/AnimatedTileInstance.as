@@ -18,6 +18,11 @@
 		public var startX:uint;
 		/** The top edge where the animation is located */
 		public var startY:uint;
+		
+		/** Rotate the meta tile
+		<p><strong>This must be an enum, not a normal angle unit!</strong></p>
+		**/
+		public var rotation:uint;
 
 		/** Creates a new instance of an AnimatedTile
 		@param animation The animation to instantiate
@@ -60,7 +65,7 @@
 			delay=frame.delay;
 			
 			if(fullUpdate) {
-				var metaInstance:MetaTileInstance=frame.metaTile.instantiate(startX,startY,flipX,flipY);
+				var metaInstance:MetaTileInstance=frame.metaTile.instantiate(startX,startY,flipX,flipY,rotation);
 				metaInstance.animInst=this;
 				metaInstance.writeToTileMap(tileMap);
 			}

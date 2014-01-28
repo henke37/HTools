@@ -108,6 +108,7 @@
 					
 					var flipX:Boolean=Boolean(b& 1<<7);
 					var flipY:Boolean=Boolean(b& 1<<6);
+					var rotation:uint=(b >> 4) & 3;
 					var type:uint=b & 3;
 					
 					if(type==TILE_TYPE_BLANK) {

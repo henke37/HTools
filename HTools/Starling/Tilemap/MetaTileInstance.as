@@ -11,9 +11,14 @@
 		public var flipX:Boolean;
 		public var flipY:Boolean;
 		
+		/** Rotate the meta tile
+		<p><strong>This must be an enum, not a normal angle unit!</strong></p>
+		**/
+		public var rotation:uint;
+		
 		public var animInst:AnimatedTileInstance;
 
-		public function MetaTileInstance(metaTile:MetaTile,baseTileX:uint,baseTileY:uint,flipX:Boolean=false,flipY:Boolean=false) {
+		public function MetaTileInstance(metaTile:MetaTile,baseTileX:uint,baseTileY:uint,flipX:Boolean=false,flipY:Boolean=false,rotation:uint=0) {
 			
 			this.metaTile=metaTile;
 			
@@ -22,6 +27,8 @@
 			
 			this.flipX=flipX;
 			this.flipY=flipY;
+			
+			this.rotation=rotation;
 		}
 		
 		public function fitsOnMap(tileMap:TileMap):Boolean {
@@ -74,7 +81,32 @@
 					} else {
 						outTileX+=myTileX;
 					}
-					var i:uint=metaTile.calcI(myTileX,myTileY);
+					
+					var readX:uint,readY:uint;
+					
+					switch(rotation) {
+						case TileData.ROTATE_NONE:
+							readX=myTileX;
+							readY=myTileY;
+						break;
+						
+						case TileData.ROTATE_90:
+							readY=myTileX;
+							readX=metaTile.width-1-myTileY;
+						break;
+						
+						case TileData.ROTATE_180:
+							readX=metaTile.width-1-myTileX;
+							readY=metaTile.height-1-myTileY;
+						break;
+						
+						case TileData.ROTATE_270:
+							readY=metaTile.width-1-myTileX;
+							readX=myTileY;
+						break;
+					}
+					
+					var i:uint=metaTile.calcI(readX,readY);
 					var myTileData:TileData=metaTile.tileMap[i];
 					
 					if(!myTileData) continue;
@@ -89,6 +121,7 @@
 					var theirTileData:TileData=myTileData.clone();
 					theirTileData.flipX=flipX != theirTileData.flipX;
 					theirTileData.flipY=flipY != theirTileData.flipY;
+					theirTileData.rotation = (this.rotation+theirTileData.rotation) % 4;
 					theirTileData.metaInstance=this;
 					
 					tileMap.setTile(outTileX,outTileY,theirTileData);

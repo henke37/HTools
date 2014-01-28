@@ -17,6 +17,8 @@
 			
 			img=new Image(defTex);
 			img.smoothing=TextureSmoothing.NONE;
+			img.pivotX=tileSet.tileWidth/2;
+			img.pivotY=tileSet.tileHeight/2;
 			addChild(img);
 		}
 		
@@ -33,20 +35,36 @@
 			var tileTex:Texture=tileSet.getTileTex(tileData.tileId);
 			img.texture=tileTex;
 			
+			img.x=tileSet.tileWidth*0.5;img.y=tileSet.tileHeight*0.5;
+			
 			if(tileData.flipX) {
 				img.scaleX=-1;
-				img.x=tileSet.tileWidth;
 			} else {
 				img.scaleX=1;
-				img.x=0;
 			}
 			
 			if(tileData.flipY) {
 				img.scaleY=-1;
-				img.y=tileSet.tileHeight;
 			} else {
 				img.scaleY=1;
-				img.y=0;
+			}
+			
+			switch(tileData.rotation) {
+				case TileData.ROTATE_NONE:
+					img.rotation=0;
+				break;
+				
+				case TileData.ROTATE_90:
+					img.rotation=Math.PI*0.5;
+				break;
+				
+				case TileData.ROTATE_180:
+					img.rotation=Math.PI;
+				break;
+				
+				case TileData.ROTATE_270:
+					img.rotation=Math.PI*1.5;
+				break;
 			}
 		}
 

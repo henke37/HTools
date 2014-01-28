@@ -11,6 +11,16 @@
 		/** Mirror the tile y wise */
 		public var flipY:Boolean;
 		
+		/** Rotate the tile
+		<p><strong>This must be an enum, not a normal angle unit!</strong></p>
+		**/
+		public var rotation:uint;
+		
+		public static const ROTATE_NONE:uint=0;
+		public static const ROTATE_90:uint=1;
+		public static const ROTATE_180:uint=2;
+		public static const ROTATE_270:uint=3;
+		
 		/** The associated MetaTileInstance, if any */
 		public var metaInstance:MetaTileInstance;
 
@@ -18,16 +28,17 @@
 		@param tileId The tile id in the tileset 
 		@param flipX Mirror the tile x wise 
 		@param flipY Mirror the tile y wise */
-		public function TileData(tileId:uint=0,flipX:Boolean=false,flipY:Boolean=false) {
+		public function TileData(tileId:uint=0,flipX:Boolean=false,flipY:Boolean=false,rotation:uint=0) {
 			this.tileId=tileId;
 			this.flipX=flipX;
 			this.flipY=flipY;
+			this.rotation=rotation;
 		}
 		
 		/** Creates a duplicate of the TileData instance
 		@return The duplicate */
 		public function clone():TileData {
-			return new TileData(tileId,flipX,flipY);
+			return new TileData(tileId,flipX,flipY,rotation);
 		}
 
 	}
