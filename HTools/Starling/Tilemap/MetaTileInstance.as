@@ -34,7 +34,7 @@
 		public function fitsOnMap(tileMap:TileMap):Boolean {
 			var tilesX:uint;
 			var tilesY:uint;
-			
+
 			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
 				tilesY=metaTile.width;
 				tilesX=metaTile.height;
@@ -79,14 +79,17 @@
 			var tilesX:uint;
 			var tilesY:uint;
 			
-			const adjustedRotation:uint=(rotation+uint(flipX)*2+uint(flipY)*2)%4;
+			var adjustedRotation:uint;
+			
 			
 			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
 				tilesY=metaTile.width;
 				tilesX=metaTile.height;
+				adjustedRotation=(rotation+uint(flipX)*2+uint(flipY)*2)%4;
 			} else {
 				tilesX=metaTile.width;
 				tilesY=metaTile.height;
+				adjustedRotation=rotation;
 			}
 			
 			for(var myTileY:uint=0;myTileY<tilesY;myTileY++) {

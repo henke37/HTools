@@ -26,8 +26,8 @@
 		@param flipX Mirror the animation x wise
 		@param flipY Mirror the animation y wise
 		*/
-		public function instantiate(tileMap:TileMap,startX:uint,startY:uint,flipX:Boolean=false,flipY:Boolean=false):AnimatedTileInstance {
-			var inst:AnimatedTileInstance=new AnimatedTileInstance(this,tileMap,startX,startY,flipX,flipY);
+		public function instantiate(tileMap:TileMap,startX:uint,startY:uint,flipX:Boolean=false,flipY:Boolean=false,rotation:uint=0):AnimatedTileInstance {
+			var inst:AnimatedTileInstance=new AnimatedTileInstance(this,tileMap,startX,startY,flipX,flipY,rotation);
 			return inst;
 		}
 

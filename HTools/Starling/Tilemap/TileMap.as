@@ -108,7 +108,7 @@
 					
 					var flipX:Boolean=Boolean(b& 1<<7);
 					var flipY:Boolean=Boolean(b& 1<<6);
-					var rotation:uint=(b >> 4) & 3;
+					var rotation:uint=(b >>> 4) & 3;
 					var type:uint=b & 3;
 					
 					if(type==TILE_TYPE_BLANK) {
@@ -119,19 +119,19 @@
 					
 					switch(type) {
 						case TILE_TYPE_ANIMATION:
-							var animInst:AnimatedTileInstance=metaTileSet.animations[tileIndex].instantiate(this,tileX,tileY,flipX,flipY);
+							var animInst:AnimatedTileInstance=metaTileSet.animations[tileIndex].instantiate(this,tileX,tileY,flipX,flipY,rotation);
 							animations[animations.length]=animInst;
 							animInst.tick();
 						break;
 						
 						case TILE_TYPE_META:
 							var metaTile:MetaTile=metaTileSet.metaTiles[tileIndex];
-							var metaInst:MetaTileInstance=metaTile.instantiate(tileX,tileY,flipX,flipY);
+							var metaInst:MetaTileInstance=metaTile.instantiate(tileX,tileY,flipX,flipY,rotation);
 							metaInst.writeToTileMap(this);
 						break;
 					
 						case TILE_TYPE_NORMAL:
-							tileMap[i]=new TileData(tileIndex,flipX,flipY);
+							tileMap[i]=new TileData(tileIndex,flipX,flipY,rotation);
 						break;
 						
 						default:
@@ -180,17 +180,20 @@
 							flags=TILE_TYPE_ANIMATION;
 							flags|=animData.flipX?(1<<7):0;
 							flags|=animData.flipY?(1<<6):0;
+							flags|=animData.rotation<<4;
 							tileIndex=metaTileSet.animations.indexOf(animData.animation);
 						} else {						
 							flags=TILE_TYPE_META;
 							flags|=metaData.flipX?(1<<7):0;
 							flags|=metaData.flipY?(1<<6):0;
+							flags|=metaData.rotation<<4;
 							tileIndex=metaTileSet.metaTiles.indexOf(metaData.metaTile);
 						}
 					} else {
 						flags=TILE_TYPE_NORMAL;
 						flags|=tileData.flipX?(1<<7):0;
 						flags|=tileData.flipY?(1<<6):0;
+						flags|=tileData.rotation<<4;
 						tileIndex=tileData.tileId;
 					}
 					

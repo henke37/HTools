@@ -32,7 +32,7 @@
 		@param flipX Mirror the animation x wise
 		@param flipY Mirror the animation y wise
 		*/
-		public function AnimatedTileInstance(animation:AnimatedTile,tileMap:TileMap,startX:uint,startY:uint,flipX:Boolean=false,flipY:Boolean=false) {
+		public function AnimatedTileInstance(animation:AnimatedTile,tileMap:TileMap,startX:uint,startY:uint,flipX:Boolean=false,flipY:Boolean=false,rotation:uint=0) {
 			this.animation=animation;
 			this.tileMap=tileMap;
 			
@@ -44,6 +44,8 @@
 			
 			this.flipX=flipX;
 			this.flipY=flipY;
+			
+			this.rotation=rotation;
 		}
 		
 		/** Updates the animation
