@@ -62,6 +62,8 @@
 				typedChar="⇫";
 			} else if(e.keyCode==Keyboard.SHIFT) {
 				typedChar="⇑";
+			} else if(e.keyCode==Keyboard.CONTROL) {
+				typedChar="␑";
 			} else if(e.keyCode==177) {//prev
 				typedChar="⇤";
 			} else if(e.keyCode==176) {//next
@@ -75,7 +77,7 @@
 			} else if(e.keyCode==Keyboard.BACKSPACE) {
 				typedChar="⌫";
 			} else if(!e.charCode) {
-				trace(e.keyCode);
+				trace("unknown key!",e.keyCode);
 				typedChar="�";
 			} else {
 				typedChar=String.fromCharCode(e.charCode);
