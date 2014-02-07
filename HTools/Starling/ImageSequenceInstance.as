@@ -3,6 +3,8 @@
 	import starling.display.*;
 	import starling.textures.Texture;
 	
+	import HTools.Math.sgn;
+	
 	public class ImageSequenceInstance extends Sprite {
 		
 		public static const ANIMATION_COMPLETE:String="AnimationComplete";
@@ -14,8 +16,8 @@
 		private var _currentFrameIndex:uint;
 		private var delayCounter:uint=1;
 		
-		public var stepRate:int=1;
 		public var loop:Boolean=true;
+		public var stepRate:int=1;
 
 		public function ImageSequenceInstance(seq:ImageSequence) {
 			sequence=seq;
@@ -31,17 +33,26 @@
 		
 		/** Goes to the next frame in the animation, wraping around to the first one after the last one. */
 		public function advanceFrame():void {
-			var next:int=(_currentFrameIndex+stepRate);
-			if(loop) {
-				next%=sequence.frames.length;
-				if(next<0) next+=sequence.frames.length;
-			} else {
-				if(next>=sequence.frames.length) {
-					dispatchEventWith(ANIMATION_COMPLETE);
-					next=sequence.frames.length-1;
-				} else if(next<0) {
-					dispatchEventWith(ANIMATION_COMPLETE);
-					next=0;
+			var next:int=_currentFrameIndex+stepRate;
+			if(next<0 || next>sequence.frames.length-1) {
+				if(loop) {
+					var loopPoint:uint;
+					if(stepRate<0) {
+						loopPoint=sequence.backwardsLoopPoint;
+					} else {
+						loopPoint=sequence.forwardLoopPoint;
+					}
+						
+					next=next%sequence.frames.length+loopPoint//-sgn(next);
+					if(next<0) next+=sequence.frames.length;
+				} else {
+					if(next>=sequence.frames.length) {
+						dispatchEventWith(ANIMATION_COMPLETE);
+						next=sequence.frames.length-1;
+					} else if(next<0) {
+						dispatchEventWith(ANIMATION_COMPLETE);
+						next=0;
+					}
 				}
 			}
 			currentFrameIndex=next;

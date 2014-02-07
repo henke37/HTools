@@ -5,10 +5,13 @@
 	/** A sequence of images to show. */
 	public class ImageSequence {
 		
-		internal var frames:Vector.<FrameEntry>;
+		public var frames:Vector.<FrameEntry>;
 		
 		internal var scaleFactor:Number;
 		public var smoothing:String="linear";
+		
+		public var forwardLoopPoint:uint=0;
+		private var _backwardsLoopPoint:int=-1;
 
 		public function ImageSequence(frames:Vector.<FrameEntry>=null,scaleFactor:Number=1) {
 			if(frames) {
@@ -39,6 +42,23 @@
 				frame.tex.dispose();
 			}
 			frames.length=0;
+		}
+		
+		public function get backwardsLoopPoint():uint {
+			if(_backwardsLoopPoint==-1) return frames.length-1;
+			return _backwardsLoopPoint;
+		}
+		
+		public function set backwardsLoopPoint(p:uint):void {
+			_backwardsLoopPoint=p;
+		}
+		
+		public function get hasAutoBackwardsLoopPoint():Boolean {
+			return _backwardsLoopPoint==-1;
+		}
+		public function set hasAutoBackwardsLoopPoint(f:Boolean):void {
+			if(f) _backwardsLoopPoint=-1;
+			if(_backwardsLoopPoint==-1)	_backwardsLoopPoint=backwardsLoopPoint;
 		}
 
 	}

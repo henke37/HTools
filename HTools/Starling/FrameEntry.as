@@ -15,7 +15,8 @@
 		/** The y offset to apply to the frame when displaying it */
 		public var yOffset:Number;
 		
-		/** The delay before showing the next frame. This includes the initial frame the frame is shown. */
+		/** The delay before showing the next frame. This includes the initial frame the frame is shown.
+		A value of zero will skip it. Do <em>not</em> have all frames in an animation in skip mode.*/
 		public var delay:uint=1;
 		
 		/** User data extension point */
