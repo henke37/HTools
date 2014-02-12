@@ -55,7 +55,11 @@
 			
 			while(!tick()) {}
 			
-			return finishDrawingMovieClip(smoothing);
+			const seq:ImageSequence=finishDrawingMovieClip(smoothing);
+			
+			seq.loadLabels(mc.currentLabels);
+			
+			return seq;
 		}
 		
 		/** Begins drawing a MovieClip

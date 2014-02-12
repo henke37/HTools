@@ -2,6 +2,8 @@
 	import starling.display.*;
 	import starling.textures.Texture;
 	
+	import flash.display.FrameLabel;
+	
 	/** A sequence of images to show. */
 	public class ImageSequence {
 		
@@ -13,17 +15,27 @@
 		public var forwardLoopPoint:uint=0;
 		private var _backwardsLoopPoint:int=-1;
 
-		public function ImageSequence(frames:Vector.<FrameEntry>=null,scaleFactor:Number=1) {
+		public function ImageSequence(frames:Vector.<FrameEntry>=null,scaleFactor:Number=1,labels:Array=null) {
 			if(frames) {
 				this.frames=frames;
 			} else {
 				this.frames=new Vector.<FrameEntry>();
 			}
 			this.scaleFactor=scaleFactor;
+			
+			if(labels) {
+				loadLabels(labels);
+			}
 		}
 		
 		/** The number of frames in the animation. */
 		public function get length():uint { return frames.length; }
+		
+		public function loadLabels(labels:Array):void {
+			for each(var lbl:FrameLabel in labels) {
+				frames[lbl.frame-1].name=lbl.name;
+			}
+		}
 		
 		/** Adds a frame to the image sequence */
 		public function addFrame(frameEnt:FrameEntry):void {
