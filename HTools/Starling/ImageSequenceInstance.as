@@ -34,7 +34,7 @@
 		/** Goes to the next frame in the animation, wraping around to the first one after the last one. */
 		public function advanceFrame():void {
 			var next:int=_currentFrameIndex+stepRate;
-			if(next<0 || next>sequence.frames.length-1) {
+			if(next<0 || next>=sequence.frames.length) {
 				if(loop) {
 					var loopPoint:uint;
 					if(stepRate<0) {
@@ -76,6 +76,14 @@
 			img.smoothing=sequence.smoothing;
 			
 			delayCounter=frame.delay;
+		}
+		
+		public function get completed():Boolean {
+			if(stepRate<0) {
+				return _currentFrameIndex==0;
+			} else {
+				return _currentFrameIndex>=sequence.length-1;
+			}
 		}
 		
 		/** The currently displayed frame*/
