@@ -20,6 +20,7 @@
 		public static const ROTATE_90:uint=1;
 		public static const ROTATE_180:uint=2;
 		public static const ROTATE_270:uint=3;
+		public static const ROTATE_WARP:uint=4;
 		
 		/** The associated MetaTileInstance, if any */
 		public var metaInstance:MetaTileInstance;
