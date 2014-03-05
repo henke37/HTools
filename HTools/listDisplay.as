@@ -16,12 +16,49 @@
 			out.@name=obj.name;
 		}
 		
+		var stg:Stage=obj as Stage;
+		if(stg && verbosity>=1) {
+			out.@stageWidth=stg.stageWidth;
+			out.@stageHeight=stg.stageHeight;
+			out.@scaleMode=stg.scaleMode;
+			out.@align=stg.align;
+			out.@bgColor=stg.color.toString(16);
+			out.@quality=stg.quality;
+			out.@frameRate=stg.frameRate;
+			out.@displayState=stg.displayState;
+		}
+		
+		if(obj.loaderInfo && obj.loaderInfo.content==obj && verbosity>=1) {
+			var ldrXML:XML=<loaderInfo url={obj.loaderInfo.url} />;
+			try {
+				ldrXML.@swfVersion=obj.loaderInfo.swfVersion;
+				ldrXML.@actionscriptVersion=obj.loaderInfo.actionScriptVersion;
+				ldrXML.@frameRate=obj.loaderInfo.frameRate;
+				ldrXML.@width=obj.loaderInfo.width;
+				ldrXML.@height=obj.loaderInfo.height;
+				ldrXML.@bytesLoaded=obj.loaderInfo.bytesLoaded;
+				ldrXML.@bytesTotal=obj.loaderInfo.bytesTotal;
+			} catch (err:Error) {}
+			out.appendChild(ldrXML);
+		}
+		
 		if(verbosity>=2) {
 			out.@x=obj.x;
 			out.@y=obj.y;
 			out.@scaleX=obj.scaleX;
 			out.@scaleY=obj.scaleY;
 			out.@rotation=obj.rotation/Math.PI*180;
+			out.@alpha=obj.alpha;
+			out.@visible=obj.visible;
+			
+			if(obj.scrollRect) {
+				out.appendChild(<scrollRect
+					x={obj.scrollRect.x}
+					y={obj.scrollRect.y}
+					width={obj.scrollRect.width}
+					height={obj.scrollRect.height}
+				/>);
+			}
 		}
 		
 		var container:DisplayObjectContainer=obj as DisplayObjectContainer;
@@ -36,6 +73,7 @@
 		var mc:MovieClip=obj as MovieClip;
 		if(mc) {
 			out.@currentFrame=mc.currentFrame;
+			out.@isPlaying=mc.isPlaying;
 		}
 		
 		var tf:TextField=obj as TextField;		
