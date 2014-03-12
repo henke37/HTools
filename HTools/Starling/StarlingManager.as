@@ -22,6 +22,8 @@
 		public function StarlingManager(stage:flash.display.Stage) {
 			this.stage=stage;
 			
+			stage.addEventListener(flash.events.Event.RESIZE,fixResizeBug,false,9999);
+			
 			toCallWhenReady=new Vector.<Function>();
 			
 			Starling.handleLostContext=true;
@@ -37,6 +39,10 @@
 			star.stage.stageWidth=e.width;
 			star.stage.stageHeight=e.height;
 			star.viewPort=new Rectangle(0,0,e.width,e.height);
+		}
+		
+		private function fixResizeBug(evt:flash.events.Event):void {
+			if(evt.target!=stage) evt.stopImmediatePropagation();
 		}
 		
 		private function rootReady(e:starling.events.Event):void {
