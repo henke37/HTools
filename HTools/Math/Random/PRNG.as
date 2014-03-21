@@ -10,6 +10,8 @@
 		public function get seed():uint {return 0;}
 		
 		public function get raw32():uint { return 0; }
+		
+		public function clone():PRNG { return null; }
 
 	}
 	

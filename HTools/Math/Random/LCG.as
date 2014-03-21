@@ -18,6 +18,12 @@
 			_seed=_seed*a+c;
 			return _seed;
 		}
+		
+		public override function clone():PRNG {
+			var o:LCG=new LCG(a,c);
+			o.seed=_seed;
+			return o;
+		}
 
 	}
 	
