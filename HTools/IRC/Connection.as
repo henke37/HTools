@@ -152,6 +152,8 @@
 		}
 		
 		public function sendCommand(command:String,args:Array):void {
+			if(command.indexOf(" ")!=-1) throw new ArgumentError("The command can't contain any spaces!");
+			
 			var outLine:String=command;
 			
 			if(args.length>0) {
