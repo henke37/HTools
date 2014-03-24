@@ -155,9 +155,10 @@
 			var outLine:String=command;
 			
 			if(args.length>0) {
-				var lastArg=args.pop();
+				var lastArg:String=args.pop();
 				
-				for each(var arg in args) {
+				for each(var arg:String in args) {
+					if(arg.indexOf(" ")!=-1) throw new ArgumentError("Only the last argument may contain spaces!");
 					outLine+=" ";
 					outLine+=arg;
 				}
