@@ -8,6 +8,8 @@
 	@return The XML tree for the contents.
 	@param obj The DisplayObject to start the dump from. */
 	public function listDisplay(obj:DisplayObject,verbosity:uint=0):XML {
+		var i:uint, j:uint;
+		
 		if(!obj) return <null />;
 		var type:String=getQualifiedClassName(obj).replace("::",".");
 		var out:XML=<{type} />;
@@ -61,19 +63,47 @@
 			}
 		}
 		
-		var container:DisplayObjectContainer=obj as DisplayObjectContainer;
-		if(container) {
-		
-			for(var i:uint;i<container.numChildren;++i) {
-				var child:DisplayObject=container.getChildAt(i);
-				out.appendChild(listDisplay(child,verbosity));
-			}
-		}
-		
 		var mc:MovieClip=obj as MovieClip;
 		if(mc) {
 			out.@currentFrame=mc.currentFrame;
+			out.@numFrames=mc.totalFrames;
 			out.@isPlaying=mc.isPlaying;
+			var label:FrameLabel;
+			if(verbosity>=5) {
+				if(obj==obj.root) {
+					var scenesXML:XML=<scenes />;
+					for (j= 0; j < mc.scenes.length; j++) {
+						var scene:Scene = mc.scenes[j];
+						
+						var sceneXML:XML=<scene name={scene.name} numFrames={scene.numFrames} />;
+						
+						for (i= 0; i < scene.labels.length; i++) {
+							label= scene.labels[i];
+							sceneXML.appendChild(<label frame={label.frame} name={label.name} />);
+						}
+						scenesXML.appendChild(sceneXML);
+					}
+					out.appendChild(scenesXML);
+				} else {
+					var lblXML:XML=<labels />;
+					var labels:Array = mc.currentLabels;
+
+					for (i= 0; i < labels.length; i++) {
+						label = labels[i];
+						lblXML.appendChild(<label frame={label.frame} name={label.name} />);
+					}
+					out.appendChild(lblXML);
+				}
+			}
+		}
+		
+		var container:DisplayObjectContainer=obj as DisplayObjectContainer;
+		if(container) {
+		
+			for(i=0;i<container.numChildren;++i) {
+				var child:DisplayObject=container.getChildAt(i);
+				out.appendChild(listDisplay(child,verbosity));
+			}
 		}
 		
 		var tf:TextField=obj as TextField;		
