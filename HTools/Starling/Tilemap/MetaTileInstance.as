@@ -31,18 +31,23 @@
 			this.rotation=rotation;
 		}
 		
-		public function fitsOnMap(tileMap:TileMap):Boolean {
-			var tilesX:uint;
-			var tilesY:uint;
-
+		public function get tilesX():uint {
 			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
-				tilesY=metaTile.width;
-				tilesX=metaTile.height;
+				return metaTile.height;
 			} else {
-				tilesX=metaTile.width;
-				tilesY=metaTile.height;
+				return metaTile.width;
 			}
-			
+		}
+		
+		public function get tilesY():uint {
+			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
+				return metaTile.width;
+			} else {
+				return metaTile.height;
+			}
+		}
+		
+		public function fitsOnMap(tileMap:TileMap):Boolean {
 			if(tilesX+baseTileX>tileMap.width) return false;
 			if(tilesY+baseTileY>tileMap.height) return false;
 			
@@ -50,10 +55,11 @@
 		}
 		
 		public function breakUp(tileMap:TileMap):void {
-			for(var myTileY:uint=0;myTileY<metaTile.height;myTileY++) {
+			
+			for(var myTileY:uint=0;myTileY<tilesY;myTileY++) {
 				var outTileY:uint=baseTileY+myTileY;
 				
-				for(var myTileX:uint=0;myTileX<metaTile.width;myTileX++) {
+				for(var myTileX:uint=0;myTileX<tilesX;myTileX++) {
 					var outTileX:uint=baseTileX+myTileX;
 					
 					var i:uint=tileMap.calcI(outTileX,outTileY);
@@ -76,21 +82,13 @@
 			
 			if(!fitsOnMap(tileMap)) throw new RangeError("Can't apply a metatile out of bounds!");
 			
-			var tilesX:uint;
-			var tilesY:uint;
-			
-			var adjustedRotation:uint;
-			
-			
+			var adjustedRotation:uint;			
 			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
-				tilesY=metaTile.width;
-				tilesX=metaTile.height;
 				adjustedRotation=(rotation+uint(flipX)*2+uint(flipY)*2)%4;
 			} else {
-				tilesX=metaTile.width;
-				tilesY=metaTile.height;
 				adjustedRotation=rotation;
 			}
+			
 			
 			for(var myTileY:uint=0;myTileY<tilesY;myTileY++) {
 				var outTileY:uint=baseTileY;
