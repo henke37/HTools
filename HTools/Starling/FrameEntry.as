@@ -19,6 +19,9 @@
 		A value of zero will skip it. Do <em>not</em> have all frames in an animation in skip mode.*/
 		public var delay:uint=1;
 		
+		/** Is this an stop target frame? */
+		public var stopFrame:Boolean=false;
+		
 		/** The name of the frame */
 		public var name:String
 		

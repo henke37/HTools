@@ -18,13 +18,19 @@
 		
 		public var loop:Boolean=true;
 		public var stepRate:int=1;
+		public var playing:Boolean=true;
+		
+		public var stopOnNextStopFrame:Boolean=false;
 
-		public function ImageSequenceInstance(seq:ImageSequence) {
+		public function ImageSequenceInstance(seq:ImageSequence,startFrame:uint=0) {
 			sequence=seq;
+			_currentFrameIndex=startFrame;
+			initFrame(startFrame);
 		}
 		
 		/** Updates the animation one step. */
 		public function tick():void {
+			if(!playing) return;
 			delayCounter--;
 			if(delayCounter==0) {
 				advanceFrame();
@@ -49,9 +55,11 @@
 					if(next>=sequence.frames.length) {
 						dispatchEventWith(ANIMATION_COMPLETE);
 						next=sequence.frames.length-1;
+						stop();
 					} else if(next<0) {
 						dispatchEventWith(ANIMATION_COMPLETE);
 						next=0;
+						stop();
 					}
 				}
 			}
@@ -76,6 +84,18 @@
 			img.smoothing=sequence.smoothing;
 			
 			delayCounter=frame.delay;
+			
+			if(stopOnNextStopFrame && frame.stopFrame) {
+				stop();
+			}
+		}
+		
+		public function stop():void {
+			playing=false;
+		}
+		
+		public function play():void {
+			playing=true;
 		}
 		
 		public function get completed():Boolean {
