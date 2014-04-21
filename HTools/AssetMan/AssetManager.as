@@ -21,8 +21,13 @@
 			if(!(groupName in allGroups)) throw new ArgumentError("No group with the name \""+groupName+"\"!");
 			var group:AssetGroup=allGroups[groupName];
 			
+			if(_activeGroup) {
+				_activeGroup.active=false;
+			}
+			
 			group.loadAssets();
 			
+			group.active=true;
 			_activeGroup=group;
 		}
 		
