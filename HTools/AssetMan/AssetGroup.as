@@ -22,6 +22,11 @@
 				asset.load();
 			}
 		}
+		
+		public function getAsset(assetName:String):BaseAsset {
+			if(!(assetName in assets)) throw new ArgumentError("No asset in the asset group \""+name+"\ with the name \""+assetName+"\"!");
+			return assets[assetName];
+		}
 
 	}
 	

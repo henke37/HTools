@@ -4,7 +4,7 @@
 	public class AssetManager {
 		
 		private var loadedAssets:Dictionary;
-		private var activeGroup:AssetGroup;
+		private var _activeGroup:AssetGroup;
 		
 		private var allGroups:Dictionary;
 		private var allAssets:Dictionary;
@@ -15,11 +15,15 @@
 			allAssets=new Dictionary();
 		}
 		
+		public function get activeGroup():AssetGroup { return _activeGroup; }
+		
 		public function activateGroup(groupName:String):void {
 			if(!(groupName in allGroups)) throw new ArgumentError("No group with the name \""+groupName+"\"!");
 			var group:AssetGroup=allGroups[groupName];
 			
 			group.loadAssets();
+			
+			_activeGroup=group;
 		}
 		
 		public function addAsset(asset:BaseAsset):void {
@@ -31,11 +35,12 @@
 		public function makeGroup(groupName:String,assetList:Vector.<String>):AssetGroup {
 			var out:AssetGroup=new AssetGroup();
 			out.name=groupName;
-			for(var assetName:String in assetList) {
+			for each(var assetName:String in assetList) {
 				if(!(assetName in allAssets)) throw new ArgumentError("No asset with the name \""+assetName+"\"!");
 				var asset:BaseAsset=allAssets[assetName];
 				out.addAsset(asset);
 			}
+			allGroups[groupName]=out;
 			return out;
 		}
 		

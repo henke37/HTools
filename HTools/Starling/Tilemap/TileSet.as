@@ -18,6 +18,7 @@
 		public var tiles:Vector.<TileSetTileData>;
 		
 		private var masterTex:Texture;
+		private var masterBMD:BitmapData;
 		
 		private var _uploaded:Boolean;
 		
@@ -59,10 +60,35 @@
 			if(_uploaded) throw new Error("can't upload a tileset twice!");
 			_uploaded=true;
 			
-			var masterBMD:BitmapData=buildMasterBMD(tilesPerRow);
+			if(!masterBMD) {
+				buildMasterBMD(tilesPerRow);
+			}
 			masterTex=Texture.fromBitmapData(masterBMD);
 			
 			buildTileTexs(tilesPerRow);
+		}
+		
+		public function unloadAll():void {
+			unloadTexture();
+			masterBMD.dispose();
+			masterBMD=null;
+			tiles.length=0;
+			tiles=null;
+		}
+		
+		public function unloadTexture():void {
+			_uploaded=false;
+			masterTex.dispose();
+			killSubTextures();
+		}
+		
+		private function killSubTextures():void {
+			const len:uint=tiles.length;
+			for(var i:uint=0;i<len;++i) {
+				var tile:TileSetTileData=tiles[i];
+				tile.texture.dispose();
+				tile.texture=null;
+			}
 		}
 		
 		private function buildMasterBMD(tilesPerRow:uint):BitmapData {
@@ -71,8 +97,8 @@
 			
 			const masterWidth:Number=getNextPowerOfTwo(tileWidth*tilesPerRow);
 			const masterHeight:Number=getNextPowerOfTwo(tileHeight*rows);
-			var master:BitmapData=new BitmapData(masterWidth,masterHeight);
-			master.lock();
+			masterBMD=new BitmapData(masterWidth,masterHeight);
+			masterBMD.lock();
 			
 			const srcRect:Rectangle=new Rectangle(0,0,tileWidth,tileHeight);
 			const dstPt:Point=new Point();
@@ -82,14 +108,14 @@
 				var tileBMD:BitmapData=tile.bitmap;
 				dstPt.x=(i%tilesPerRow)*tileWidth;
 				dstPt.y=uint(i/tilesPerRow)*tileHeight;
-				master.copyPixels(tileBMD,srcRect,dstPt);
+				masterBMD.copyPixels(tileBMD,srcRect,dstPt);
 				
 				tileBMD.dispose();
 				tile.bitmap=null;
 			}
 			
-			master.unlock();
-			return master;
+			masterBMD.unlock();
+			return masterBMD;
 		}
 		
 		private function buildTileTexs(tilesPerRow:uint):void {
@@ -102,7 +128,7 @@
 					tileWidth,
 					tileHeight
 				);
-				tile.texture=new SubTexture(masterTex,region);
+				tile.texture=new SubTexture(masterTex,region,false);
 			}
 			
 		}
