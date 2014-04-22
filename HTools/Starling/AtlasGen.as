@@ -85,12 +85,18 @@
 		public function tick():Boolean {
 			var frameEnt:FrameEntry=drawFrame();
 			var mc:flash.display.MovieClip=source as flash.display.MovieClip;
-			if(mc) {
-				mc.nextFrame();
-			}
+			
 			if(Boolean(rasterHook)) rasterHook(frameEnt);
 			
-			return !mc || mc.currentFrame==mc.totalFrames;
+			var hasMoreFrames:Boolean=false;
+			if(mc) {
+				hasMoreFrames=mc.currentFrame<mc.totalFrames;
+				if(hasMoreFrames) {
+					mc.nextFrame();
+				}
+			}
+			
+			return !hasMoreFrames;
 		}
 		
 		/** Draws a single frame to the BitmapData */
