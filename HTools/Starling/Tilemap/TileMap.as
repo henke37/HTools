@@ -203,6 +203,7 @@
 					writeVarLen(out,tileIndex);
 				}
 			}
+import HTools.Starling.Tilemap.TileMap;
 			
 			return out;
 		}
@@ -253,6 +254,26 @@
 				copy.tileMap[i]=tileMap[i].clone();
 			}
 				
+			return copy;
+		}
+		
+		/** Duplicate a subrect of the tilemap */
+		public function duplicateSubRect(left:uint,top:uint,newWidth:uint,newHeight:uint):TileMap {
+			if(left+newWidth>_width) throw new RangeError("Subrect too wide!");
+			if(top+newHeight>_height) throw new RangeError("Subrect too high!");
+			
+			var copy:TileMap=new TileMap(newWidth,newHeight);
+			
+			for(var subYPos:uint=0;subYPos<newHeight;++subYPos) {
+				var mainYPos:uint=subYPos+top;
+				for(var subXPos:uint=0;subXPos<newWidth;++subXPos) {
+					var mainXPos:uint=subXPos+left;
+					
+					var mainI:uint=calcI(mainXPos,mainYPos);
+					var subI:uint=copy.calcI(subXPos,subYPos);
+					copy.tileMap[subI]=tileMap[mainI];
+				}
+			}
 			return copy;
 		}
 		
