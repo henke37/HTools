@@ -13,6 +13,7 @@
 		}
 		
 		public override function load():void {
+			super.load();
 			loader=new URLLoader();
 			loader.dataFormat=URLLoaderDataFormat.BINARY;
 			loader.addEventListener(Event.COMPLETE,loadComplete);

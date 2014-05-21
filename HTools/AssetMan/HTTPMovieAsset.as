@@ -13,6 +13,7 @@
 		}
 		
 		public override function load():void {
+			super.load();
 			loader=new Loader();
 			loader.contentLoaderInfo.addEventListener(Event.COMPLETE,loadComplete);
 			loader.load(request);

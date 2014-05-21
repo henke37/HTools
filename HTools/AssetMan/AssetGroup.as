@@ -6,7 +6,7 @@
 		
 		public var name:String;
 		
-		private var assets:Dictionary;
+		internal var assets:Dictionary;
 		
 		internal var active:Boolean;
 
@@ -18,13 +18,6 @@
 			if(asset.name in assets) throw new Error("There already is an asset with the name \""+asset.name+"\"!");
 			asset.addEventListener(Event.COMPLETE,assetLoaded);
 			assets[asset.name]=asset;
-		}
-		
-		public function loadAssets():void {
-			for each(var asset:BaseAsset in assets) {
-				if(asset.isLoaded) continue;
-				asset.load();
-			}
 		}
 		
 		public function get isLoaded():Boolean {

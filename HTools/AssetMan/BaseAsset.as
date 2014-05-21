@@ -9,28 +9,37 @@
 		internal var manager:AssetManager;
 		
 		private var _isLoaded:Boolean;
+		private var _isLoading:Boolean;
 
 		public function BaseAsset() {
 			// constructor code
 		}
 		
 		public function get isLoaded():Boolean { return _isLoaded; }
+		public function get isLoading():Boolean { return _isLoading; }
 		
 		public function get loadTotal():Number { return 1; }
 		public function get loadProgress():Number { return _isLoaded?1:0; }
 		
 		public function load():void {
-			loadCompleted()
+			_isLoading=true;
 		}
+		
+		/** 
+		@return True if the load is finished
+		*/
+		public function loadStep():Boolean { return true; }
 
 		protected function loadCompleted():void {
-			dispatchEvent(new Event(Event.COMPLETE));
 			_isLoaded=true;
+			_isLoading=false;
+			dispatchEvent(new Event(Event.COMPLETE));
 		}
 		
 		public function unload():void {
 			dispatchEvent(new Event(Event.UNLOAD));
 			_isLoaded=false;
+			_isLoading=false;
 		}
 	}
 	

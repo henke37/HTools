@@ -13,6 +13,7 @@
 		}
 		
 		public function load():void {
+			super.load();
 			sound=new Sound();
 			sound.addEventListener(Event.COMPLETE,loadComplete);
 			sound.load(request);

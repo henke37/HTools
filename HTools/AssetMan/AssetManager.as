@@ -1,7 +1,7 @@
 ﻿package HTools.AssetMan {
-	import flash.utils.Dictionary;
-	import flash.events.EventDispatcher;
-	import flash.events.Event;
+	import flash.utils.*;
+	import flash.events.*;
+	import flash.display.Stage;
 	
 	public class AssetManager extends EventDispatcher {
 		
@@ -10,11 +10,17 @@
 		
 		private var allGroups:Dictionary;
 		private var allAssets:Dictionary;
+		
+		private var loadQueue:Vector.<BaseAsset>;
+		private var stage:Stage;
 
-		public function AssetManager() {
+		public function AssetManager(stage:Stage) {
 			loadedAssets=new Dictionary();
 			allGroups=new Dictionary();
 			allAssets=new Dictionary();
+			
+			loadQueue=new Vector.<BaseAsset>();
+			this.stage=stage;
 		}
 		
 		public function get activeGroup():AssetGroup { return _activeGroup; }
@@ -27,10 +33,50 @@
 				_activeGroup.active=false;
 			}
 			
-			group.loadAssets();
+			for each(var asset:BaseAsset in group.assets) {
+				if(asset.isLoaded) continue;
+				loadQueue.push(asset);
+			}
+			
+			if(loadQueue.length>=0) enableLoadingPump();
 			
 			group.active=true;
 			_activeGroup=group;
+		}
+		
+		private function enableLoadingPump():void {
+			stage.addEventListener(Event.ENTER_FRAME,loadingPump);
+		}
+		private function disableLoadingPump():void {
+			stage.removeEventListener(Event.ENTER_FRAME,loadingPump);
+		}
+		
+		private function loadingPump(e:Event):void {
+			try  {
+				var done:Boolean=false;
+				var endTime:int=getTimer()+pumpBudget;
+				for(;;) {
+					if(loadQueue.length==0) {
+						done=true;
+						break;
+					}
+					var asset:BaseAsset=loadQueue[loadQueue.length-1];
+					if(!asset.isLoading) asset.load();
+					if(asset.loadStep()) {
+						trace("Completed loading asset \""+asset.name+"\".");
+						loadQueue.length--;
+					}
+					if(getTimer()>=endTime) break;
+				}
+				if(done) disableLoadingPump();
+			} catch(err:Error) {
+				disableLoadingPump();
+				throw err;
+			}
+		}
+		
+		private function get pumpBudget():int {
+			return 1/stage.frameRate * 0.9;
 		}
 		
 		public function addAsset(asset:BaseAsset):void {
