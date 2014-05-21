@@ -1,7 +1,9 @@
 ﻿package HTools.AssetMan {
 	import flash.utils.Dictionary;
+	import flash.events.EventDispatcher;
+	import flash.events.Event;
 	
-	public class AssetManager {
+	public class AssetManager extends EventDispatcher {
 		
 		private var loadedAssets:Dictionary;
 		private var _activeGroup:AssetGroup;
@@ -33,7 +35,8 @@
 		
 		public function addAsset(asset:BaseAsset):void {
 			if(asset.name in allAssets) throw new ArgumentError("There is already an asset with the name \""+asset.name+"\"!");
-			asset.manager=this;
+			asset.addEventListener(Event.COMPLETE,assetLoaded);
+			asset.addEventListener(Event.UNLOAD,assetUnloaded);
 			allAssets[asset.name]=asset;
 		}
 		
@@ -49,11 +52,13 @@
 			return out;
 		}
 		
-		internal function assetLoaded(asset:BaseAsset):void {
+		private function assetLoaded(evt:Event):void {
+			const asset:BaseAsset=BaseAsset(evt.currentTarget);
 			loadedAssets[asset.name]=asset;
 		}
 		
-		internal function assetUnloaded(asset:BaseAsset):void {
+		private function assetUnloaded(evt:Event):void {
+			const asset:BaseAsset=BaseAsset(evt.currentTarget);
 			delete loadedAssets[asset.name];
 		}
 
