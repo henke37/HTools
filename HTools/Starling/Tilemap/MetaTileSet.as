@@ -40,6 +40,8 @@
 			const frameC:uint=drawing.totalFrames-1;
 			anim.frames.length=frameC;
 			
+			drawing.gotoAndStop(1);
+			
 			for(var frameNr:uint=0;frameNr<frameC;++frameNr) {
 				var bmd:BitmapData=new BitmapData(drawing.width,drawing.height);
 				bmd.draw(drawing);
