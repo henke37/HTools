@@ -32,6 +32,17 @@
 			}
 			return null;
 		}
+		
+		public function getChunkByPointer(targetPointer:uint):Chunk {
+			for(var chunkIndex:uint=0;chunkIndex<subchunks.length;++chunkIndex) {
+				var pointer:uint=pointerTable[chunkIndex];
+				if(pointer==targetPointer) {
+					var chunk:Chunk=subchunks[chunkIndex];
+					return chunk;
+				}
+			}
+			return null;
+		}
 
 		protected override function writeContents(b:ByteArray):void {
 			b.writeUTFBytes(listType);
@@ -69,9 +80,13 @@
 				chunkClass=parser.registeredLISTChunks[listType];
 			}
 			
+			const baseOffset:uint=data.position;
+			
 			const chunk:LISTChunk=new chunkClass(listType);
+			chunk.pointerTable=new Vector.<uint>();
 			
 			while(data.bytesAvailable>8) {
+				chunk.pointerTable.push(data.position-baseOffset);
 				chunk.subchunks.push(parser.parse(data));
 			}
 			

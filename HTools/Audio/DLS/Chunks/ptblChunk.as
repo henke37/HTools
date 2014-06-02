@@ -5,7 +5,7 @@
 	
 	public class ptblChunk extends Chunk{
 
-		private var pointerTable:Vector.<uint>;
+		public var pointerTable:Vector.<uint>;
 		
 		private const subheaderSize:uint=8;
 

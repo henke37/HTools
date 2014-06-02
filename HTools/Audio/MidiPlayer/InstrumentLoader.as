@@ -1,38 +1,57 @@
 ﻿package HTools.Audio.MidiPlayer {
 	import HTools.RIFF.*;
-	
 	import HTools.Audio.DLS.DLSArchive;
 	import HTools.Audio.DLS.Chunks.*;
 	
 	public class InstrumentLoader {
+		
+		private var riffRoot:LISTChunk;
+		
+		public var instruments:Vector.<Instrument>;
+		
+		private var ptblLut:Vector.<uint>;
 
 		public function InstrumentLoader() {
 			// constructor code
 		}
 		
 		public function loadFromDLS(dls:DLSArchive):void {
+			riffRoot=dls.riffChunk;
 			
-			//trace(dls.riffChunk.toXML());
+			//loadSamples();
+			loadInstruments();//must be after samples, since instruments will reference samples
+		}
+		
+		private function loadInstruments():void {
 			
-			var lins:LISTChunk=LISTChunk(dls.riffChunk.getChunkByType("lins"));
+			const colh:colhChunk=colhChunk(riffRoot.getChunkByType("colh"));
+			if(!colh) throw new ArgumentError("All DLS files must contain a \"colh\" chunk!");
+			
+			const lins:LISTChunk=LISTChunk(riffRoot.getChunkByType("lins"));
+			
+			if(colh.instrumentCount!=lins.subchunks.length) throw new RangeError("The instrumentcount must match the colh value!");
+			instruments=new Vector.<Instrument>(colh.instrumentCount,true);
 			
 			for each(var ins:LISTChunk in lins.subchunks) {
-				loadInsChunk(ins);
+				var inst:Instrument=Instrument.loadFromDLSChunk(this,ins);
 			}
 		}
 		
-		private function loadInsChunk(ins:LISTChunk):void {
-			var insh:inshChunk=inshChunk(ins.getChunkByType("insh"));
-			var info:INFOChunk=INFOChunk(ins.getChunkByType("INFO"));
-			var masterArt:LISTChunk=LISTChunk(ins.getChunkByType("lart"));
-			var regions:LISTChunk=LISTChunk(ins.getChunkByType("lrgn"));
+		public function getSampleByTableIndex(index:uint):Sample {
+			const ptbl:ptblChunk=ptblChunk(riffRoot.getChunkByType("ptbl"));
+			if(!ptbl) throw new ArgumentError("All DLS files must contain a \"ptbl\" chunk!");
 			
-			if(info) {
-				var name:String=info.attributes["INAM"];
-			}
+			var pointer:uint=ptbl.pointerTable[index];
 			
-			//trace(insh.toXML().toXMLString(),name);
+			const wvpl:LISTChunk=LISTChunk(riffRoot.getChunkByType("wvpl"));
+			if(!wvpl) throw new ArgumentError("All DLS files must contain a \"wvpl\" chunk!");
+			
+			const waveChunk:LISTChunk=LISTChunk(wvpl.getChunkByPointer(pointer));
+			if(!waveChunk) throw new RangeError("Wave pool pointer is bad for index "+index+"!");
+			
+			return Sample.loadFromDLSChunk(waveChunk);
 		}
+		
 
 	}
 	
