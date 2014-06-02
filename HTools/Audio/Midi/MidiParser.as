@@ -99,7 +99,7 @@
 					case 0xA0: //after touch
 						note=data.readUnsignedByte();
 						velocity=data.readUnsignedByte();
-						client.afterTouchNote(note,velocity);
+						client.afterTouchNote(channel,note,velocity);
 					break;
 					
 					case 0xB0://controller change

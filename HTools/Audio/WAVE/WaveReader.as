@@ -42,6 +42,9 @@
 		public function decodeData():ByteArray {
 			if(fmt.format==fmtChunk.WAVE_FORMAT_MPEG) throw new Error("MPEG data must be decoded using the Sound class!");
 			var ba:ByteArray=new ByteArray();
+
+			
+			
 			return ba;
 		}
 

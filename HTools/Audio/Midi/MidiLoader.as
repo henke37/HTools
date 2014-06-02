@@ -8,6 +8,8 @@
 		private var events:Vector.<MidiEvent>;
 		private var parser:MidiParser;
 		
+		public var tickRate:uint;
+		
 		public var tracks:Vector.<Vector.<MidiEvent>>;
 
 		public function MidiLoader() {
@@ -18,6 +20,7 @@
 		
 		public function parse(data:ByteArray):void {
 			parser.parse(data);
+			tickRate=parser.tickRate;
 		}
 		
 		private function addEvent(event:MidiEvent):void {

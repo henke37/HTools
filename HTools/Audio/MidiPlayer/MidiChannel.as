@@ -9,10 +9,22 @@
 		private var instrument:Instrument;
 		
 		private var player:Player;
+		
+		//Controllers
+		private var selectedBank:uint;
+		private var vol:uint;
+		private var expression:uint;
 
 		public function MidiChannel(player:Player) {
 			this.player=player;
+			reset();
+		}
+		
+		public function reset():void {
 			note2Voice=new Vector.<Voice>(NOTE_MAX,true);
+			resetControllers();
+			
+			instrument=null;
 		}
 		
 		internal function dispatchEvent(evt:MidiEvent):void {
@@ -33,6 +45,10 @@
 		private function controllerEvent(evt:ControllerChangeEvent):void {
 			switch(evt.controller) {
 				
+				case ControllerChangeEvent.BANK_SELECT:
+					selectedBank=evt.data;
+				break;
+				
 				case ControllerChangeEvent.VOL:
 				case ControllerChangeEvent.PAN:
 				case ControllerChangeEvent.EXPRESSION:
@@ -49,7 +65,9 @@
 		}
 		
 		public function resetControllers():void {
-			
+			selectedBank=0;
+			vol=1;
+			expression=1;
 		}
 
 		public function allOff():void {
@@ -60,7 +78,9 @@
 		}
 		
 		private function programChange(evt:ProgramChangeEvent):void {
-			
+			const newInst:Instrument=player.instrumentLoader.getInstrumentById(evt.program,selectedBank);
+			if(!newInst) trace("Bad program change",evt.program,selectedBank);
+			instrument=newInst;
 		}
 		
 		private function noteEvent(evt:NoteEvent):void {
@@ -78,6 +98,11 @@
 				note2Voice[evt.note]=null;
 				return;
 			}
+			
+			
+			//forcibly select instrument 0 if the song hasn't selected any instrument already
+			instrument||=player.instrumentLoader.getInstrumentById(0,selectedBank);
+			instrument||=player.instrumentLoader.getInstrumentById(0,0);
 			
 			voice||=player.voiceMan.getVoice();
 			

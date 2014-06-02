@@ -7,6 +7,8 @@
 		
 		public static const LSD_OFFSET:uint=32;
 		
+		public static const BANK_SELECT:uint=0;
+		
 		public static const MODULATION:uint=1;
 		public static const VOL:uint=7;
 		public static const PAN:uint=10;
