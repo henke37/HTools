@@ -18,7 +18,12 @@
 		}
 		
 		public function noteOn(note:uint,vel:uint):void {
-			
+			var region:InstrumentRegion=_instrument.getRegionForNote(note,vel);
+			if(!region) {
+				trace("Out of region note ("+note+","+vel+") for instrument \""+_instrument.name+"\"!");
+				return;
+			}
+			var sample:Sample=region.sample;
 		}
 		
 		public function set instrument(i:Instrument):void {

@@ -12,6 +12,7 @@
 		public static const WAVE_FORMAT_ALAW:uint       = 0x0006;
 		public static const WAVE_FORMAT_MULAW:uint      = 0x0007;
 		public static const WAVE_FORMAT_IMA_ADPCM:uint  = 0x0011;
+		public static const WAVE_FORMAT_MPEG:uint       = 0x0080;
 		
 		public var format:uint;
 		public var channels:uint;

@@ -32,9 +32,20 @@
 			if(colh.instrumentCount!=lins.subchunks.length) throw new RangeError("The instrumentcount must match the colh value!");
 			instruments=new Vector.<Instrument>(colh.instrumentCount,true);
 			
-			for each(var ins:LISTChunk in lins.subchunks) {
+			for(var instrumentIndex:uint=0;instrumentIndex<lins.subchunks.length;++instrumentIndex) {
+				var ins:LISTChunk=LISTChunk(lins.subchunks[instrumentIndex]);
 				var inst:Instrument=Instrument.loadFromDLSChunk(this,ins);
+				instruments[instrumentIndex]=inst;
 			}
+		}
+		
+		public function getInstrumentById(instrumentId:uint,bankId:uint=0):Instrument {
+			for each(var instrument:Instrument in instruments) {
+				if(instrument.instrumentId!=instrumentId) continue;				
+				if(instrument.bankId!=bankId) continue;
+				return instrument;
+			}
+			return null;
 		}
 		
 		public function getSampleByTableIndex(index:uint):Sample {

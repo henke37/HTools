@@ -17,6 +17,13 @@
 			// constructor code
 		}
 		
+		public function getRegionForNote(key:uint,vel:uint=0xFF):InstrumentRegion {
+			for each(var region:InstrumentRegion in regions) {
+				if(region.matchesNote(key,vel)) return region;
+			}
+			return null;
+		}
+		
 		internal static function loadFromDLSChunk(loader:InstrumentLoader,ins:LISTChunk):Instrument {
 			if(ins.listType!="ins ") throw new ArgumentError("The instrument chunk must have a list type of \"ins \"!");
 			const inst:Instrument=new Instrument();
