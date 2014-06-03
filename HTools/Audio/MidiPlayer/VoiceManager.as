@@ -27,11 +27,11 @@
 			}
 		}
 		
-		internal function renderSamples(out:ByteArray):void {
+		internal function renderSamples(wantedSamples:uint,out:ByteArray):void {
 			for(var voiceIndex:uint=0;voiceIndex<voices.length;++voiceIndex) {
 				var voice:Voice=voices[voiceIndex];
 				if(voice.free) continue;
-				voice.renderSamples(out);
+				voice.renderSamples(wantedSamples,out);
 				
 				if(voice.free) {
 					freeVoices.push(voice);

@@ -15,6 +15,7 @@
 		private var events:Vector.<MidiEvent>;
 		/** The index into the events vector for the next event to play. */
 		private var eventsPointer:uint;
+		private var samplesToNextEvent:uint;
 		
 		public var tickRate:uint;
 		private var secsPerBeat:Number;
@@ -23,6 +24,8 @@
 		
 		private static const NUM_CHANS:uint=16;
 		private static const DRUM_CHAN:uint=10;
+		
+		private static const SAMPLE_RATE:uint=44100;
 
 		public function Player() {
 			voiceMan=new VoiceManager();
@@ -38,6 +41,7 @@
 			bpm=120;
 			events.length=0;
 			eventsPointer=0;
+			samplesToNextEvent=0;
 		}
 		
 		public function loadDLS(archive:DLSArchive):void {
@@ -48,25 +52,40 @@
 		/**
 		@param wantedTime The length of time to render, in seconds
 		@param out The ByteArray to write the generated samples to*/
-		public function executeEvents(wantedTime:Number,out:ByteArray):void {
-			var consumedTime:Number=0;
+		public function executeEvents(wantedSamples:uint,out:ByteArray):void {
+			
 			for(;;) {
-				if(events.length==eventsPointer) {
-					requestMoreEvents(events);
-					eventsPointer=0;
+				if(samplesToNextEvent==0) {
+					if(events.length==eventsPointer) {
+						requestMoreEvents(events);
+						eventsPointer=0;
+					}
+					var event:MidiEvent=events[eventsPointer++];
+					
+					dispatchEvent(event);
+					
+					if(event.deltaTime>0) {
+						samplesToNextEvent=timeToSamples(ticksToTime(event.deltaTime));
+					}
+					//else samplesToNextEvent=0 is redundant here
 				}
-				var event:MidiEvent=events[eventsPointer++];
 				
-				dispatchEvent(event);
-				
-				consumedTime+=ticksToTime(event.deltaTime);
-				if(consumedTime>wantedTime) {
-					break;
+				if(samplesToNextEvent>0) {
+					if(samplesToNextEvent>=wantedSamples) {
+						trace("Rendering ",wantedSamples," samples and exiting");
+						voiceMan.renderSamples(wantedSamples,out);
+						samplesToNextEvent-=wantedSamples;
+						return;
+					} else {
+						trace("Rendering ",samplesToNextEvent," samples and proceeding to next event");
+						voiceMan.renderSamples(samplesToNextEvent,out);
+						wantedSamples-=samplesToNextEvent;
+					}
+				} else {
+					trace("No time event");
 				}
 				
-				if(event.deltaTime>0) {
-					voiceMan.renderSamples(out);
-				}
+				
 				if(event is EndOfTrackEvent) {
 					break;
 				}
@@ -78,6 +97,14 @@
 		@return The time in seconds */
 		private function ticksToTime(ticks:uint):Number {
 			return ticks/tickRate*secsPerBeat;
+		}
+		
+		private static function timeToSamples(s:Number):uint {
+			return s*SAMPLE_RATE;
+		}
+		
+		private static function samplesToTime(s:uint):Number {
+			return s/SAMPLE_RATE;
 		}
 		
 		private function dispatchEvent(evt:MidiEvent):void {

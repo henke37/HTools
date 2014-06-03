@@ -40,7 +40,7 @@
 			active=true;
 		}
 		
-		internal function renderSamples(out:ByteArray):void {}
+		internal function renderSamples(wantedSamples:uint,out:ByteArray):void {}
 		
 		public function set instrument(i:Instrument):void {
 			_instrument=i;
