@@ -22,12 +22,13 @@
 		public var requestMoreEvents:Function;
 		
 		private static const NUM_CHANS:uint=16;
+		private static const DRUM_CHAN:uint=10;
 
 		public function Player() {
 			voiceMan=new VoiceManager();
 			channels=new Vector.<MidiChannel>(NUM_CHANS,true);
 			for(var channelIndex:uint=0;channelIndex<NUM_CHANS;++channelIndex) {
-				channels[channelIndex]=new MidiChannel(this);
+				channels[channelIndex]=new MidiChannel(this,channelIndex==DRUM_CHAN);
 			}
 			events=new Vector.<MidiEvent>();
 		}

@@ -6,8 +6,10 @@
 		
 		public var name:String;
 		
-		public var bankId:uint;
+		public var bankHigh:uint;
+		public var bankLow:uint;
 		public var instrumentId:uint;
+		public var drumkit:Boolean;
 		
 		public var selfExclusive:Boolean=true;
 		
@@ -34,7 +36,9 @@
 			const regionsChunk:LISTChunk=LISTChunk(ins.getChunkByType("lrgn"));
 			
 			inst.instrumentId=insh.instrumentId;
-			inst.bankId=insh.bankId;
+			inst.bankHigh=insh.bankHigh;
+			inst.bankLow=insh.bankLow;
+			inst.drumkit=insh.drumkit;
 			
 			if(info) {
 				inst.name=info.attributes["INAM"];

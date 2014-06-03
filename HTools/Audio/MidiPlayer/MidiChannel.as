@@ -10,13 +10,17 @@
 		
 		private var player:Player;
 		
+		public var drumChannel:Boolean;
+		
 		//Controllers
-		private var selectedBank:uint;
+		private var selectedBank_high:uint;
+		private var selectedBank_low:uint;
 		private var vol:uint;
 		private var expression:uint;
 
-		public function MidiChannel(player:Player) {
+		public function MidiChannel(player:Player,drumChannel:Boolean) {
 			this.player=player;
+			this.drumChannel=drumChannel;
 			reset();
 		}
 		
@@ -46,7 +50,10 @@
 			switch(evt.controller) {
 				
 				case ControllerChangeEvent.BANK_SELECT:
-					selectedBank=evt.data;
+					selectedBank_high=evt.data;
+				break;
+				case ControllerChangeEvent.BANK_SELECT | ControllerChangeEvent.LSD_OFFSET:
+					selectedBank_low=evt.data;
 				break;
 				
 				case ControllerChangeEvent.VOL:
@@ -65,7 +72,8 @@
 		}
 		
 		public function resetControllers():void {
-			selectedBank=0;
+			selectedBank_high=0;
+			selectedBank_low=0;
 			vol=1;
 			expression=1;
 		}
@@ -78,8 +86,20 @@
 		}
 		
 		private function programChange(evt:ProgramChangeEvent):void {
-			const newInst:Instrument=player.instrumentLoader.getInstrumentById(evt.program,selectedBank);
-			if(!newInst) trace("Bad program change",evt.program,selectedBank);
+			selectInstrument(evt.program);
+		}
+		
+		private function selectInstrument(program:uint):void {
+			var newInst:Instrument=player.instrumentLoader.getInstrumentById(program,selectedBank_high,selectedBank_low,drumChannel);
+			if(!newInst) {
+				trace("Bad program change, trying bank zero.",program,selectedBank_high,selectedBank_low,drumChannel);
+				newInst=player.instrumentLoader.getInstrumentById(program,0,0,drumChannel);
+				if(!newInst) {
+					trace("Very bad program change, substituting program zero");
+					newInst=player.instrumentLoader.getInstrumentById(0,0,0,drumChannel);
+				}
+			}
+				
 			instrument=newInst;
 		}
 		
@@ -101,8 +121,7 @@
 			
 			
 			//forcibly select instrument 0 if the song hasn't selected any instrument already
-			instrument||=player.instrumentLoader.getInstrumentById(0,selectedBank);
-			instrument||=player.instrumentLoader.getInstrumentById(0,0);
+			if(!instrument) selectInstrument(0);
 			
 			voice||=player.voiceMan.getVoice();
 			

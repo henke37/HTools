@@ -39,10 +39,12 @@
 			}
 		}
 		
-		public function getInstrumentById(instrumentId:uint,bankId:uint=0):Instrument {
+		public function getInstrumentById(instrumentId:uint,bankHigh:uint=0,bankLow:uint=0,drumkit:Boolean=false):Instrument {
 			for each(var instrument:Instrument in instruments) {
 				if(instrument.instrumentId!=instrumentId) continue;				
-				if(instrument.bankId!=bankId) continue;
+				if(instrument.bankHigh!=bankHigh) continue;
+				if(instrument.bankLow!=bankLow) continue;
+				if(instrument.drumkit!=drumkit) continue;
 				return instrument;
 			}
 			return null;
