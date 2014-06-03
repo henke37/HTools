@@ -45,6 +45,15 @@
 		public override function toXML():XML {
 			return <fmt format={format} channels={channels} samplerate={sampleRate} byterate={byteRate} blockAlign={blockAlign} bitsPerSample={bitsPerSample} />;
 		}
+		
+		public static function formatToString(format:uint):String {
+			return {
+				WAVE_FORMAT_UNKNOWN: "WAVE_FORMAT_UNKNOWN", WAVE_FORMAT_PCM: "WAVE_FORMAT_PCM",
+				WAVE_FORMAT_ADPCM: "WAVE_FORMAT_ADPCM", WAVE_FORMAT_IEEE_FLOAT: "WAVE_FORMAT_IEEE_FLOAT",
+				WAVE_FORMAT_ALAW: "WAVE_FORMAT_ALAW", WAVE_FORMAT_MULAW: "WAVE_FORMAT_MULAW",
+				WAVE_FORMAT_IMA_ADPCM: "WAVE_FORMAT_IMA_ADPCM", WAVE_FORMAT_MPEG: "WAVE_FORMAT_MPEG"
+			}[format];
+		}
 
 	}
 	

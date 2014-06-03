@@ -20,7 +20,7 @@
 			
 			const dataChunk:HTools.Audio.WAVE.dataChunk=HTools.Audio.WAVE.dataChunk(waveChunk.getChunkByType("data"));
 			if(!dataChunk) throw new ArgumentError("All WAVE files must have a \"data\" chunk!");
-			this.data=data;
+			this.data=dataChunk.data;
 		}
 		
 		public function loadSound():Sound {
@@ -33,7 +33,9 @@
 			fmt.format==fmtChunk.WAVE_FORMAT_IEEE_FLOAT) {
 				var samples:ByteArray=decodeData();
 				samples.position=0;
-				snd.loadPCMFromByteArray(samples,samples.length/(4*fmt.channels),"float",fmt.channels!=0,fmt.sampleRate);
+				snd.loadPCMFromByteArray(samples,samples.length/(4*fmt.channels),"float",fmt.channels!=1,fmt.sampleRate);
+			} else {
+				throw new Error("Unimplemented data format "+fmtChunk.formatToString(fmt.format));
 			}
 			
 			return snd;
@@ -41,11 +43,30 @@
 		
 		public function decodeData():ByteArray {
 			if(fmt.format==fmtChunk.WAVE_FORMAT_MPEG) throw new Error("MPEG data must be decoded using the Sound class!");
-			var ba:ByteArray=new ByteArray();
+			var out:ByteArray=new ByteArray();
+			
+			const data:ByteArray=this.data;
+			
+			var i:uint;
+			var sampleCount:uint=data.length/(fmt.bitsPerSample/8);//no division by channel count
+			var val:Number;
 
+			if(fmt.bitsPerSample==8) {
+				for(;i<sampleCount;++i) {
+					val=data.readByte();
+					out.writeFloat(val/128);
+				}
+			} else if(fmt.bitsPerSample==16) {
+				for(;i<sampleCount;++i) {
+					val=data.readUnsignedShort();
+					out.writeFloat(val/0xFFFF -0.5);
+				}
+			} else {
+				throw new ArgumentError("PCM must be either 8bps or 16bps!");
+			}
 			
 			
-			return ba;
+			return out;
 		}
 
 	}

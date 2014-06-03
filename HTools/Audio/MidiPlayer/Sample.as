@@ -4,6 +4,7 @@
 	import HTools.Audio.DLS.Chunks.*;
 	
 	import flash.media.Sound;
+	import flash.utils.*;
 	
 	public class Sample {
 		
@@ -15,15 +16,26 @@
 		
 		public var waveChunk:LISTChunk;
 		
-		public var sound:Sound;
+		public var sampleData:ByteArray;
+		
+		public var sampleCount:uint;
 
 		public function Sample() {
 			// constructor code
 		}
 		
-		public function loadSound():void {			
+		public function loadSampleData():void {	
+			if(sampleData) return;
 			var waveReader:WaveReader=new WaveReader(waveChunk);
-			sound=waveReader.loadSound();
+			const sound:Sound=waveReader.loadSound();
+			
+			sampleData=new ByteArray();
+			
+			const chunkLen:uint=10000;
+			do {
+				var samplesRead:uint=sound.extract(sampleData,chunkLen);
+				sampleCount+=samplesRead;
+			} while(samplesRead==chunkLen);
 		}
 		
 		public static function loadFromDLSChunk(waveChunk:LISTChunk):Sample {
