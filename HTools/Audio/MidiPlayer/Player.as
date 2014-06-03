@@ -51,7 +51,7 @@
 		
 		/**
 		@param wantedTime The length of time to render, in seconds
-		@param out The ByteArray to write the generated samples to*/
+		@param out The ByteArray to write the generated samples to. It must already have enough space for the samples.*/
 		public function executeEvents(wantedSamples:uint,out:ByteArray):void {
 			
 			for(;;) {

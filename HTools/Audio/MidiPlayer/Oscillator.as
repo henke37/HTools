@@ -48,6 +48,10 @@
 				const rightFuture:Number=sampleData.readFloat();
 				
 				const left:Number=leftPrev*(1-sampleProgress)+leftFuture*sampleProgress;
+				const right:Number=rightPrev*(1-sampleProgress)+rightFuture*sampleProgress;
+				
+				out.writeFloat(left);
+				out.writeFloat(right);
 				
 				samplePos+=progressRate;
 			}
