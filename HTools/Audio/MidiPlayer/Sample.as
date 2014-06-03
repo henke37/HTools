@@ -27,15 +27,10 @@
 		public function loadSampleData():void {	
 			if(sampleData) return;
 			var waveReader:WaveReader=new WaveReader(waveChunk);
-			const sound:Sound=waveReader.loadSound();
-			
-			sampleData=new ByteArray();
-			
-			const chunkLen:uint=10000;
-			do {
-				var samplesRead:uint=sound.extract(sampleData,chunkLen);
-				sampleCount+=samplesRead;
-			} while(samplesRead==chunkLen);
+			const startTime:uint=getTimer();
+			waveReader.loadSamples();
+			sampleData=waveReader.sampleData;
+			trace("LoadSamples took",getTimer()-startTime,"ms");
 		}
 		
 		public static function loadFromDLSChunk(waveChunk:LISTChunk):Sample {
