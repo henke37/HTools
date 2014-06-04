@@ -68,6 +68,8 @@
 			
 			const data:ByteArray=this.data;
 			
+			data.endian=Endian.LITTLE_ENDIAN;
+			
 			sampleData=new ByteArray();
 			
 			var i:uint;
@@ -76,13 +78,17 @@
 
 			if(fmt.bitsPerSample==8) {
 				for(;i<sampleCount;++i) {
-					val=data.readByte();
-					sampleData.writeFloat(val/128);
+					val=data.readUnsignedByte();
+					val/=128;
+					val-=0.5;
+					sampleData.writeFloat(val);
 				}
 			} else if(fmt.bitsPerSample==16) {
 				for(;i<sampleCount;++i) {
-					val=data.readUnsignedShort();
-					sampleData.writeFloat(val/0xFFFF -0.5);
+					val=data.readShort();
+					val=val/0x7FFF;
+					if(val<-1 || val>1) throw new RangeError("Decoded value is out of range!");
+					sampleData.writeFloat(val);
 				}
 			} else {
 				throw new ArgumentError("PCM must be either 8bps or 16bps!");

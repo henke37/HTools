@@ -81,7 +81,7 @@
 		public function allOff():void {
 			for each(var voice:Voice in note2Voice) {
 				if(!voice) continue;
-				voice.noteOff();
+				//voice.noteOff();
 			}
 		}
 		
@@ -111,7 +111,7 @@
 			}
 			
 			if(voice && (evt.type==NoteEvent.NOTE_OFF || instrument.selfExclusive)) {
-				voice.noteOff();
+				voice.noteOff(evt.note,evt.vel);
 			}
 			
 			if(evt.type==NoteEvent.NOTE_OFF) {

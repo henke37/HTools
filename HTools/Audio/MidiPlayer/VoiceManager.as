@@ -29,26 +29,36 @@
 		
 		internal function renderSamples(wantedSamples:uint,mixBuff:ByteArray):void {
 			const genBuff:ByteArray=new ByteArray();
-			
+			const mixBuffStart:uint=mixBuff.position;
 			const loopEnd:uint=wantedSamples*2;
+			
+			mixBuff.position=mixBuffStart;
+			clearBuff(mixBuff,wantedSamples);
 			
 			for(var voiceIndex:uint=0;voiceIndex<voices.length;++voiceIndex) {
 				var voice:Voice=voices[voiceIndex];
 				if(voice.free) continue;
 				voice.renderSamples(wantedSamples,genBuff);
 				
-				mixBuff.position=0;
+				mixBuff.position=mixBuffStart;
 				genBuff.position=0;
 				for(var i:uint=0;i<loopEnd;++i) {
 					var val:Number=mixBuff.readFloat();
 					var val2:Number=genBuff.readFloat();
+					val+=val2;
 					mixBuff.position-=4;
-					mixBuff.writeFloat(val+val2);
+					mixBuff.writeFloat(val);
 				}
 				
 				if(voice.free) {
 					freeVoices.push(voice);
 				}
+			}
+		}
+		
+		private static function clearBuff(buff:ByteArray,len:uint):void {
+			for(var i:uint=0;i<len;++i) {
+				buff.writeFloat(0);
 			}
 		}
 

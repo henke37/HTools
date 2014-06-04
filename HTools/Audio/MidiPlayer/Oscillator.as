@@ -12,7 +12,10 @@
 		/** How much to add to samplePos for each generated sample */
 		private var progressRate:Number;
 		
-		private static const BYTES_PER_SAMPLE:uint=4*2;
+		private static const BYTES_PER_STEREO_SAMPLE:uint=4*2;
+		private static const BYTES_PER_MONO_SAMPLE:uint=4;
+		
+		private static const OUTPUT_RATE:Number=44100;
 
 		public function Oscillator() {
 			// constructor code
@@ -22,7 +25,7 @@
 			
 		}
 		
-		public function prepareNote(sample:Sample,freq:Number):void {
+		public function prepareNote(sample:Sample):void {
 			this.sample=sample;
 			
 			sample.loadSampleData();
@@ -30,30 +33,73 @@
 			samplePos=0;
 		}
 		
+		public function set freq(f:Number):void {
+			progressRate=OUTPUT_RATE/f;
+		}
+		
 		public function renderSamples(wantedSamples:uint,out:ByteArray):void {
+			if(sample.fmt.channels==2) {
+				renderSamplesStereo(wantedSamples,out);
+			} else {
+				renderSamplesMono(wantedSamples,out);
+			}
+		}
+		
+		private function renderSamplesStereo(wantedSamples:uint,out:ByteArray):void {
 			const sampleData:ByteArray=sample.sampleData;
 			
 			for(var i:uint=0;i<wantedSamples;++i) {
 				//the position into an individual sample
 				const sampleProgress:Number=samplePos-Math.floor(samplePos);
 				
-				sampleData.position=uint(sampleProgress)*BYTES_PER_SAMPLE;
+				sampleData.position=uint(samplePos)*BYTES_PER_STEREO_SAMPLE;
 				
+				var leftPrev:Number=sampleData.readFloat();
+				var rightPrev:Number=sampleData.readFloat();
+				
+				//ensure wraparound in the case that we are going from one end to the other
 				if(sampleData.bytesAvailable==0) { sampleData.position=0; }				
-				const leftPrev:Number=sampleData.readFloat();
-				const rightPrev:Number=sampleData.readFloat();
+				var leftFuture:Number=sampleData.readFloat();
+				var rightFuture:Number=sampleData.readFloat();
 				
-				if(sampleData.bytesAvailable==0) { sampleData.position=0; }				
-				const leftFuture:Number=sampleData.readFloat();
-				const rightFuture:Number=sampleData.readFloat();
-				
-				const left:Number=leftPrev*(1-sampleProgress)+leftFuture*sampleProgress;
-				const right:Number=rightPrev*(1-sampleProgress)+rightFuture*sampleProgress;
+				var left:Number=leftPrev*(1-sampleProgress)+leftFuture*sampleProgress;
+				var right:Number=rightPrev*(1-sampleProgress)+rightFuture*sampleProgress;
 				
 				out.writeFloat(left);
 				out.writeFloat(right);
 				
 				samplePos+=progressRate;
+				
+				if(samplePos>=sample.sampleCount) samplePos-=sample.sampleCount;
+			}
+		}
+		
+		private function renderSamplesMono(wantedSamples:uint,out:ByteArray):void {
+			const sampleData:ByteArray=sample.sampleData;
+			
+			for(var i:uint=0;i<wantedSamples;++i) {
+				//the position into an individual sample
+				const sampleProgress:Number=samplePos-Math.floor(samplePos);
+				
+				sampleData.position=uint(samplePos)*BYTES_PER_MONO_SAMPLE;
+				
+				//if(sampleData.bytesAvailable==0) { sampleData.position=0; }		
+				var leftPrev:Number=sampleData.readFloat();
+				
+				//ensure wraparound in the case that we are going from one end to the other
+				if(sampleData.bytesAvailable==0) { sampleData.position=0; }				
+				var leftFuture:Number=sampleData.readFloat();
+				
+				var left:Number=leftPrev*(1-sampleProgress)+leftFuture*sampleProgress;
+				
+				out.writeFloat(left);
+				out.writeFloat(left);
+				
+				samplePos+=progressRate;
+				
+				if(samplePos>=sample.wsmp.loopLength+sample.wsmp.loopStart) {
+					samplePos-=sample.wsmp.loopLength;
+				}
 			}
 		}
 

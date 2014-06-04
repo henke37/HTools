@@ -72,17 +72,17 @@
 				
 				if(samplesToNextEvent>0) {
 					if(samplesToNextEvent>=wantedSamples) {
-						trace("Rendering ",wantedSamples," samples and exiting");
+						//trace("Rendering ",wantedSamples," samples and exiting");
 						voiceMan.renderSamples(wantedSamples,out);
 						samplesToNextEvent-=wantedSamples;
 						return;
 					} else {
-						trace("Rendering ",samplesToNextEvent," samples and proceeding to next event");
+						//trace("Rendering ",samplesToNextEvent," samples and proceeding to next event");
 						voiceMan.renderSamples(samplesToNextEvent,out);
 						wantedSamples-=samplesToNextEvent;
 					}
 				} else {
-					trace("No time event");
+					//trace("No time event");
 				}
 				
 				

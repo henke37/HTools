@@ -19,6 +19,7 @@
 		public var sampleData:ByteArray;
 		
 		public var sampleCount:uint;
+		public var sampleRate:Number;
 
 		public function Sample() {
 			// constructor code
@@ -30,6 +31,7 @@
 			const startTime:uint=getTimer();
 			waveReader.loadSamples();
 			sampleData=waveReader.sampleData;
+			sampleCount=waveReader.sampleCount;
 			trace("LoadSamples took",getTimer()-startTime,"ms");
 		}
 		
@@ -48,6 +50,8 @@
 			if(!sample.data) throw new ArgumentError("All samples must have a \"data\" chunk!");
 			
 			sample.wsmp=wsmpChunk(waveChunk.getChunkByType("wsmp"));
+			
+			sample.sampleRate=sample.fmt.sampleRate;
 			
 			return sample;
 		}
