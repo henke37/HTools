@@ -10,12 +10,12 @@
 		private var envGen1;
 		private var envGen2;
 		
-		private var active:Boolean;
+		public var active:Boolean;
 		
 		private var region:InstrumentRegion;
 
 		public function Voice() {
-			osc=new Oscillator();
+			osc=new Oscillator(this);
 		}
 		
 		public function reset():void {

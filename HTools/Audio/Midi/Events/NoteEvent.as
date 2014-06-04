@@ -17,6 +17,14 @@
 			this.note=note;
 			this.vel=vel;
 		}
+		
+		public function toString():String {
+			var o:String;
+			const b:Object={0x90: "[NoteOn",0x80: "[NoteOff",0xA0: "[NoteAftertouch"};
+			o=b[type];
+			o+=" "+note+" "+vel+"]";
+			return o;
+		}
 
 	}
 	

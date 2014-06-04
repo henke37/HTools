@@ -1,7 +1,11 @@
 ﻿package HTools.Audio.MidiPlayer {
 	import flash.utils.*;
 	
+	import HTools.Audio.DLS.Chunks.*;
+	
 	public class Oscillator {
+		
+		private var voice:Voice;
 		
 		private var sample:Sample;
 		
@@ -17,8 +21,8 @@
 		
 		private static const OUTPUT_RATE:Number=44100;
 
-		public function Oscillator() {
-			// constructor code
+		public function Oscillator(voice:Voice) {
+			this.voice=voice;
 		}
 		
 		public function reset():void {
@@ -69,8 +73,14 @@
 				out.writeFloat(right);
 				
 				samplePos+=progressRate;
-				
-				if(samplePos>=sample.sampleCount) samplePos-=sample.sampleCount;
+				if(sample.wsmp.loopType==wsmpChunk.WLOOP_TYPE_FORWARD) {
+					if(samplePos>=sample.wsmp.loopLength+sample.wsmp.loopStart) {
+						samplePos-=sample.wsmp.loopLength;
+					}
+				} else if(samplePos>=sample.sampleCount) {
+					voice.active=false;
+					samplePos=sample.sampleCount;
+				}
 			}
 		}
 		
@@ -96,9 +106,13 @@
 				out.writeFloat(left);
 				
 				samplePos+=progressRate;
-				
-				if(samplePos>=sample.wsmp.loopLength+sample.wsmp.loopStart) {
-					samplePos-=sample.wsmp.loopLength;
+				if(sample.wsmp.loopType==wsmpChunk.WLOOP_TYPE_FORWARD) {
+					if(samplePos>=sample.wsmp.loopLength+sample.wsmp.loopStart) {
+						samplePos-=sample.wsmp.loopLength;
+					}
+				} else if(samplePos>=sample.sampleCount) {
+					voice.active=false;
+					samplePos=sample.sampleCount;
 				}
 			}
 		}

@@ -27,13 +27,13 @@
 			}
 		}
 		
-		internal function renderSamples(wantedSamples:uint,mixBuff:ByteArray):void {
+		internal function renderSamples(wantedSamples:uint,retBuff:ByteArray):void {
 			const genBuff:ByteArray=new ByteArray();
-			const mixBuffStart:uint=mixBuff.position;
+			const mixBuff:ByteArray=new ByteArray();
+			const mixBuffStart:uint=0;
 			const loopEnd:uint=wantedSamples*2;
 			
-			mixBuff.position=mixBuffStart;
-			clearBuff(mixBuff,wantedSamples);
+			clearBuff(mixBuff,loopEnd);
 			
 			for(var voiceIndex:uint=0;voiceIndex<voices.length;++voiceIndex) {
 				var voice:Voice=voices[voiceIndex];
@@ -54,6 +54,7 @@
 					freeVoices.push(voice);
 				}
 			}
+			retBuff.writeBytes(mixBuff);
 		}
 		
 		private static function clearBuff(buff:ByteArray,len:uint):void {

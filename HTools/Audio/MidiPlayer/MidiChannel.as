@@ -104,6 +104,8 @@
 		}
 		
 		private function noteEvent(evt:NoteEvent):void {
+			trace(evt);
+			
 			var voice:Voice=note2Voice[evt.note];
 			
 			if(evt.type==NoteEvent.NOTE_AFTERTOUCH) {
