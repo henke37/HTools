@@ -31,6 +31,10 @@
 			this.rotation=rotation;
 		}
 		
+		public function clone():MetaTileInstance {
+			return new MetaTileInstance(metaTile,baseTileX,baseTileY,flipX,flipY,rotation);
+		}
+		
 		public function get tilesX():uint {
 			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
 				return metaTile.height;

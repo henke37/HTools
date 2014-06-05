@@ -203,7 +203,9 @@
 					writeVarLen(out,tileIndex);
 				}
 			}
-import HTools.Starling.Tilemap.TileMap;
+import HTools.Starling.Tilemap.TileData;
+import HTools.Starling.Tilemap.MetaTileInstance;
+import HTools.Starling.Tilemap.AnimatedTile;
 			
 			return out;
 		}
@@ -247,12 +249,28 @@ import HTools.Starling.Tilemap.TileMap;
 		public function clone():TileMap {
 			var copy:TileMap=new TileMap(_width,_height);
 			
+			const metas:Vector.<MetaTileInstance>=new Vector.<MetaTileInstance>();
+			
 			const maxI:uint=_width*_height;
 			
 			for (var i:uint=0;i<maxI;++i) {
-				if(!tileMap[i]) continue;
-				copy.tileMap[i]=tileMap[i].clone();
+				var baseTile:TileData=tileMap[i];
+				if(!baseTile) continue;
+				if(baseTile.metaInstance) {
+					metas.push(baseTile.metaInstance.clone());
+				}
+				copy.tileMap[i]=baseTile.clone();
 			}
+			
+			for each(var meta:MetaTileInstance in metas) {
+				meta.writeToTileMap(copy);
+			}
+			
+			var newAnimations:Vector.<AnimatedTileInstance>=new Vector.<AnimatedTileInstance>(animations.length);
+			for(i=0;i<animations.length;++i) {
+				newAnimations[i]=animations[i].clone();
+			}
+			copy.animations=newAnimations;
 				
 			return copy;
 		}
