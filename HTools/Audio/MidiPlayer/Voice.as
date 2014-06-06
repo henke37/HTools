@@ -11,8 +11,11 @@
 		
 		private var envGen1:EnvelopeGenerator;
 		private var envGen2:EnvelopeGenerator;
-		
 		private var lfo:LowFrequencyOscillator;
+		
+		private var envGen1Samples:ByteArray;
+		private var envGen2Samples:ByteArray;
+		private var lfoSamples:ByteArray;
 		
 		public var active:Boolean;
 		
@@ -21,7 +24,10 @@
 		private var connections:Vector.<art1ChunkConnection>;
 		
 		private var keyOnVel:uint;
-		private var note:uint
+		private var note:uint;
+		
+		
+		private static const BYTES_PER_MONO_SAMPLE:uint=4;
 
 		public function Voice() {
 			osc=new Oscillator(this);
@@ -63,11 +69,7 @@
 				return;
 			}
 			
-			const freq:Number=noteToFreq(note);
-			
 			osc.prepareNote(region.sample);
-			
-			osc.freq=freq;
 			
 			keyOnVel=vel;
 			this.note=note;
@@ -136,20 +138,20 @@
 				break;
 				
 				case art1ChunkConnection.SRC_KEYONVELOCITY:
-					return keyOnVel;
+					return decodeAttunation(keyOnVel);
 				break;
 				case art1ChunkConnection.SRC_KEYNUMBER:
-					return note;
+					return noteToFreq(note);
 				break;
 				
 				case art1ChunkConnection.SRC_CC1:
 					return _channel.modWheel;
 				case art1ChunkConnection.SRC_CC7:
-					return _channel.vol;
+					return decodeAttunation(_channel.vol);
 				case art1ChunkConnection.SRC_CC10:
 					return _channel.pan;
 				case art1ChunkConnection.SRC_CC11:
-					return _channel.expression;
+					return decodeAttunation(_channel.expression);
 				
 				case art1ChunkConnection.SRC_RPN0:
 					return _channel.modDepth;
@@ -159,9 +161,27 @@
 					return _channel.coarseTune;
 				break;
 				
+				case art1ChunkConnection.SRC_EG1:
+				case art1ChunkConnection.SRC_EG2:
+				case art1ChunkConnection.SRC_LFO:
+					return 0;//these sources only do sample output
+				break;
+				
 				default:
 					throw new Error("Unimplemented!");
 			}
+		}
+		
+		private static function decodeAttunation(att:uint):Number {
+			return dbToRatio(attToDb(att));
+		}
+		
+		private static function attToDb(att:uint):Number {
+			return 20*log10((127*127)/(att*att));
+		}
+		
+		private static function dbToRatio(db:Number):Number {
+			throw new Error("Unimplemented!");
 		}
 		
 		private function noteToFreq(note:uint):Number {
@@ -175,12 +195,72 @@
 		}*/
 		
 		private static function log2(n:Number):Number {
-			return Math.log(n)/Math.log(2);
+			return Math.log(n)*Math.LOG2E;
+		}
+		
+		private static function log10(n:Number):Number {
+			return Math.log(n)*Math.LOG10E;
 		}
 		
 		internal function renderSamples(wantedSamples:uint,out:ByteArray):void {
 			
-			osc.renderSamples(wantedSamples,out);
+			var pitch:ByteArray=new ByteArray();
+			var attenuation:ByteArray=new ByteArray();
+			
+			envGen1Samples.length=BYTES_PER_MONO_SAMPLE*wantedSamples;
+			
+			envGen1.generateSamples(envGen1Samples,wantedSamples);
+			envGen2.generateSamples(envGen2Samples,wantedSamples);
+			lfo.generateSamples(lfoSamples,wantedSamples);
+			
+			generateConnectionSamples(pitch,wantedSamples,art1ChunkConnection.DST_PITCH);
+			generateConnectionSamples(attenuation,wantedSamples,art1ChunkConnection.DST_ATTENUATION);
+			
+			osc.renderSamples(wantedSamples,out,pitch,attenuation);
+		}
+		
+		private function generateConnectionSamples(data:ByteArray,wantedSamples:uint,destination:uint):void {
+			var i:uint;
+			const base:Number=getSumConnectionValue(destination);
+			
+			data.length=BYTES_PER_MONO_SAMPLE*wantedSamples;
+			data.position=0;
+			for(i=0;i<wantedSamples;++i) {
+				data.writeFloat(base);
+			}
+			
+			conLoop: for each(var con:art1ChunkConnection in connections) {
+				if(con.destination!=destination) continue;
+				//assumption: there will be no sample only sources in the controll field
+				var samples:ByteArray;
+				switch(con.source) {
+					case art1ChunkConnection.SRC_EG1:
+						samples=envGen1Samples;
+					break;
+					case art1ChunkConnection.SRC_EG2:
+						samples=envGen2Samples;
+					break;
+					case art1ChunkConnection.SRC_LFO:
+						samples=lfoSamples;
+					break;
+					default:
+						continue conLoop;
+					break;
+				}
+				samples.position=0;
+				data.position=0;
+				
+				for(i=0;i<wantedSamples;++i) {
+					var v:Number=data.readFloat();
+					var v2:Number=samples.readFloat();
+					v2*=getSingleConnectionSourceValue(con.control);
+					v2*=con.scale;
+					v2=doConTransform(v2,con.transform);
+					v+=v2;
+					data.position-=BYTES_PER_MONO_SAMPLE;
+					data.writeFloat(v);
+				}
+			}
 		}
 		
 		public function set instrument(i:Instrument):void {

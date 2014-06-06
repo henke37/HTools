@@ -1,4 +1,5 @@
 ﻿package HTools.Audio.MidiPlayer {
+	import flash.utils.*;
 	
 	public class LowFrequencyOscillator {
 		
@@ -20,6 +21,8 @@
 		public function init():void {
 			
 		}
+		
+		public function generateSamples(out:ByteArray,wantedSamples:uint):void {}
 
 	}
 	

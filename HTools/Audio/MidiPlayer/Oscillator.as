@@ -13,9 +13,6 @@
 		Measured as zero to the number of samples */
 		private var samplePos:Number;
 		
-		/** How much to add to samplePos for each generated sample */
-		private var progressRate:Number;
-		
 		private static const BYTES_PER_STEREO_SAMPLE:uint=4*2;
 		private static const BYTES_PER_MONO_SAMPLE:uint=4;
 		
@@ -37,24 +34,23 @@
 			samplePos=0;
 		}
 		
-		public function set freq(f:Number):void {
-			progressRate=OUTPUT_RATE/f;
-		}
-		
-		public function renderSamples(wantedSamples:uint,out:ByteArray):void {
+		public function renderSamples(wantedSamples:uint,out:ByteArray,pitch:ByteArray,attenuation:ByteArray):void {
 			if(sample.fmt.channels==2) {
-				renderSamplesStereo(wantedSamples,out);
+				renderSamplesStereo(wantedSamples,out,pitch,attenuation);
 			} else {
-				renderSamplesMono(wantedSamples,out);
+				renderSamplesMono(wantedSamples,out,pitch,attenuation);
 			}
 		}
 		
-		private function renderSamplesStereo(wantedSamples:uint,out:ByteArray):void {
+		private function renderSamplesStereo(wantedSamples:uint,out:ByteArray,pitchData:ByteArray,attenuationData:ByteArray):void {
 			const sampleData:ByteArray=sample.sampleData;
 			
 			for(var i:uint=0;i<wantedSamples;++i) {
 				//the position into an individual sample
-				const sampleProgress:Number=samplePos-Math.floor(samplePos);
+				var sampleProgress:Number=samplePos-Math.floor(samplePos);
+				
+				var pitch:Number=pitchData.readFloat();
+				var attenuation:Number=attenuationData.readFloat();
 				
 				sampleData.position=uint(samplePos)*BYTES_PER_STEREO_SAMPLE;
 				
@@ -69,9 +65,14 @@
 				var left:Number=leftPrev*(1-sampleProgress)+leftFuture*sampleProgress;
 				var right:Number=rightPrev*(1-sampleProgress)+rightFuture*sampleProgress;
 				
+				
+				left*=attenuation;
+				right*=attenuation;
+				
 				out.writeFloat(left);
 				out.writeFloat(right);
 				
+				var progressRate:Number=OUTPUT_RATE/pitch;
 				samplePos+=progressRate;
 				if(sample.wsmp.loopType==wsmpChunk.WLOOP_TYPE_FORWARD) {
 					if(samplePos>=sample.wsmp.loopLength+sample.wsmp.loopStart) {
@@ -84,12 +85,15 @@
 			}
 		}
 		
-		private function renderSamplesMono(wantedSamples:uint,out:ByteArray):void {
+		private function renderSamplesMono(wantedSamples:uint,out:ByteArray,pitchData:ByteArray,attenuationData:ByteArray):void {
 			const sampleData:ByteArray=sample.sampleData;
 			
 			for(var i:uint=0;i<wantedSamples;++i) {
 				//the position into an individual sample
-				const sampleProgress:Number=samplePos-Math.floor(samplePos);
+				var sampleProgress:Number=samplePos-Math.floor(samplePos);
+				
+				var pitch:Number=pitchData.readFloat();
+				var attenuation:Number=attenuationData.readFloat();
 				
 				sampleData.position=uint(samplePos)*BYTES_PER_MONO_SAMPLE;
 				
@@ -102,9 +106,12 @@
 				
 				var left:Number=leftPrev*(1-sampleProgress)+leftFuture*sampleProgress;
 				
+				left*=attenuation;
+				
 				out.writeFloat(left);
 				out.writeFloat(left);
 				
+				var progressRate:Number=OUTPUT_RATE/pitch;
 				samplePos+=progressRate;
 				if(sample.wsmp.loopType==wsmpChunk.WLOOP_TYPE_FORWARD) {
 					if(samplePos>=sample.wsmp.loopLength+sample.wsmp.loopStart) {

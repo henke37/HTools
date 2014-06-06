@@ -1,4 +1,5 @@
 ﻿package HTools.Audio.MidiPlayer {
+	import flash.utils.*;
 	
 	public class EnvelopeGenerator {
 		
@@ -31,6 +32,8 @@
 		public function init():void {
 			mode=ATTACK;
 		}
+		
+		public function generateSamples(out:ByteArray,wantedSamples:uint):void {}
 	}
 	
 }
