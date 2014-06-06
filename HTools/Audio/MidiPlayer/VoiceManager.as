@@ -51,10 +51,15 @@
 				}
 				
 				if(voice.free) {
-					freeVoices.push(voice);
+					addFreeVoice(voice);
 				}
 			}
 			retBuff.writeBytes(mixBuff);
+		}
+		
+		private function addFreeVoice(voice:Voice):void {
+			voice.reset();
+			freeVoices.push(voice);
 		}
 		
 		private static function clearBuff(buff:ByteArray,len:uint):void {

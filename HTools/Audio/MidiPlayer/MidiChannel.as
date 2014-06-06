@@ -15,8 +15,18 @@
 		//Controllers
 		private var selectedBank_high:uint;
 		private var selectedBank_low:uint;
-		private var vol:uint;
-		private var expression:uint;
+		public var modWheel:uint;
+		public var vol:uint;
+		public var pan:uint;
+		public var expression:uint;
+		private var selectedRPN_high:uint;
+		private var selectedRPN_low:uint;
+		
+		//rpns
+		public var modRange:uint;
+		public var fineTune:uint;
+		public var coarseTune:uint;
+		public var modDepth:uint;
 
 		public function MidiChannel(player:Player,drumChannel:Boolean) {
 			this.player=player;
@@ -56,9 +66,31 @@
 					selectedBank_low=evt.data;
 				break;
 				
+				case ControllerChangeEvent.MODULATION:
+					modWheel=evt.data;
+				break;				
 				case ControllerChangeEvent.VOL:
+					vol=evt.data;
+				break;
 				case ControllerChangeEvent.PAN:
+					pan=evt.data;
+				break;
 				case ControllerChangeEvent.EXPRESSION:
+					expression=evt.data;
+				break;
+				
+				case ControllerChangeEvent.RPN_MSD:
+					selectedRPN_high=evt.data;
+				break;
+				case ControllerChangeEvent.RPN_LSD:
+					selectedRPN_low=evt.data;
+				break;
+				
+				case ControllerChangeEvent.DATA_ENTRY_MSD:
+					dataEntry(evt.data,true);
+				break;
+				case ControllerChangeEvent.DATA_ENTRY_LSD:
+					dataEntry(evt.data,false);
 				break;
 				
 				case ControllerChangeEvent.ALL_CONTROLLERS_OFF:
@@ -71,9 +103,27 @@
 			}
 		}
 		
+		private function dataEntry(value:uint,isMSD:Boolean):void {
+			if(selectedRPN_high!=0) return;
+			
+			switch(selectedRPN_low) {
+				case 0://pitch bend range
+					modRange=value;
+				break;
+				case 1://fine tuning
+					fineTune=value;
+				break;
+				case 2://coarse tuning
+					coarseTune=value;
+				break;
+			}
+		}
+		
 		public function resetControllers():void {
 			selectedBank_high=0;
 			selectedBank_low=0;
+			selectedRPN_high=0x7F;
+			selectedRPN_low=0x7F;
 			vol=1;
 			expression=1;
 		}
@@ -127,6 +177,7 @@
 			
 			voice||=player.voiceMan.getVoice();
 			
+			voice.channel=this;
 			voice.instrument=instrument;
 			
 			voice.noteOn(evt.note,evt.vel);
