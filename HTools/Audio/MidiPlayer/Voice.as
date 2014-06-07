@@ -36,6 +36,10 @@
 			lfo=new LowFrequencyOscillator(this);
 			
 			connections=defaultConnections();
+			
+			envGen1Samples=new ByteArray();
+			envGen2Samples=new ByteArray();
+			lfoSamples=new ByteArray();
 		}
 		
 		public function reset():void {
@@ -69,7 +73,7 @@
 				return;
 			}
 			
-			osc.prepareNote(region.sample);
+			osc.prepareNote(region);
 			
 			keyOnVel=vel;
 			this.note=note;
@@ -121,8 +125,8 @@
 					return v;
 				break;
 				
-				//case art1ChunkConnection.TRN_CONCAVE:
-					
+				case art1ChunkConnection.TRN_CONCAVE:
+					return NaN;
 				break;
 				
 				default:
@@ -161,6 +165,10 @@
 					return _channel.coarseTune;
 				break;
 				
+				case art1ChunkConnection.SRC_PITCHWHEEL:
+					return _channel.pitchBend;
+				break;
+				
 				case art1ChunkConnection.SRC_EG1:
 				case art1ChunkConnection.SRC_EG2:
 				case art1ChunkConnection.SRC_LFO:
@@ -168,7 +176,7 @@
 				break;
 				
 				default:
-					throw new Error("Unimplemented!");
+					throw new Error("Unimplemented source "+source+" $"+source.toString(16));
 			}
 		}
 		
@@ -181,6 +189,7 @@
 		}
 		
 		private static function dbToRatio(db:Number):Number {
+			return NaN;
 			throw new Error("Unimplemented!");
 		}
 		
@@ -208,6 +217,8 @@
 			var attenuation:ByteArray=new ByteArray();
 			
 			envGen1Samples.length=BYTES_PER_MONO_SAMPLE*wantedSamples;
+			envGen2Samples.length=BYTES_PER_MONO_SAMPLE*wantedSamples;
+			lfoSamples.length=BYTES_PER_MONO_SAMPLE*wantedSamples;
 			
 			envGen1.generateSamples(envGen1Samples,wantedSamples);
 			envGen2.generateSamples(envGen2Samples,wantedSamples);
@@ -230,7 +241,9 @@
 			}
 			
 			conLoop: for each(var con:art1ChunkConnection in connections) {
+				if(!con) continue;
 				if(con.destination!=destination) continue;
+				if(con.scale==0) continue;
 				//assumption: there will be no sample only sources in the controll field
 				var samples:ByteArray;
 				switch(con.source) {

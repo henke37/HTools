@@ -8,6 +8,7 @@
 		private var voice:Voice;
 		
 		private var sample:Sample;
+		private var region:InstrumentRegion;
 		
 		/** The progress thrught the sample
 		Measured as zero to the number of samples */
@@ -26,8 +27,9 @@
 			
 		}
 		
-		public function prepareNote(sample:Sample):void {
-			this.sample=sample;
+		public function prepareNote(region:InstrumentRegion):void {
+			this.region=region;
+			this.sample=region.sample;
 			
 			sample.loadSampleData();
 			
@@ -88,12 +90,16 @@
 		private function renderSamplesMono(wantedSamples:uint,out:ByteArray,pitchData:ByteArray,attenuationData:ByteArray):void {
 			const sampleData:ByteArray=sample.sampleData;
 			
+			//TODO: figure out these ones too
+			const sampleAttenuation:Number=region.wsmp.attuneation;
+			const samplePitch:Number=region.wsmp.fineTune;
+			
 			for(var i:uint=0;i<wantedSamples;++i) {
 				//the position into an individual sample
 				var sampleProgress:Number=samplePos-Math.floor(samplePos);
 				
-				var pitch:Number=pitchData.readFloat();
-				var attenuation:Number=attenuationData.readFloat();
+				var pitch:Number=pitchData.readFloat()*samplePitch;
+				var attenuation:Number=attenuationData.readFloat()*sampleAttenuation;
 				
 				sampleData.position=uint(samplePos)*BYTES_PER_MONO_SAMPLE;
 				

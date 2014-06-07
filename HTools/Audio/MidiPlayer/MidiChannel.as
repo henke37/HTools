@@ -12,6 +12,8 @@
 		
 		public var drumChannel:Boolean;
 		
+		public var pitchBend:uint;
+		
 		//Controllers
 		private var selectedBank_high:uint;
 		private var selectedBank_low:uint;
@@ -54,6 +56,15 @@
 				controllerEvent(ControllerChangeEvent(evt));
 				return;
 			}
+			
+			if(evt is PitchBendEvent) {
+				pitchBendEvent(PitchBendEvent(evt));
+				return;
+			}
+		}
+		
+		private function pitchBendEvent(evt:PitchBendEvent):void {
+			pitchBend=evt.pitch;
 		}
 		
 		private function controllerEvent(evt:ControllerChangeEvent):void {

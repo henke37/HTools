@@ -44,6 +44,11 @@
 			
 		}
 		
+		internal function pitchBend(channel:uint,low:uint,high:uint):void {
+			var pitch:uint=low | (high << 7);
+			addEvent(new PitchBendEvent(channel,pitch));
+		}
+		
 		internal function controller(channel:uint,controller:uint,value:uint):void {
 			addEvent(new ControllerChangeEvent(channel,controller,value));
 		}

@@ -115,7 +115,7 @@
 					break;
 					
 					case 0xE0://pitch bend
-						data.position+=2;
+						client.pitchBend(channel,data.readUnsignedByte(),data.readUnsignedByte());
 					break;
 
 					case 0xF0:
