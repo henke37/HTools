@@ -92,6 +92,11 @@
 				for(var tileX:uint=0;tileX<tilesX;++tileX) {
 					src.x=tileX*tileWidth;
 					
+					if("skip" in atts && atts.skip) {
+						metaTile.setTile(tileX,tileY,null);
+						continue;
+					}
+					
 					var tileBMD:BitmapData=new BitmapData(tileWidth,tileHeight);
 					tileBMD.copyPixels(baseBMD,src,dst);
 					
@@ -124,6 +129,7 @@
 			for(var tileY:uint=0;tileY<metaTile.height;++tileY) {
 				for(var tileX:uint=0;tileX<metaTile.width;++tileX) {
 					var tileData:TileData=metaTile.tileAt(tileX,tileY);
+					if(!tileData) continue;
 					
 					var tile:TileSetTileData=tiles[tileData.tileId];
 					tile.attributes=attributes["subTileAttributes"][uint(tileX+tileY*metaTile.width)];
