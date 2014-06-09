@@ -87,14 +87,19 @@
 			var src:Rectangle=new Rectangle(0,0,tileWidth,tileHeight);
 			const dst:Point=new Point();
 			
+			const subAttMap:Array=atts.subTileAttributes;
+			
 			for(var tileY:uint=0;tileY<tilesY;++tileY) {
 				src.y=tileY*tileHeight;
 				for(var tileX:uint=0;tileX<tilesX;++tileX) {
 					src.x=tileX*tileWidth;
 					
-					if("skip" in atts && atts.skip) {
-						metaTile.setTile(tileX,tileY,null);
-						continue;
+					if(subAttMap) {
+						var subAtts:Object=subAttMap[uint(tileX+tileY*metaTile.width)]
+						if("skip" in subAtts && subAtts.skip) {
+							metaTile.setTile(tileX,tileY,null);
+							continue;
+						}
 					}
 					
 					var tileBMD:BitmapData=new BitmapData(tileWidth,tileHeight);
