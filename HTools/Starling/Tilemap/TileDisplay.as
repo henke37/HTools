@@ -21,6 +21,7 @@
 			img.pivotY=tileSet.tileHeight/2;
 			img.x=tileSet.tileWidth*0.5;
 			img.y=tileSet.tileHeight*0.5;
+			img.blendMode=tileSet.transparent?BlendMode.NORMAL:BlendMode.NONE;
 			addChild(img);
 		}
 		

@@ -43,7 +43,7 @@
 			drawing.gotoAndStop(1);
 			
 			for(var frameNr:uint=0;frameNr<frameC;++frameNr) {
-				var bmd:BitmapData=new BitmapData(drawing.width,drawing.height);
+				var bmd:BitmapData=new BitmapData(drawing.width,drawing.height,transparent,bmdFillColor);
 				bmd.draw(drawing);
 				
 				drawing.nextFrame();
@@ -67,7 +67,7 @@
 		@throws Error Can't add to an uploaded tileset!
 		*/
 		public function buildAndAddMetaTileFromDisplayObject(drawing:DisplayObject,atts:Object=null):MetaTile {
-			var bmd:BitmapData=new BitmapData(drawing.width,drawing.height);
+			var bmd:BitmapData=new BitmapData(drawing.width,drawing.height,transparent,bmdFillColor);
 			bmd.draw(drawing);
 			return buildAndAddMetaTileFromBitmapData(bmd,atts);
 		}
@@ -102,8 +102,8 @@
 						}
 					}
 					
-					var tileBMD:BitmapData=new BitmapData(tileWidth,tileHeight);
-					tileBMD.copyPixels(baseBMD,src,dst);
+					var tileBMD:BitmapData=new BitmapData(tileWidth,tileHeight,transparent,bmdFillColor);
+					tileBMD.copyPixels(baseBMD,src,dst,null,null,transparent);
 					
 					var tile:TileSetTileData=addTile(tileBMD,atts);
 					

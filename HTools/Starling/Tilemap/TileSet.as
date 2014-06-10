@@ -15,12 +15,17 @@
 		/** The hegiht of a tile in the tileset */
 		public var tileHeight:int;
 		
+		/** If the tiles in the tileset are transparent or not. */
+		public var transparent:Boolean;
+		
 		public var tiles:Vector.<TileSetTileData>;
 		
 		private var masterTex:Texture;
 		private var masterBMD:BitmapData;
 		
 		private var _uploaded:Boolean;
+		
+		protected static const bmdFillColor:uint=0x00FF00FF;
 		
 		/** The name of the tileset */
 		public var name:String;
@@ -97,7 +102,7 @@
 			
 			const masterWidth:Number=getNextPowerOfTwo(tileWidth*tilesPerRow);
 			const masterHeight:Number=getNextPowerOfTwo(tileHeight*rows);
-			masterBMD=new BitmapData(masterWidth,masterHeight);
+			masterBMD=new BitmapData(masterWidth,masterHeight,transparent,bmdFillColor);
 			masterBMD.lock();
 			
 			const srcRect:Rectangle=new Rectangle(0,0,tileWidth,tileHeight);
