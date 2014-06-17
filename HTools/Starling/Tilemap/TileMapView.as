@@ -232,10 +232,12 @@
 			const tileHeight:int=tileSet.tileHeight;
 			
 			const tileXStart:int=offsetX/tileWidth;
-			const tileXEnd:int=offsetX+tileMap.width;
+			var tileXEnd:int=offsetX+tilesX;
+			if(tileXEnd>tileMap.width) tileXEnd=tileMap.width;;
 			
 			const tileYStart:int=offsetY/tileHeight;
-			const tileYEnd:int=offsetY+tileMap.height;
+			var tileYEnd:int=offsetY+tilesY;
+			if(tileYEnd>tileMap.height) tileYEnd=tileMap.height;
 			
 			g.lineStyle(1,0);
 			
