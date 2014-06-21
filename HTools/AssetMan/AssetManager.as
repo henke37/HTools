@@ -47,6 +47,8 @@
 		private function startLoadingGroup(group:AssetGroup):void {
 			for each(var asset:BaseAsset in group.assets) {
 				if(asset.isLoaded) continue;
+				if(asset.isLoading) continue;
+				if(loadQueue.indexOf(asset)!=-1) continue;
 				loadQueue.push(asset);
 			}
 			
@@ -75,11 +77,16 @@
 						break;
 					}
 					var asset:BaseAsset=loadQueue[loadQueue.length-1];
-					if(!asset.isLoading) asset.load();
-					if(asset.loadStep()) {
+					if(asset.isLoaded) {
 						trace("Completed loading asset \""+asset.name+"\".");
 						loadQueue.length--;
+						continue;
 					}
+					if(!asset.isLoading) {
+						trace("Starting load of asset \""+asset.name+"\".");
+						asset.load();
+					}
+					asset.loadStep();
 					if(getTimer()>=endTime) break;
 				}
 				if(done) disableLoadingPump();

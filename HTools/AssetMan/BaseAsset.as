@@ -22,6 +22,8 @@
 		public function get loadProgress():Number { return _isLoaded?1:0; }
 		
 		public function load():void {
+			if(_isLoaded) throw new Error("Can't load something that is already loaded!");
+			if(_isLoading) throw new Error("Already loading!");
 			_isLoading=true;
 		}
 		
