@@ -26,22 +26,36 @@
 		public function get activeGroup():AssetGroup { return _activeGroup; }
 		
 		public function activateGroup(groupName:String):void {
-			if(!(groupName in allGroups)) throw new ArgumentError("No group with the name \""+groupName+"\"!");
-			var group:AssetGroup=allGroups[groupName];
+			var group:AssetGroup=groupByName(groupName);
 			
 			if(_activeGroup) {
 				_activeGroup.active=false;
 			}
 			
+			startLoadingGroup(group);
+			
+			group.active=true;
+			_activeGroup=group;
+		}
+		
+		public function preloadGroup(groupName:String):void {
+			var group:AssetGroup=groupByName(groupName);
+			
+			startLoadingGroup(group);
+		}
+		
+		private function startLoadingGroup(group:AssetGroup):void {
 			for each(var asset:BaseAsset in group.assets) {
 				if(asset.isLoaded) continue;
 				loadQueue.push(asset);
 			}
 			
 			if(loadQueue.length>=0) enableLoadingPump();
-			
-			group.active=true;
-			_activeGroup=group;
+		}
+		
+		private function groupByName(groupName:String):AssetGroup {
+			if(!(groupName in allGroups)) throw new ArgumentError("No group with the name \""+groupName+"\"!");
+			return allGroups[groupName];
 		}
 		
 		private function enableLoadingPump():void {
