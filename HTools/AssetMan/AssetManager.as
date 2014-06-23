@@ -38,6 +38,10 @@
 			_activeGroup=group;
 		}
 		
+		public function get isLoading():Boolean {
+			return loadQueue.length>0;
+		}
+		
 		public function preloadGroup(groupName:String):void {
 			var group:AssetGroup=groupByName(groupName);
 			
