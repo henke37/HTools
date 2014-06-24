@@ -203,9 +203,6 @@
 					writeVarLen(out,tileIndex);
 				}
 			}
-import HTools.Starling.Tilemap.TileData;
-import HTools.Starling.Tilemap.MetaTileInstance;
-import HTools.Starling.Tilemap.AnimatedTile;
 			
 			return out;
 		}
@@ -275,7 +272,8 @@ import HTools.Starling.Tilemap.AnimatedTile;
 			return copy;
 		}
 		
-		/** Duplicate a subrect of the tilemap */
+		/** Duplicate a subrect of the tilemap
+		Warning: MetaTile unsafe! */
 		public function duplicateSubRect(left:uint,top:uint,newWidth:uint,newHeight:uint):TileMap {
 			if(left+newWidth>_width) throw new RangeError("Subrect too wide!");
 			if(top+newHeight>_height) throw new RangeError("Subrect too high!");

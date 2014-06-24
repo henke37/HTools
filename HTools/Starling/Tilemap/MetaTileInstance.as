@@ -31,10 +31,12 @@
 			this.rotation=rotation;
 		}
 		
+		/** Creates a shallow duplicate of the MetaTileInstance. The referenced MetaTile itself is not cloned. */
 		public function clone():MetaTileInstance {
 			return new MetaTileInstance(metaTile,baseTileX,baseTileY,flipX,flipY,rotation);
 		}
 		
+		/** The width of the metatile instance, after any rotation. */
 		public function get tilesX():uint {
 			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
 				return metaTile.height;
@@ -43,6 +45,7 @@
 			}
 		}
 		
+		/** The height of the metatile instance, after any rotation. */
 		public function get tilesY():uint {
 			if(rotation== TileData.ROTATE_90 ||rotation==TileData.ROTATE_270) {
 				return metaTile.width;
@@ -51,14 +54,19 @@
 			}
 		}
 		
-		public function fitsOnMap(tileMap:TileMap):Boolean {
+		/** Checks if the metatile instance would fit on an ITileMap.
+		@param tileMap The ITileMap to check against
+		@return If the instance fits */
+		public function fitsOnMap(tileMap:ITileMap):Boolean {
 			if(tilesX+baseTileX>tileMap.width) return false;
 			if(tilesY+baseTileY>tileMap.height) return false;
 			
 			return true;
 		}
 		
-		public function breakUp(tileMap:TileMap):void {
+		/** Decomposes a metatile instance so that all tiles that it is composed of no longer refer to it.
+		@param timeMap The ITileMap to work on. */
+		public function breakUp(tileMap:ITileMap):void {
 			
 			for(var myTileY:uint=0;myTileY<tilesY;myTileY++) {
 				var outTileY:uint=baseTileY+myTileY;
@@ -66,21 +74,21 @@
 				for(var myTileX:uint=0;myTileX<tilesX;myTileX++) {
 					var outTileX:uint=baseTileX+myTileX;
 					
-					var i:uint=tileMap.calcI(outTileX,outTileY);
-					
-					var tileData:TileData=tileMap.tileMap[i];
+					var tileData:TileData=tileMap.tileAt(outTileX,outTileY);
 					
 					if(!tileData) return;
 					
 					tileData.metaInstance=null;
+					
+					tileMap.setTile(outTileX,outTileY,tileData);
 				}
 			}
 		}
 		
-		/** Writes the MetaTileInstance to a TileMap
+		/** Writes the MetaTileInstance to an ITileMap
 		@param tileMap The TileMap to write to
 		*/
-		public function writeToTileMap(tileMap:TileMap):void {
+		public function writeToTileMap(tileMap:ITileMap):void {
 			
 			//trace("Writing metatile",baseTileX,baseTileY,flipX,flipY);
 			
