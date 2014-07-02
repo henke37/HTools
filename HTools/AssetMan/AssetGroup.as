@@ -30,7 +30,7 @@
 		
 		public function getAsset(assetName:String):BaseAsset {
 			if(!active) throw new Error("Can't retrive assets from a non active asset group!");
-			if(!(assetName in assets)) throw new ArgumentError("No asset in the asset group \""+name+"\ with the name \""+assetName+"\"!");
+			if(!(assetName in assets)) throw new ArgumentError("No asset in the asset group \""+name+"\" with the name \""+assetName+"\"!");
 			return assets[assetName];
 		}
 		
