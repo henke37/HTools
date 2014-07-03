@@ -203,6 +203,8 @@
 					writeVarLen(out,tileIndex);
 				}
 			}
+import HTools.Starling.Tilemap.ITileMap;
+import flash.utils.Dictionary;
 			
 			return out;
 		}
@@ -273,7 +275,13 @@
 		}
 		
 		/** Duplicate a subrect of the tilemap
-		Warning: MetaTile unsafe! */
+		Warning: MetaTile unsafe!
+		@param left The x position of the left side of the subrect
+		@param top The y position of the top side of the subrect
+		@param width The width of the subrect
+		@param height The height of the subrect
+		@return A new TileMap containing the subrect
+		*/
 		public function duplicateSubRect(left:uint,top:uint,newWidth:uint,newHeight:uint):TileMap {
 			if(left+newWidth>_width) throw new RangeError("Subrect too wide!");
 			if(top+newHeight>_height) throw new RangeError("Subrect too high!");
@@ -291,6 +299,54 @@
 				}
 			}
 			return copy;
+		}
+		
+		/** Copies tiles from another tilemap.
+		Warning: MetaTile unsafe!
+		@param left The x position of the left side of the tilemap to write
+		@param top The y position of the top side of the tilemap to write
+		@param source The tilemap to write
+		*/
+		public function copyFromTileMap(left:uint,top:uint,stamp:ITileMap):void {
+			if(left+stamp.width>_width) throw new RangeError("Stamp doesn't fit x wise!");
+			if(top+stamp.height>_height) throw new RangeError("Stamp doesn't fit y wise!");
+			for(var subYPos:uint=0;subYPos<stamp.height;++subYPos) {
+				var mainYPos:uint=subYPos+top;
+				for(var subXPos:uint=0;subXPos<stamp.width;++subXPos) {
+					var mainXPos:uint=subXPos+left;
+					var tile:TileData=stamp.tileAt(subXPos,subYPos);
+					
+					var mainI:uint=calcI(mainXPos,mainYPos);
+					tileMap[mainI]=tile;
+				}
+			}
+		}
+		
+		/** Finds all the MetaTileInstances in a given area.
+		MetaTileInstaces are not listed more than once.
+		
+		@param left The x position of the left side of the area
+		@param top The y position of the top side of the are
+		@param width The width of the are
+		@param height The height of the are
+		@param out The Dictionary to store the MetaTileInstance references in. It will not be emptied beforehand.
+		@return A Dictionary holding the MetaTileInstances in the given area.
+		*/
+		public function metaTileInstancesInArea(left:uint,top:uint,areaWidth:uint,areaHeight:uint,out:Dictionary=null):Dictionary {
+			out||=new Dictionary();
+			for(var subYPos:uint=0;subYPos<areaHeight;++subYPos) {
+				var mainYPos:uint=subYPos+top;
+				for(var subXPos:uint=0;subXPos<areaWidth;++subXPos) {
+					var mainXPos:uint=subXPos+left;
+					
+					var tile:TileData=tileAt(mainXPos,mainYPos);
+					if(!tile) continue;
+					if(tile.metaInstance) {
+						out[tile.metaInstance]=tile.metaInstance;
+					}
+				}
+			}
+			return out;
 		}
 		
 		public function toString():String {
