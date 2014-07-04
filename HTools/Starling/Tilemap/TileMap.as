@@ -1,6 +1,5 @@
 ﻿package HTools.Starling.Tilemap {
-	import flash.utils.ByteArray;
-	import flash.utils.Dictionary;
+	import flash.utils.*;
 	
 	import HTools.readVarLen;
 	import HTools.writeVarLen;
@@ -203,8 +202,6 @@
 					writeVarLen(out,tileIndex);
 				}
 			}
-import HTools.Starling.Tilemap.ITileMap;
-import flash.utils.Dictionary;
 			
 			return out;
 		}
@@ -283,8 +280,8 @@ import flash.utils.Dictionary;
 		@return A new TileMap containing the subrect
 		*/
 		public function duplicateSubRect(left:uint,top:uint,newWidth:uint,newHeight:uint):TileMap {
-			if(left+newWidth>_width) throw new RangeError("Subrect too wide!");
-			if(top+newHeight>_height) throw new RangeError("Subrect too high!");
+			if(left+newWidth>_width+1) throw new RangeError("Subrect too wide!");
+			if(top+newHeight>_height+1) throw new RangeError("Subrect too high!");
 			
 			var copy:TileMap=new TileMap(newWidth,newHeight);
 			
@@ -308,8 +305,8 @@ import flash.utils.Dictionary;
 		@param source The tilemap to write
 		*/
 		public function copyFromTileMap(left:uint,top:uint,stamp:ITileMap):void {
-			if(left+stamp.width>_width) throw new RangeError("Stamp doesn't fit x wise!");
-			if(top+stamp.height>_height) throw new RangeError("Stamp doesn't fit y wise!");
+			if(left+stamp.width>_width+1) throw new RangeError("Stamp doesn't fit x wise!");
+			if(top+stamp.height>_height+1) throw new RangeError("Stamp doesn't fit y wise!");
 			for(var subYPos:uint=0;subYPos<stamp.height;++subYPos) {
 				var mainYPos:uint=subYPos+top;
 				for(var subXPos:uint=0;subXPos<stamp.width;++subXPos) {
