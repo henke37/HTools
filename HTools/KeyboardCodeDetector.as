@@ -19,6 +19,8 @@
 		public var debugCodes:Boolean;
 		
 		private var codeBuff:String="";
+		
+		public var lastMatch:String;
 
 		public function KeyboardCodeDetector(stage:Stage) {
 			this.stage=stage;
@@ -95,6 +97,7 @@
 				var candidate:String=codeBuff.substr(codeBuff.length-code.length);
 				
 				if(candidate==code) {
+					lastMatch=code;
 					codes[code]();
 					return;
 				}
