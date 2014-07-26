@@ -7,6 +7,8 @@
 	import flash.geom.Rectangle;
 	import flash.geom.Point;
 	
+	use namespace tilemapInternal;
+	
 	/** A set of tiles */
 	public class TileSet {
 
@@ -20,8 +22,8 @@
 		
 		public var tiles:Vector.<TileSetTileData>;
 		
-		private var masterTex:Texture;
-		private var masterBMD:BitmapData;
+		tilemapInternal var masterTex:Texture;
+		tilemapInternal var masterBMD:BitmapData;
 		
 		private var _uploaded:Boolean;
 		
