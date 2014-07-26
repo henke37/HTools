@@ -101,7 +101,7 @@
 		
 		/** Draws a single frame to the BitmapData */
 		public function drawFrame():FrameEntry {
-			var currFrameRect:Rectangle=source.getBounds(source);
+			var currFrameRect:Rectangle=findSourceBounds(source);
 			currFrameRect.top==Math.floor(currFrameRect.top);
 			currFrameRect.left==Math.floor(currFrameRect.left);
 			currFrameRect.right=Math.ceil(currFrameRect.right);
@@ -133,6 +133,21 @@
 			frames.push(frameEnt);
 			
 			return frameEnt;
+		}
+		
+		private function findSourceBounds(s:flash.display.DisplayObject):Rectangle {
+			var cont:flash.display.DisplayObjectContainer= s as flash.display.DisplayObjectContainer;
+			if(!cont) {
+				return s.getBounds(s);
+			}
+			var bounds:Rectangle=new Rectangle();
+			for(var i:uint=0;i<cont.numChildren;++i) {
+				var subObj:flash.display.DisplayObject=cont.getChildAt(i);
+				if(!subObj.visible) continue;
+				var subBounds:Rectangle=subObj.getBounds(s);
+				bounds=bounds.union(subBounds);
+			}
+			return bounds;
 		}
 		
 		private function fitFrameRect(frameRect:Rectangle):Rectangle {
