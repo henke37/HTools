@@ -69,19 +69,28 @@
 		private function initFrame(frameNr:uint):void {
 			var frame:FrameEntry=sequence.frames[frameNr];
 			
-			if(!img) {
-				img=new Image(frame.tex);
-				addChild(img);
+			if(frame.tex.width==0 || frame.tex.height==0) {
+				if(img) {
+					img.visible=false;
+				}
+				//no return, we need to run the code at the end of the function
 			} else {
-				img.texture=frame.tex;
-				img.readjustSize();
-			}
-			img.x=frame.xOffset;
-			img.y=frame.yOffset;
 			
-			img.scaleX=sequence.scaleFactor;
-			img.scaleY=sequence.scaleFactor;
-			img.smoothing=sequence.smoothing;
+				if(!img) {
+					img=new Image(frame.tex);
+					addChild(img);
+				} else {
+					img.visible=true;
+					img.texture=frame.tex;
+					img.readjustSize();
+				}
+				img.x=frame.xOffset;
+				img.y=frame.yOffset;
+				
+				img.scaleX=sequence.scaleFactor;
+				img.scaleY=sequence.scaleFactor;
+				img.smoothing=sequence.smoothing;
+			}
 			
 			delayCounter=frame.delay;
 			
