@@ -8,7 +8,7 @@
 		/** The texture to use for drawing the frame. */
 		public var tex:Texture;
 		
-		internal var rect:Rectangle;
+		public var rect:Rectangle;
 		
 		/** The x offset to apply to the frame when displaying it */
 		public var xOffset:Number;
