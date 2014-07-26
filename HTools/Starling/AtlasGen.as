@@ -17,7 +17,9 @@
 		public var masterTexture:Texture;
 		
 		/** The DisplayObject that is being drawn*/
-		public var source:flash.display.DisplayObject;
+		private var _source:flash.display.DisplayObject;
+		
+		private var sourceHolder:flash.display.Sprite;
 		
 		private var startFrame:uint;
 		
@@ -41,6 +43,8 @@
 		public function AtlasGen(width:uint,height:uint) {
 			
 			frames=new Vector.<FrameEntry>();
+			
+			sourceHolder=new flash.display.Sprite();
 			
 			bmd=new BitmapData(width,height,true,0x00000000);
 			totalBounds=new Rectangle(0,0,width,height);
@@ -84,7 +88,7 @@
 		@return True if there are no more frames to draw */
 		public function tick():Boolean {
 			var frameEnt:FrameEntry=drawFrame();
-			var mc:flash.display.MovieClip=source as flash.display.MovieClip;
+			var mc:flash.display.MovieClip=_source as flash.display.MovieClip;
 			
 			if(Boolean(rasterHook)) rasterHook(frameEnt);
 			
@@ -101,7 +105,10 @@
 		
 		/** Draws a single frame to the BitmapData */
 		public function drawFrame():FrameEntry {
-			var currFrameRect:Rectangle=findSourceBounds(source);
+			sourceHolder.scaleX=scaleFactor;
+			sourceHolder.scaleY=scaleFactor;
+			
+			var currFrameRect:Rectangle=findSourceBounds(_source);
 			currFrameRect.top==Math.floor(currFrameRect.top);
 			currFrameRect.left==Math.floor(currFrameRect.left);
 			currFrameRect.right=Math.ceil(currFrameRect.right);
@@ -123,7 +130,7 @@
 			drawM.scale(scaleFactor,scaleFactor);
 			drawM.translate(frameRect.x,frameRect.y);
 			
-			bmd.draw(source,drawM,null,null,frameRect);
+			bmd.draw(_source,drawM,null,null,frameRect);
 			
 			var frameEnt:FrameEntry=new FrameEntry();
 			frameEnt.rect=frameRect;
@@ -138,13 +145,13 @@
 		private function findSourceBounds(s:flash.display.DisplayObject):Rectangle {
 			var cont:flash.display.DisplayObjectContainer= s as flash.display.DisplayObjectContainer;
 			if(!cont) {
-				return s.getBounds(s);
+				return s.getBounds(sourceHolder);
 			}
 			var bounds:Rectangle=new Rectangle();
 			for(var i:uint=0;i<cont.numChildren;++i) {
 				var subObj:flash.display.DisplayObject=cont.getChildAt(i);
 				if(!subObj.visible) continue;
-				var subBounds:Rectangle=subObj.getBounds(s);
+				var subBounds:Rectangle=subObj.getBounds(sourceHolder);
 				bounds=bounds.union(subBounds);
 			}
 			return bounds;
@@ -210,6 +217,12 @@
 		}
 		
 		private function get invScaleFactor():Number { return 1/scaleFactor; }
+		
+		/** The DisplayObject that is being drawn*/
+		public function set source(s:flash.display.DisplayObject):void {
+			_source=s;
+			sourceHolder.addChild(s);
+		}
 
 	}
 	
