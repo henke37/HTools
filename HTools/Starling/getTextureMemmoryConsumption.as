@@ -7,7 +7,7 @@
 	public function getTextureMemmoryConsumption(texture:ConcreteTexture):uint {
 		const isRectangleTexture:Boolean=texture.base is RectangleTexture;
 		
-		var formatScaling:uint;
+		var formatScaling:Number;
 		switch(texture.format) {
 			case Context3DTextureFormat.BGRA:
 				formatScaling=4;
@@ -19,8 +19,10 @@
 			break;
 			
 			case Context3DTextureFormat.COMPRESSED:
+				formatScaling=1/6;
+			break;
 			case Context3DTextureFormat.COMPRESSED_ALPHA:
-				throw new Error("Format scaling factor for compressions is unknown!");
+				formatScaling=1/4;
 			break;
 			
 			default:
