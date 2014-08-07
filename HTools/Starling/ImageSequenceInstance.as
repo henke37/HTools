@@ -66,6 +66,17 @@
 			currentFrameIndex=next;
 		}
 		
+		public function skipToNextStopFrame():void {
+			stopOnNextStopFrame=true;
+			for(var frameNum:int=_currentFrameIndex;;frameNum=(frameNum+1)%sequence.frames.length) {
+				var frame:FrameEntry=sequence.frames[frameNum];
+				if(frame.stopFrame) {
+					initFrame(frameNum);
+					return;
+				}
+			}
+		}
+		
 		private function initFrame(frameNr:uint):void {
 			var frame:FrameEntry=sequence.frames[frameNr];
 			
