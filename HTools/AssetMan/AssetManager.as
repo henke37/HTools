@@ -3,13 +3,15 @@
 	import flash.events.*;
 	import flash.display.Stage;
 	
+	use namespace assetInternal;
+	
 	public class AssetManager extends EventDispatcher {
 		
 		private var loadedAssets:Dictionary;
 		private var _activeGroup:AssetGroup;
 		
 		private var allGroups:Dictionary;
-		private var allAssets:Dictionary;
+		assetInternal var allAssets:Dictionary;
 		
 		private var loadQueue:Vector.<BaseAsset>;
 		private var stage:Stage;
