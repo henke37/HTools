@@ -25,6 +25,7 @@
 			if(_isLoaded) throw new Error("Can't load something that is already loaded!");
 			if(_isLoading) throw new Error("Already loading!");
 			_isLoading=true;
+			dispatchEvent(new Event(Event.INIT));
 		}
 		
 		/** 
