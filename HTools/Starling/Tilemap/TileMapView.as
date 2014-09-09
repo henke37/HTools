@@ -14,7 +14,7 @@
 	
 	public class TileMapView extends Sprite {
 		
-		private var tileSet:TileSet;
+		private var _tileSet:TileSet;
 		
 		public var tileMap:ITileMap;
 		
@@ -53,7 +53,7 @@
 		public function TileMapView(tileSet:TileSet,tileMap:ITileMap,viewportWidth:Number,viewportHeight:Number,zoomX:Number=1,zoomY:Number=1,displayClass:Class=null) {
 			if(!tileSet) throw new ArgumentError("tileSet can't be null!");
 			if(!tileSet.uploaded) throw new ArgumentError("tileSet must be uploaded!");
-			this.tileSet=tileSet;
+			this._tileSet=tileSet;
 			
 			if(!tileMap) throw new ArgumentError("tileMap can't be null!");
 			this.tileMap=tileMap;
@@ -145,9 +145,17 @@
 			spawnNewTilesSetup();
 		}
 		
-		public function changeTileSet(tileSet:TileSet):void {
-			this.tileSet=tileSet;
+		public function set tileSet(tileSet:TileSet):void {
+			const oldTs:TileSet=_tileSet;
+			if(_tileSet==tileSet) return;
+			this._tileSet=tileSet;
 			
+			//no dimension change, means that we won't need to rebuild the tiledisplays
+			if(oldTs.tileHeight==tileSet.tileHeight && oldTs.tileWidth==tileSet.tileWidth) {
+				updateTilesSetup();
+			} else {
+				spawnNewTilesSetup();
+			}
 		}
 		
 		/** Updates the display to match the current state of the tilemap */
@@ -156,16 +164,16 @@
 			const visibleTilesX:uint=this.visibleTilesX;
 			const visibleTilesY:uint=this.visibleTilesY;
 			
-			const tileWidth:Number=tileSet.tileWidth;
-			const tileHeight:Number=tileSet.tileHeight;
+			const tileWidth:Number=_tileSet.tileWidth;
+			const tileHeight:Number=_tileSet.tileHeight;
 			
 			const startX:int=viewportX*_currentZoomX/tileWidth;
 			const startY:int=viewportY*_currentZoomY/tileHeight;
 			const endX:int=startX+visibleTilesX;
 			const endY:int=startY+visibleTilesY;
 			
-			tilesHolder.x=-(viewportX*_currentZoomX*_currentZoomX)%(tileSet.tileWidth*_currentZoomX);
-			tilesHolder.y=-(viewportY*_currentZoomY*_currentZoomY)%(tileSet.tileHeight*_currentZoomY);
+			tilesHolder.x=-(viewportX*_currentZoomX*_currentZoomX)%(_tileSet.tileWidth*_currentZoomX);
+			tilesHolder.y=-(viewportY*_currentZoomY*_currentZoomY)%(_tileSet.tileHeight*_currentZoomY);
 			
 			for(var tilemapY:uint=startY, viewportTileYPos:uint=0;viewportTileYPos<visibleTilesY;tilemapY++,viewportTileYPos++) {
 				for(var tilemapX:uint=startX, viewportTileXPos:uint=0;viewportTileXPos<visibleTilesX;tilemapX++,viewportTileXPos++) {
@@ -180,18 +188,18 @@
 		}
 		
 		/** The largest legal value possible for the viewportX property.*/
-		public function get viewportXMax():Number { return (tileMap.width)*tileSet.tileWidth-viewportWidth; }
+		public function get viewportXMax():Number { return (tileMap.width)*_tileSet.tileWidth-viewportWidth; }
 		/** The largest legal value possible for the viewportY property.*/
-		public function get viewportYMax():Number { return (tileMap.height)*tileSet.tileHeight-viewportHeight; }
+		public function get viewportYMax():Number { return (tileMap.height)*_tileSet.tileHeight-viewportHeight; }
 		
 		/** The number of tiles that are at least partialy displayed on the x axis */
-		public function get visibleTilesX():uint { return Math.ceil(viewportWidth/_currentZoomX/tileSet.tileWidth)+1; }
+		public function get visibleTilesX():uint { return Math.ceil(viewportWidth/_currentZoomX/_tileSet.tileWidth)+1; }
 		/** The number of tiles that are at least partialy displayed on the y axis */
-		public function get visibleTilesY():uint { return Math.ceil(viewportHeight/_currentZoomY/tileSet.tileHeight)+1; }
+		public function get visibleTilesY():uint { return Math.ceil(viewportHeight/_currentZoomY/_tileSet.tileHeight)+1; }
 		
 		
-		public function get totalTilesX():uint { return Math.ceil(viewportWidth/_minZoomX/tileSet.tileWidth)+1; }
-		public function get totalTilesY():uint { return Math.ceil(viewportHeight/_minZoomY/tileSet.tileHeight)+1; }
+		public function get totalTilesX():uint { return Math.ceil(viewportWidth/_minZoomX/_tileSet.tileWidth)+1; }
+		public function get totalTilesY():uint { return Math.ceil(viewportHeight/_minZoomY/_tileSet.tileHeight)+1; }
 		
 		private function updateTilesSetup():void {
 
@@ -202,12 +210,13 @@
 			const tilesC:uint=totalTilesY*totalTilesX;
 			
 			for(var yTilePos:uint=0;yTilePos<totalTilesY;++yTilePos) {
-				var yPos:Number=yTilePos*tileSet.tileHeight*_currentZoomY;
+				var yPos:Number=yTilePos*_tileSet.tileHeight*_currentZoomY;
 			
 				for(var xTilePos:uint=0;xTilePos<totalTilesX;++xTilePos) {
-					var xPos:Number=xTilePos*tileSet.tileWidth*_currentZoomX;
+					var xPos:Number=xTilePos*_tileSet.tileWidth*_currentZoomX;
 					
 					var tile:TileDisplay=tiles[xTilePos+yTilePos*totalTilesX];
+					tile.tileSet=_tileSet;
 					tile.x=xPos;
 					tile.y=yPos;
 					tile.scaleX=_currentZoomX;
@@ -232,12 +241,12 @@
 			tiles=new Vector.<TileDisplay>(tilesC,true);
 			
 			for(var yTilePos:uint=0;yTilePos<tilesY;++yTilePos) {
-				var yPos:Number=yTilePos*tileSet.tileHeight*_currentZoomY;
+				var yPos:Number=yTilePos*_tileSet.tileHeight*_currentZoomY;
 			
 				for(var xTilePos:uint=0;xTilePos<tilesX;++xTilePos) {
-					var xPos:Number=xTilePos*tileSet.tileWidth*_currentZoomX;
+					var xPos:Number=xTilePos*_tileSet.tileWidth*_currentZoomX;
 					
-					var tile:TileDisplay=new displayClass(tileSet);
+					var tile:TileDisplay=new displayClass(_tileSet);
 					tile.x=xPos;
 					tile.y=yPos;
 					tile.scaleX=_currentZoomX;
@@ -253,13 +262,13 @@
 		@param xPos The x position measured in the coordinate system of the view
 		@return The x position measured in tiles on the tilemap*/
 		public function xPosToTilePos(xPos:Number):int {
-			return (xPos+viewportX)/_currentZoomX/tileSet.tileWidth;
+			return (xPos+viewportX)/_currentZoomX/_tileSet.tileWidth;
 		}
 		/** Converts an y position in pixels to tiles 
 		@param yPos The y position measured in the coordinate system of the view
 		@return The y position measured in tiles on the tilemap*/
 		public function yPosToTilePos(yPos:Number):int {
-			return (yPos+viewportY)/_currentZoomY/tileSet.tileHeight;
+			return (yPos+viewportY)/_currentZoomY/_tileSet.tileHeight;
 		}
 		
 		/** Looks up the TileData at a spot in the tilemap displayed by the view
@@ -285,8 +294,8 @@
 			
 			
 			//Optimized version that jumps directly to the correct tile instead of doing a linear search
-			var viewportTileXPos:int=localPoint.x/_currentZoomX/tileSet.tileWidth;
-			var viewportTileYPos:int=localPoint.y/_currentZoomY/tileSet.tileHeight;
+			var viewportTileXPos:int=localPoint.x/_currentZoomX/_tileSet.tileWidth;
+			var viewportTileYPos:int=localPoint.y/_currentZoomY/_tileSet.tileHeight;
 			
 			if(viewportTileXPos<0 || viewportTileXPos>=visibleTilesX) return null;
 			if(viewportTileYPos<0 || viewportTileYPos>=visibleTilesY) return null;
@@ -316,8 +325,8 @@
 			const offsetX:Number=viewportX* _currentZoomX * _currentZoomX;
 			const offsetY:Number=viewportY* _currentZoomY * _currentZoomY;
 			
-			const tileWidth:int=tileSet.tileWidth;
-			const tileHeight:int=tileSet.tileHeight;
+			const tileWidth:int=_tileSet.tileWidth;
+			const tileHeight:int=_tileSet.tileHeight;
 			
 			const tileXStart:int=offsetX/tileWidth;
 			var tileXEnd:int=tileXStart+visibleTilesX;

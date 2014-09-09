@@ -6,23 +6,35 @@
 	public class TileDisplay extends Sprite {
 		
 		private var img:Image;
-		private var tileSet:TileSet;
+		private var _tileSet:TileSet;
 		
 		/** Creates a new TileDisplay
 		@param tileSet The TileSet to use */
 		public function TileDisplay(tileSet:TileSet) {
-			this.tileSet=tileSet;
-			
-			const defTex:Texture=tileSet.getTileTex(0);
+			this._tileSet=tileSet;
 			
 			img=new Image(defTex);
 			img.smoothing=TextureSmoothing.NONE;
-			img.pivotX=tileSet.tileWidth/2;
-			img.pivotY=tileSet.tileHeight/2;
-			img.x=tileSet.tileWidth*0.5;
-			img.y=tileSet.tileHeight*0.5;
-			img.blendMode=tileSet.transparent?BlendMode.NORMAL:BlendMode.NONE;
+			setImgProps();
+		
 			addChild(img);
+		}
+		
+		private function setImgProps():void {
+			img.pivotX=_tileSet.tileWidth/2;
+			img.pivotY=_tileSet.tileHeight/2;
+			img.x=_tileSet.tileWidth*0.5;
+			img.y=_tileSet.tileHeight*0.5;
+			img.blendMode=_tileSet.transparent?BlendMode.NORMAL:BlendMode.NONE;
+		}
+		
+		private function get defTex():Texture { return _tileSet.getTileTex(0); }
+		
+		public function set tileSet(ts:TileSet):void {
+			_tileSet=ts;
+			img.texture=defTex;
+			img.readjustSize();
+			setImgProps();
 		}
 		
 		/** Sets the TileData to show
@@ -35,7 +47,7 @@
 			}
 			visible=true;
 			
-			var tileTex:Texture=tileSet.getTileTex(tileData.tileId);
+			var tileTex:Texture=_tileSet.getTileTex(tileData.tileId);
 			img.texture=tileTex;
 			
 			if(tileData.flipX) {
