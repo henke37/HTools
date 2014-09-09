@@ -117,6 +117,8 @@
 		@param zoomX The x zoom level
 		@param zoomY The y zoom level */
 		public function setCurrentZoom(zx:Number,zy:Number):void {
+			if(zx<_minZoomX) throw new RangeError("Tried to zoom bellow the x minimum!");
+			if(zy<_minZoomY) throw new RangeError("Tried to zoom bellow the y minimum!");
 			_currentZoomX=zx;
 			_currentZoomY=zy;
 			
