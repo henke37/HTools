@@ -77,6 +77,7 @@
 			try  {
 				var done:Boolean=false;
 				var endTime:int=getTimer()+pumpBudget;
+				loadQueue.sort(orderAssets);
 				for(;;) {
 					if(loadQueue.length==0) {
 						done=true;
@@ -100,6 +101,10 @@
 				disableLoadingPump();
 				throw err;
 			}
+		}
+		
+		private function orderAssets(a:BaseAsset,b:BaseAsset):int {
+			return a.priority-b.priority;
 		}
 		
 		private function get pumpBudget():int {

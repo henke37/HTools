@@ -4,12 +4,14 @@
 	
 	public class BaseAsset extends EventDispatcher {
 		
+		public var priority:int;
+		
 		public var name:String;
 		
 		internal var manager:AssetManager;
 		
-		private var _isLoaded:Boolean;
-		private var _isLoading:Boolean;
+		protected var _isLoaded:Boolean;
+		protected var _isLoading:Boolean;
 
 		public function BaseAsset() {
 			// constructor code
