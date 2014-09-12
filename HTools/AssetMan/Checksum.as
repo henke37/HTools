@@ -6,6 +6,9 @@
 		public var buffer:ByteArray;
 		
 		public var sum:uint;
+		
+		
+		private const baseChunkLen:uint=1024*40;
 
 		public function Checksum() {
 			// constructor code
@@ -16,14 +19,15 @@
 		
 		
 		public override function loadStep():Boolean {
-			const baseChunkLen:uint=1024*40;
-
+			var buf:ByteArray=buffer;
 			var loopEnd:uint=(baseChunkLen>buffer.bytesAvailable)?buffer.bytesAvailable:baseChunkLen;
 			loopEnd+=buffer.position;
 			
+			var sumLoc:uint=sum;
 			for(var i:uint=buffer.position;i<loopEnd;++i) {
-				sum+=buffer[i];
+				sumLoc+=buf[i];
 			}
+			sum=sumLoc;
 			
 			buffer.position=i;
 			
@@ -33,6 +37,12 @@
 			} else {
 				return false;
 			}
+		}
+		
+		public override function unload():void {
+			buffer=null;
+			sum=0;
+			super.unload();
 		}
 
 	}
