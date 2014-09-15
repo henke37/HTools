@@ -330,11 +330,11 @@
 			const tileWidth:int=_tileSet.tileWidth;
 			const tileHeight:int=_tileSet.tileHeight;
 			
-			const tileXStart:int=offsetX/tileWidth;
+			const tileXStart:int=viewportX*_currentZoomX/tileWidth;
 			var tileXEnd:int=tileXStart+visibleTilesX;
 			if(tileXEnd>tileMap.width) tileXEnd=tileMap.width;;
 			
-			const tileYStart:int=offsetY/tileHeight;
+			const tileYStart:int=viewportY*_currentZoomY/tileHeight;
 			var tileYEnd:int=tileYStart+visibleTilesY;
 			if(tileYEnd>tileMap.height) tileYEnd=tileMap.height;
 			
