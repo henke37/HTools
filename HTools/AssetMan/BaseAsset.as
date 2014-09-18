@@ -23,6 +23,8 @@
 		public function get loadTotal():Number { return 1; }
 		public function get loadProgress():Number { return _isLoaded?1:0; }
 		
+		public function get loadRatio():Number { return loadProgress/loadTotal; }
+		
 		public function load():void {
 			if(_isLoaded) throw new Error("Can't load something that is already loaded!");
 			if(_isLoading) throw new Error("Already loading!");

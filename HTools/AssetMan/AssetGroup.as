@@ -2,11 +2,13 @@
 	import flash.utils.Dictionary;
 	import flash.events.*;
 	
+	use namespace assetInternal;
+	
 	public class AssetGroup extends EventDispatcher {
 		
 		public var name:String;
 		
-		internal var assets:Dictionary;
+		assetInternal var assets:Dictionary;
 		
 		internal var active:Boolean;
 
@@ -38,10 +40,15 @@
 			var progressSum:Number=0;
 			var totalSum:Number=0;
 			for each(var asset:BaseAsset in assets) {
-				progressSum+=asset.loadProgress;
-				totalSum+=asset.loadTotal;
+				if(asset.loadProgress>asset.loadTotal) {
+					trace("Asset claims to be loaded past the total!");
+					continue;
+				}
+				progressSum+=asset.loadRatio;
+				totalSum+=1;
 			}
-			return progressSum/totalSum;
+			const progress:Number=progressSum/totalSum;
+			return progress;
 		}
 		
 		private function assetLoaded(e:Event):void {
