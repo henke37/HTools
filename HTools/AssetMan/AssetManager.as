@@ -10,7 +10,7 @@
 		private var loadedAssets:Dictionary;
 		private var _activeGroup:AssetGroup;
 		
-		private var allGroups:Dictionary;
+		assetInternal var allGroups:Dictionary;
 		assetInternal var allAssets:Dictionary;
 		
 		private var loadQueue:Vector.<BaseAsset>;
