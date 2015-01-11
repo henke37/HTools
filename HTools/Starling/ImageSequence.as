@@ -52,6 +52,7 @@
 		public function dispose():void {
 			for each(var frame:FrameEntry in frames) {
 				frame.tex.dispose();
+				//frame.tex=null;//not needed when dumping the entire vector after the loop
 			}
 			frames.length=0;
 		}

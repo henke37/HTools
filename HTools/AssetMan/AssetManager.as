@@ -85,12 +85,12 @@
 					}
 					var asset:BaseAsset=loadQueue[loadQueue.length-1];
 					if(asset.isLoaded) {
-						trace("Completed loading asset \""+asset.name+"\".");
+						trace("Completed loading asset \""+asset.name+"\". T=",getTimer());
 						loadQueue.length--;
 						continue;
 					}
 					if(!asset.isLoading) {
-						trace("Starting load of asset \""+asset.name+"\".");
+						trace("Starting load of asset \""+asset.name+"\". T=",getTimer());
 						asset.load();
 					}
 					asset.loadStep();
@@ -121,6 +121,18 @@
 		public function makeGroup(groupName:String,assetList:Vector.<String>):AssetGroup {
 			var out:AssetGroup=new AssetGroup();
 			out.name=groupName;
+			for each(var assetName:String in assetList) {
+				if(!(assetName in allAssets)) throw new ArgumentError("No asset with the name \""+assetName+"\"!");
+				var asset:BaseAsset=allAssets[assetName];
+				out.addAsset(asset);
+			}
+			allGroups[groupName]=out;
+			return out;
+		}
+		
+		public function makeAppendedGroup(groupName:String,baseGroupName:String,assetList:Vector.<String>):AssetGroup {
+			var old:AssetGroup=allGroups[baseGroupName];
+			var out:AssetGroup=old.clone(groupName);
 			for each(var assetName:String in assetList) {
 				if(!(assetName in allAssets)) throw new ArgumentError("No asset with the name \""+assetName+"\"!");
 				var asset:BaseAsset=allAssets[assetName];

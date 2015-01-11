@@ -63,7 +63,7 @@
 					}
 				}
 			}
-			currentFrameIndex=next;
+			initFrame(next);
 		}
 		
 		public function skipToNextStopFrame():void {
@@ -78,29 +78,35 @@
 		}
 		
 		private function initFrame(frameNr:uint):void {
+			var oldFrame:FrameEntry=sequence.frames[_currentFrameIndex];
 			var frame:FrameEntry=sequence.frames[frameNr];
 			
-			if(frame.tex.width==0 || frame.tex.height==0) {
-				if(img) {
-					img.visible=false;
-				}
-				//no return, we need to run the code at the end of the function
-			} else {
+			_currentFrameIndex=frameNr;
 			
-				if(!img) {
-					img=new Image(frame.tex);
-					addChild(img);
-				} else {
-					img.visible=true;
-					img.texture=frame.tex;
-					img.readjustSize();
-				}
-				img.x=frame.xOffset;
-				img.y=frame.yOffset;
+			if(frame!=oldFrame) {
 				
-				img.scaleX=sequence.scaleFactor;
-				img.scaleY=sequence.scaleFactor;
-				img.smoothing=sequence.smoothing;
+				if(frame.tex.width==0 || frame.tex.height==0) {
+					if(img) {
+						img.visible=false;
+					}
+					//no return, we need to run the code at the end of the function
+				} else {
+				
+					if(!img) {
+						img=new Image(frame.tex);
+						addChild(img);
+					} else {
+						img.visible=true;
+						img.texture=frame.tex;
+						img.readjustSize();
+					}
+					img.x=frame.xOffset;
+					img.y=frame.yOffset;
+					
+					img.scaleX=sequence.scaleFactor;
+					img.scaleY=sequence.scaleFactor;
+					img.smoothing=sequence.smoothing;
+				}
 			}
 			
 			delayCounter=frame.delay;
@@ -128,8 +134,6 @@
 		
 		/** The currently displayed frame*/
 		public function set currentFrameIndex(i:uint):void {
-			if(i==_currentFrameIndex) return;
-			_currentFrameIndex=i;
 			initFrame(i);
 		}
 		public function get currentFrameIndex():uint { return _currentFrameIndex; }

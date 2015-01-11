@@ -87,10 +87,20 @@
 		/** Draws one frame of a MovieClip
 		@return True if there are no more frames to draw */
 		public function tick():Boolean {
-			var frameEnt:FrameEntry=drawFrame();
 			var mc:flash.display.MovieClip=_source as flash.display.MovieClip;
+
+			var frameEnt:FrameEntry;
 			
-			if(Boolean(rasterHook)) rasterHook(frameEnt);
+			if("dupFrame" in mc && mc.dupFrame!=0) {
+				frameEnt=frames[mc.dupFrame-1+startFrame];
+				
+				frames.push(frameEnt);
+				
+				mc.dupFrame=0;//autoreset the dupFrame flag
+			} else {			
+				frameEnt=drawFrame();
+				if(Boolean(rasterHook)) rasterHook(frameEnt);
+			}
 			
 			var hasMoreFrames:Boolean=false;
 			if(mc) {
@@ -205,6 +215,7 @@
 			const frameC:uint=frames.length;
 			for(var i:uint=0;i<frameC;++i) {
 				var frame:FrameEntry=frames[i];
+				if(frame.tex) continue;//already added to the texture, skip ahead and save space
 				
 				var region:Rectangle=frame.rect;
 				var unpadded:Rectangle=region.clone();

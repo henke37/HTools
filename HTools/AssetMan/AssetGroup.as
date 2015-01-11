@@ -30,6 +30,15 @@
 			return true;
 		}
 		
+		public function clone(newName:String):AssetGroup {
+			var dup:AssetGroup=new AssetGroup();
+			dup.name=newName;
+			for(var assetName:String in this.assets) {
+				dup.assets[assetName]=this[assetName];
+			}
+			return dup;
+		}
+		
 		public function getAsset(assetName:String):BaseAsset {
 			if(!active) throw new Error("Can't retrive assets from a non active asset group!");
 			if(!(assetName in assets)) throw new ArgumentError("No asset in the asset group \""+name+"\" with the name \""+assetName+"\"!");
