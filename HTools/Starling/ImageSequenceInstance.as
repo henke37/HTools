@@ -13,7 +13,7 @@
 		
 		private var img:Image;
 		
-		private var _currentFrameIndex:uint;
+		private var _currentFrameIndex:int;
 		private var delayCounter:uint=1;
 		
 		public var loop:Boolean=true;
@@ -24,7 +24,7 @@
 
 		public function ImageSequenceInstance(seq:ImageSequence,startFrame:uint=0) {
 			sequence=seq;
-			_currentFrameIndex=startFrame;
+			_currentFrameIndex=-1;
 			initFrame(startFrame);
 		}
 		
@@ -78,7 +78,7 @@
 		}
 		
 		private function initFrame(frameNr:uint):void {
-			var oldFrame:FrameEntry=sequence.frames[_currentFrameIndex];
+			var oldFrame:FrameEntry=_currentFrameIndex==-1?null:sequence.frames[_currentFrameIndex];
 			var frame:FrameEntry=sequence.frames[frameNr];
 			
 			_currentFrameIndex=frameNr;
