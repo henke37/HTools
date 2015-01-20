@@ -91,7 +91,7 @@
 
 			var frameEnt:FrameEntry;
 			
-			if("dupFrame" in mc && mc.dupFrame!=0) {
+			if("dupFrame" in mc && mc.dupFrame>0) {
 				frameEnt=frames[mc.dupFrame-1+startFrame];
 				
 				frames.push(frameEnt);
