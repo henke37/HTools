@@ -264,7 +264,7 @@
 			
 			var newAnimations:Vector.<AnimatedTileInstance>=new Vector.<AnimatedTileInstance>(animations.length);
 			for(i=0;i<animations.length;++i) {
-				newAnimations[i]=animations[i].clone();
+				newAnimations[i]=animations[i].clone(copy);
 			}
 			copy.animations=newAnimations;
 				

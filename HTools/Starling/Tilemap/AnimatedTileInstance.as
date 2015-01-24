@@ -48,8 +48,9 @@
 			this.rotation=rotation;
 		}
 		
-		public function clone():AnimatedTileInstance {
-			return new AnimatedTileInstance(animation,tileMap,startX,startY,flipX,flipY,rotation);
+		public function clone(newTileMap:TileMap=null):AnimatedTileInstance {
+			newTileMap||=tileMap;
+			return new AnimatedTileInstance(animation,newTileMap,startX,startY,flipX,flipY,rotation);
 		}
 		
 		/** Updates the animation
