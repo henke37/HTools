@@ -79,6 +79,19 @@
 					img.rotation=Math.PI*1.5;
 				break;
 			}
+			
+			var tinted:TintedTileData=tileData as TintedTileData;
+			if(tinted) {
+				img.setVertexColor(0,tinted.tint0);
+				img.setVertexColor(1,tinted.tint1);
+				img.setVertexColor(2,tinted.tint2);
+				img.setVertexColor(3,tinted.tint3);
+				
+				img.setVertexAlpha(0,tinted.alpha0);
+				img.setVertexAlpha(1,tinted.alpha1);
+				img.setVertexAlpha(2,tinted.alpha2);
+				img.setVertexAlpha(3,tinted.alpha3);
+			}
 		}
 
 	}

@@ -41,6 +41,10 @@
 		public function clone():TileData {
 			return new TileData(tileId,flipX,flipY,rotation);
 		}
+		
+		public function asTinted():TintedTileData {
+			return new TintedTileData(tileId,flipX,flipY,rotation);
+		}
 
 	}
 	
