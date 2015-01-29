@@ -108,6 +108,7 @@
 					var flipX:Boolean=Boolean(b& 1<<7);
 					var flipY:Boolean=Boolean(b& 1<<6);
 					var rotation:uint=(b >>> 4) & 3;
+					var hasTint:Boolean=Boolean(b& 1<<2);
 					var type:uint=b & 3;
 					
 					if(type==TILE_TYPE_BLANK) {
@@ -130,7 +131,24 @@
 						break;
 					
 						case TILE_TYPE_NORMAL:
-							tileMap[i]=new TileData(tileIndex,flipX,flipY,rotation);
+							if(hasTint) {
+								var tintedTileData:TintedTileData=new TintedTileData(tileIndex,flipX,flipY,rotation);
+								
+								tintedTileData.tint0=data.readUnsignedInt();
+								tintedTileData.tint1=data.readUnsignedInt();
+								tintedTileData.tint2=data.readUnsignedInt();
+								tintedTileData.tint3=data.readUnsignedInt();
+								
+								tintedTileData.alpha0=data.readFloat();
+								tintedTileData.alpha1=data.readFloat();
+								tintedTileData.alpha2=data.readFloat();
+								tintedTileData.alpha3=data.readFloat();
+								
+								tileMap[i]=tintedTileData;
+								
+							} else {
+								tileMap[i]=new TileData(tileIndex,flipX,flipY,rotation);
+							}
 						break;
 						
 						default:
@@ -165,6 +183,8 @@
 					var flags:uint;
 					var tileIndex:uint;
 					
+					var tintedTileData:TintedTileData=tileData as TintedTileData;
+					
 					var metaData:MetaTileInstance=tileData.metaInstance;
 					
 					if(metaData) {
@@ -193,6 +213,7 @@
 						flags|=tileData.flipX?(1<<7):0;
 						flags|=tileData.flipY?(1<<6):0;
 						flags|=tileData.rotation<<4;
+						flags|=tintedTileData?(1<<2):0;
 						tileIndex=tileData.tileId;
 					}
 					
@@ -200,6 +221,18 @@
 					
 					out.writeByte(flags);
 					writeVarLen(out,tileIndex);
+					
+					if(tintedTileData) {
+						out.writeUnsignedInt(tintedTileData.tint0);
+						out.writeUnsignedInt(tintedTileData.tint1);
+						out.writeUnsignedInt(tintedTileData.tint2);
+						out.writeUnsignedInt(tintedTileData.tint3);
+						
+						out.writeFloat(tintedTileData.alpha0);
+						out.writeFloat(tintedTileData.alpha1);
+						out.writeFloat(tintedTileData.alpha2);
+						out.writeFloat(tintedTileData.alpha3);
+					}
 				}
 			}
 			
