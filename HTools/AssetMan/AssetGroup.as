@@ -34,7 +34,7 @@
 			var dup:AssetGroup=new AssetGroup();
 			dup.name=newName;
 			for(var assetName:String in this.assets) {
-				dup.assets[assetName]=this[assetName];
+				dup.assets[assetName]=this.assets[assetName];
 			}
 			return dup;
 		}
