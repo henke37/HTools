@@ -128,9 +128,9 @@
 			var frameRect:Rectangle=currFrameRect.clone();
 			frameRect.offset(-currFrameRect.left,-currFrameRect.top);/*
 			frameRect.x*=scaleFactor;
-			frameRect.y*=scaleFactor;
+			frameRect.y*=scaleFactor;*/
 			frameRect.width*=scaleFactor;
-			frameRect.height*=scaleFactor;*/
+			frameRect.height*=scaleFactor;
 			frameRect.inflate(padding,padding);
 
 			frameRect=fitFrameRect(frameRect);
